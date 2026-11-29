@@ -9,7 +9,7 @@ The normative acceptance gates remain in autonomous-execution.md.
 | R02 | Verified lowering, native Agent and offline provider projection |
 | R03 | Verified native two-agent contract exchange |
 | R04 | Verified scheduler and model-selected heterogeneous delegation in CI |
-| R05 | Native simulation and local preflight verified; full HTTP CLI simulation added, execution pending; real inference pending |
-| R06 | Group/rubric and native baseline tests verified; end-to-end simulated A/F runner test added, execution pending; real A–F trials pending |
+| R05 | Software gate verified through native simulation and loopback HTTP CLI; real model inference pending |
+| R06 | Reproducible mechanism verified through deterministic A/F HTTP trials; actual cognitive experiment pending |
 
 Do not count deterministic model simulations as evidence of cognitive performance. Do not mark realizations complete until their normative gates are satisfied.
