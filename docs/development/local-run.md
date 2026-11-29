@@ -1,0 +1,47 @@
+# Local experimental execution
+
+This is an experimental Python MVP, not a production daemon. The code has not yet passed native integration or real inference tests in the development container. Use an isolated environment with Python 3.12, Git, uv, Node 22 (for regenerating contracts), and a recent Ollama server. Do not point this program to a cloud service.
+
+## Obtain the exact fork
+
+Run from the Agent Harness repository root, on the implementation branch or its reviewed successor.
+
+```bash
+git clone https://github.com/vslices/tsdantic-ai.git ../tsdantic-ai
+git -C ../tsdantic-ai checkout "$(cat tsdantic-revision.txt)"
+git -C ../tsdantic-ai rev-parse HEAD
+```
+
+The fork must be a clean checkout of the pin; avoid using an unrelated installed package. The commands below rely on editable workspace installation through uv.
+
+## Verify without models
+
+```bash
+python -m pip install pytest==9.0.2 httpx==0.28.1
+python -m pytest -q tests/test_runtime.py tests/test_local_config.py tests/test_lab.py
+
+PYTHONPATH="$PWD" uv run --project ../tsdantic-ai --python 3.12 --frozen \
+  --package pydantic-ai-slim --no-default-groups --extra jsonschema --extra openai \
+  --with pytest==9.0.2 python -m pytest --noconftest -c /dev/null -q tests/test_agents.py
+```
+
+See .github/workflows/verify.yml for cross-repository tests and contract regeneration. On Windows PowerShell use $env:PYTHONPATH = (Get-Location).Path and adjust paths/line continuations. The workflows are defined, not proof of success.
+
+## Run the CLI
+
+Configure your own Ollama server with cloud disabled (for example, set OLLAMA_NO_CLOUD=1 when starting the server). The current server must affirm cloud.disabled via /api/status. The application does not alter server settings, automatically pull models, or start an external service. Only exact installed, nonremote tags are accepted; check them with ollama list. Default tags below are candidates, not a guarantee of availability or compatibility.
+
+```bash
+mkdir -p results
+PYTHONPATH="$PWD" uv run --project ../tsdantic-ai --python 3.12 --frozen \
+  --package pydantic-ai-slim --no-default-groups --extra jsonschema --extra openai \
+  python -m agent_harness.cli --principal qwen3.5:9b --research qwen3.5:4b \
+  --extract qwen3.5:0.8b --seconds 180 --requests 16 --tokens 16000 \
+  --delegations 4 --trace results/chat.jsonl
+```
+
+Use --prompt for a single turn, or /exit for interactive exit. If native structured output fails on a local model, try --worker-output prompted or tool explicitly, recording the chosen mode; do not silently change it mid-experiment. The principal must support tool calling. Only synthetic/public task data may be used in repository artifacts.
+
+## Security and limitations
+
+No cloud fallback. Endpoint must be an explicit HTTP loopback IP/port, no environment proxies or redirects. Trust local server/host; API preflight is not cryptographic attestation. The application does not execute arbitrary model-provided code, access external search, or expose shell tools. Contract validation is necessary but does not prove semantic truth. Subordinate evidence remains untrusted. Run-scoped budgets include denied attempts and native usage limits; SDK token counts arrive after responses, so these are not hard generation caps. No guarantee that all models fit in VRAM; sequential inference limits application concurrency, not physical residency. Cancellation of a client task does not prove the server stopped inference. A stuck worker blocks further application runs. CLI traces intentionally omit prompts/answers/history and raw exceptions.
