@@ -99,3 +99,20 @@ def test_shared_native_request_budget_limits_worker():
     assert turn.error == 'UsageLimitExceeded' and turn.output is None
     assert called == []
     assert turn.counts.requests == 2
+
+
+@pytest.mark.parametrize('tools,review,requests', [(False, False, 1), (True, False, 1), (True, True, 2)])
+def test_baseline_tool_exposure_and_shared_review_budget(tools, review, requests):
+    calls = []
+    def principal(messages, info):
+        calls.append(messages)
+        assert {t.name for t in info.function_tools} == ({'matching_lines'} if tools else set())
+        return response(TextPart('Reviewed' if len(calls) == 2 else 'Initial'))
+    def forbidden(messages, info):
+        pytest.fail('Baseline must not delegate')
+    harness = Harness(FunctionModel(principal), FunctionModel(forbidden), FunctionModel(forbidden),
+                      worker_output='tool', delegation_tools=False, deterministic_tools=tools, self_review=review)
+    turn = run(harness, frozenset())
+    assert turn.error is None and turn.counts.requests == requests
+    assert turn.output == ('Reviewed' if review else 'Initial')
+    assert not turn.events

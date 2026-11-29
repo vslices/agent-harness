@@ -1,0 +1,143 @@
+"""Run a comparable A-F experiment against an explicitly local Ollama server."""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import hashlib
+import json
+import random
+import subprocess
+from dataclasses import asdict
+from datetime import datetime, timezone
+from pathlib import Path
+from uuid import uuid4
+
+from .lab import groups, load_corpus, score
+from .local_config import local_origin, verify_local_models
+from .runtime import Policy
+
+
+async def memory_samples(http, origin, done):
+    """Sample loaded-model bytes, not process RSS, device peak, or energy."""
+    samples = []
+    while not done.is_set():
+        try:
+            response = await http.get(f'{origin}/api/ps', timeout=2.0)
+            response.raise_for_status()
+            models = response.json()['models']
+            samples.append((sum(m['size'] for m in models), sum(m['size_vram'] for m in models)))
+        except Exception:
+            pass  # unavailable observations must never become zero measurements
+        try:
+            await asyncio.wait_for(done.wait(), timeout=0.5)
+        except TimeoutError:
+            pass
+    return {'samples': len(samples), 'loaded_bytes_sample_max': max((x[0] for x in samples), default=None),
+            'vram_bytes_sample_max': max((x[1] for x in samples), default=None)}
+
+
+def options():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--endpoint', default='http://127.0.0.1:11434/v1')
+    p.add_argument('--principal', default='qwen3.5:9b')
+    p.add_argument('--research', default='qwen3.5:4b')
+    p.add_argument('--extract', default='qwen3.5:0.8b')
+    p.add_argument('--worker-output', choices=('native', 'prompted', 'tool'), default='native')
+    p.add_argument('--groups', default='ABCDEF')
+    p.add_argument('--repetitions', type=int, default=1)
+    p.add_argument('--order-seed', type=int, default=42)
+    p.add_argument('--seconds', type=float, default=180.0)
+    p.add_argument('--requests', type=int, default=16)
+    p.add_argument('--tokens', type=int, default=16000)
+    p.add_argument('--delegations', type=int, default=4)
+    p.add_argument('--corpus', type=Path, default=Path('experiments/corpus.json'))
+    p.add_argument('--results', type=Path, required=True)
+    return p.parse_args()
+
+
+async def main(args) -> int:
+    import httpx2
+    from openai import AsyncOpenAI
+    import pydantic_ai
+    from pydantic_ai import UsageLimits
+    from pydantic_ai.models.openai import OpenAIChatModel
+    from pydantic_ai.providers.ollama import OllamaProvider
+
+    from .agents import Harness
+
+    origin = local_origin(args.endpoint)
+    if not args.groups or len(set(args.groups)) != len(args.groups) or set(args.groups) - set('ABCDEF'):
+        raise ValueError('Select unique groups A-F')
+    if min(args.repetitions, args.requests, args.tokens) < 1:
+        raise ValueError('Repetitions and request/token limits must be positive')
+    cases = load_corpus(args.corpus)
+    corpus_sha = hashlib.sha256(args.corpus.read_bytes()).hexdigest()
+    selected = [g for g in groups(args.principal, args.research, args.extract) if g.id in args.groups]
+    trials = [(rep, case, group) for rep in range(args.repetitions) for case in cases for group in selected]
+    random.Random(args.order_seed).shuffle(trials)
+    limits = UsageLimits(request_limit=args.requests, total_tokens_limit=args.tokens)
+    root = Path(__file__).resolve().parents[1]
+    revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+    dirty = bool(subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=no'], cwd=root))
+    if dirty:
+        raise ValueError('Commit tracked experiment changes before collecting evidence')
+    pin = (root / 'tsdantic-revision.txt').read_text().strip()
+    fork_path = Path(pydantic_ai.__file__).resolve().parent
+    actual_pin = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=fork_path, text=True).strip()
+    if actual_pin != pin or subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=no'], cwd=fork_path):
+        raise ValueError('Install the exact clean TSdantic checkout identified by tsdantic-revision.txt')
+    run_id = uuid4().hex
+    async with httpx2.AsyncClient(trust_env=False, follow_redirects=False, timeout=args.seconds) as http:
+        used_workers = tuple(dict.fromkeys(m for g in selected for m in (g.research, g.extract) if m))
+        metadata = await verify_local_models(http, origin, args.principal, *used_workers)
+        version = await http.get(f'{origin}/api/version')
+        version.raise_for_status()
+        server_version = version.json()['version']
+        client = AsyncOpenAI(base_url=f'{origin}/v1', api_key='local-only', organization='', project='',
+                             max_retries=0, http_client=http)
+        provider = OllamaProvider(openai_client=client)
+        for index, (rep, case, group) in enumerate(trials):
+            current = await verify_local_models(http, origin, args.principal, *used_workers)
+            if current != metadata:
+                raise ValueError('Local model metadata changed during experiment')
+            def model(name):
+                return OpenAIChatModel(name or args.principal, provider=provider)
+            harness = Harness(model(args.principal), model(group.research), model(group.extract),
+                              worker_output=args.worker_output, delegation_tools=bool(group.allowed),
+                              deterministic_tools=group.tools, self_review=group.review)
+            policy = Policy(group.allowed, max_attempts=args.delegations, wall_seconds=args.seconds)
+            done = asyncio.Event()
+            sampler = asyncio.create_task(memory_samples(http, origin, done))
+            try:
+                turn = await harness.run(case.prompt(), policy=policy, limits=limits)
+            finally:
+                done.set()
+                memory = await sampler
+            record = {
+                'run_id': run_id, 'utc': datetime.now(timezone.utc).isoformat(), 'mode': 'local-ollama',
+                'revision': revision, 'tsdantic_revision': actual_pin,
+                'ollama_version': server_version, 'corpus_sha256': corpus_sha, 'case': case.id,
+                'group': asdict(group), 'repetition': rep, 'trial_index': index, 'order_seed': args.order_seed,
+                'models': [asdict(m) for m in metadata], 'principal': args.principal, 'worker_output': args.worker_output,
+                'policy': {'seconds': args.seconds, 'requests': args.requests, 'tokens': args.tokens,
+                           'delegations': args.delegations, 'principal_max_tokens': 2048, 'worker_max_tokens': 1024},
+                'score': asdict(score(case, turn.output)), 'elapsed_seconds': turn.elapsed_seconds,
+                'counts': asdict(turn.counts), 'model_usage': [asdict(m) for m in turn.model_usage],
+                'events': [asdict(e) for e in turn.events], 'error': turn.error, 'drained': turn.drained,
+                'memory': memory, 'monetary_cost': None, 'energy_joules': None,
+                # Only public/synthetic task outputs belong in this experimental file.
+                'output': turn.output,
+            }
+            with args.results.open('a', encoding='utf-8') as f:
+                f.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + '\n')
+            print(f'{index + 1}/{len(trials)} {case.id} {group.id}: F1={record["score"]["f1"]:.3f} error={turn.error}')
+            if not turn.drained or turn.error == 'worker_not_stopped':
+                return 1
+    return 0
+
+
+if __name__ == '__main__':
+    try:
+        raise SystemExit(asyncio.run(main(options())))
+    except KeyboardInterrupt:
+        raise SystemExit(130)
