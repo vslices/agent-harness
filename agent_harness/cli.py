@@ -1,0 +1,97 @@
+"""Local-only conversational CLI. Run from a pinned TSdantic workspace."""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+from dataclasses import asdict
+from datetime import datetime, timezone
+from pathlib import Path
+from uuid import uuid4
+
+from .local_config import local_origin, verify_local_models
+
+
+def options():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--endpoint', default='http://127.0.0.1:11434/v1')
+    parser.add_argument('--principal', default='qwen3.5:9b')
+    parser.add_argument('--research', default='qwen3.5:4b')
+    parser.add_argument('--extract', default='qwen3.5:0.8b')
+    parser.add_argument('--worker-output', choices=('native', 'prompted', 'tool'), default='native')
+    parser.add_argument('--seconds', type=float, default=180.0)
+    parser.add_argument('--requests', type=int, default=16)
+    parser.add_argument('--tokens', type=int, default=16000)
+    parser.add_argument('--delegations', type=int, default=4)
+    parser.add_argument('--trace', type=Path)
+    parser.add_argument('--prompt')
+    return parser.parse_args()
+
+
+async def main(args) -> int:
+    import httpx2
+    from openai import AsyncOpenAI
+    from pydantic_ai import UsageLimits
+    from pydantic_ai.models.openai import OpenAIChatModel
+    from pydantic_ai.providers.ollama import OllamaProvider
+
+    from .agents import Harness
+    from .runtime import Policy
+
+    origin = local_origin(args.endpoint)
+    if min(args.requests, args.tokens) < 1:
+        raise ValueError('Request/token limits must be positive')
+    policy = Policy(frozenset({'research', 'extract'}), max_attempts=args.delegations, wall_seconds=args.seconds)
+    limits = UsageLimits(request_limit=args.requests, total_tokens_limit=args.tokens)
+    async with httpx2.AsyncClient(trust_env=False, follow_redirects=False, timeout=args.seconds) as http:
+        metadata = await verify_local_models(http, origin, args.principal, args.research, args.extract)
+        client = AsyncOpenAI(base_url=f'{origin}/v1', api_key='local-only', organization='', project='',
+                             max_retries=0, http_client=http)
+        provider = OllamaProvider(openai_client=client)
+        harness = Harness(*(OpenAIChatModel(name, provider=provider) for name in
+                            (args.principal, args.research, args.extract)), worker_output=args.worker_output)
+        history = []
+        while True:
+            if args.prompt is None:
+                try:
+                    prompt = input('You> ')
+                except EOFError:
+                    return 0
+                if prompt.strip() in ('/exit', '/quit'):
+                    return 0
+                if not prompt.strip():
+                    continue
+            else:
+                prompt = args.prompt
+            # Fail closed if the trusted local server configuration changed.
+            current = await verify_local_models(http, origin, args.principal, args.research, args.extract)
+            if current != metadata:
+                raise ValueError('Local model metadata changed; restart the session')
+            turn = await harness.run(prompt, history=history, policy=policy, limits=limits)
+            if args.trace:
+                record = {
+                    'id': uuid4().hex, 'utc': datetime.now(timezone.utc).isoformat(), 'mode': 'local-ollama',
+                    'models': [asdict(m) for m in metadata], 'worker_output': args.worker_output,
+                    'policy': {'seconds': args.seconds, 'requests': args.requests, 'tokens': args.tokens,
+                               'delegations': args.delegations},
+                    'elapsed_seconds': turn.elapsed_seconds, 'counts': asdict(turn.counts),
+                    'model_usage': [asdict(m) for m in turn.model_usage], 'events': [asdict(e) for e in turn.events],
+                    'error': turn.error, 'drained': turn.drained,
+                }
+                with args.trace.open('a', encoding='utf-8') as stream:
+                    stream.write(json.dumps(record, allow_nan=False) + '\n')
+            if turn.error:
+                print(f'Run failed: {turn.error}')
+            else:
+                print(f'Principal> {turn.output}')
+                history = turn.history
+            if args.prompt is not None or not turn.drained or turn.error == 'worker_not_stopped':
+                return 1 if turn.error else 0
+
+
+if __name__ == '__main__':
+    try:
+        raise SystemExit(asyncio.run(main(options())))
+    except KeyboardInterrupt:
+        raise SystemExit(130)

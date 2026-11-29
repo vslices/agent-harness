@@ -281,3 +281,26 @@ def test_unknown_capability_string_is_not_logged():
         assert runtime.events[0].capability_id == '<unknown>'
         assert 'private arbitrary string' not in repr(runtime.events)
     asyncio.run(run())
+
+
+def test_shutdown_reports_uncooperative_worker():
+    async def run():
+        started = asyncio.Event()
+        release = asyncio.Event()
+        async def worker(scope, payload):
+            started.set()
+            try:
+                await asyncio.Event().wait()
+            except asyncio.CancelledError:
+                await release.wait()
+                return payload
+        runtime = Runtime([cap(worker=worker)], policy('research'))
+        call = asyncio.create_task(runtime.delegate('research', {'text': 'x'}))
+        await started.wait()
+        try:
+            assert not await runtime.shutdown(0.0)
+            await rejected('cancelled', call)
+        finally:
+            release.set()
+        assert await runtime.shutdown(1.0)
+    asyncio.run(run())

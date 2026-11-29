@@ -128,6 +128,10 @@ class Runtime:
         return tuple(self._active)
 
     @property
+    def has_running_workers(self) -> bool:
+        return any(not active.task.done() for active in self._active.values())
+
+    @property
     def attempts(self) -> int:
         return self._attempts
 
@@ -186,6 +190,17 @@ class Runtime:
         for active in tuple(self._active.values()):
             self._cancel(active)
 
+    async def shutdown(self, grace_seconds: float = 1.0) -> bool:
+        """Close and wait briefly; False means the host must not start another run."""
+        if not math.isfinite(grace_seconds) or grace_seconds < 0:
+            raise ValueError('Invalid shutdown grace')
+        self.close()
+        tasks = tuple(a.task for a in self._active.values())
+        if not tasks:
+            return True
+        _, pending = await asyncio.wait(tasks, timeout=grace_seconds)
+        return not pending
+
     def _forget(self, execution_id: str, task: asyncio.Task[object]) -> None:
         self._active.pop(execution_id, None)
         self._cancel_children(execution_id)
@@ -224,7 +239,10 @@ class Runtime:
             self._reject(scope, 'deadline')
         scope = Scope(scope.execution_id, scope.capability_id, scope.model_id, scope.parent_id,
                       scope.depth, allowed & cap.allowed_delegates)
+        registered = asyncio.Event()
+
         async def execute() -> object:
+            await registered.wait()
             return await cap.worker(scope, request)
 
         task = asyncio.create_task(execute())
@@ -232,6 +250,7 @@ class Runtime:
         self._active[scope.execution_id] = active
         task.add_done_callback(lambda done: self._forget(scope.execution_id, done))
         self._event(scope, 'started')
+        registered.set()
         try:
             async with asyncio.timeout(max(0.0, self._deadline - time.monotonic())):
                 # wait does not cancel the worker when the caller is cancelled.
