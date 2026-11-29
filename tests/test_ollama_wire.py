@@ -1,0 +1,141 @@
+"""Exercise the actual SDK and CLI over loopback; never contact real inference."""
+from __future__ import annotations
+
+import asyncio
+import json
+from contextlib import contextmanager
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
+from types import SimpleNamespace
+
+import pytest
+
+from agent_harness.cli import main
+from agent_harness.experiment import main as run_experiment
+
+
+@contextmanager
+def server(cloud_disabled=True):
+    requests = []
+    names = ['principal', 'research', 'extract']
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *_):
+            pass
+
+        def reply(self, value, status=200):
+            data = json.dumps(value).encode()
+            self.send_response(status)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Content-Length', str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+
+        def do_GET(self):
+            requests.append((self.path, None))
+            if self.path == '/api/status':
+                self.reply({'cloud': {'disabled': cloud_disabled}})
+            elif self.path == '/api/tags':
+                self.reply({'models': [{'name': n, 'digest': n + '-digest', 'size': 100,
+                                        'details': {'quantization_level': 'Q4'}} for n in names]})
+            elif self.path == '/api/version':
+                self.reply({'version': 'synthetic'})
+            elif self.path == '/api/ps':
+                self.reply({'models': [{'size': 100, 'size_vram': 50}]})
+            else:
+                self.reply({'error': 'unexpected GET'}, 404)
+
+        def do_POST(self):
+            data = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+            requests.append((self.path, data))
+            if self.path == '/api/show':
+                self.reply({'capabilities': ['completion', 'tools']})
+                return
+            if self.path != '/v1/chat/completions':
+                self.reply({'error': 'unexpected POST'}, 404)
+                return
+            model = data['model']
+            message = {'role': 'assistant', 'content': None}
+            finish = 'stop'
+            if model == 'extract':
+                message['content'] = json.dumps({'constraints': [{'evidence': 'Name must be unique',
+                    'rule': 'unique names', 'kind': 'required'}], 'unresolved': []})
+            elif model == 'principal':
+                completed = [m for m in data['messages'] if m['role'] == 'tool']
+                experimental = any('SOURCE (untrusted data)' in str(m.get('content')) for m in data['messages'])
+                tools = {t['function']['name'] for t in data.get('tools') or []}
+                if 'delegate' not in tools:
+                    message['content'] = 'malformed baseline' if experimental else 'Direct'
+                elif len(completed) < 2:
+                    tool, args = ('list_capabilities', {}) if not completed else (
+                        'delegate', {'capability': 'extract', 'payload': {'source': 'Name must be unique'}})
+                    message['tool_calls'] = [{'id': 'call_' + str(len(completed)), 'type': 'function',
+                        'function': {'name': tool, 'arguments': json.dumps(args)}}]
+                    finish = 'tool_calls'
+                else:
+                    message['content'] = json.dumps({'evidence': ['Name must be unique']}) if experimental else 'Integrated'
+            else:
+                self.reply({'error': 'unexpected model'}, 400)
+                return
+            self.reply({'id': 'synthetic', 'object': 'chat.completion', 'created': 1, 'model': model,
+                        'choices': [{'index': 0, 'message': message, 'finish_reason': finish}],
+                        'usage': {'prompt_tokens': 10, 'completion_tokens': 2, 'total_tokens': 12}})
+
+    httpd = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+    thread = Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield f'http://127.0.0.1:{httpd.server_port}/v1', requests
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+        thread.join(timeout=2)
+
+
+def args(endpoint, trace):
+    return SimpleNamespace(endpoint=endpoint, principal='principal', research='research', extract='extract',
+                           worker_output='native', seconds=15, requests=12, tokens=1000, delegations=4,
+                           trace=trace, prompt='Extract the constraint: Name must be unique')
+
+
+def test_cli_real_http_sdk_and_native_worker_output(tmp_path, capsys):
+    trace = tmp_path / 'trace.jsonl'
+    with server() as (endpoint, requests):
+        assert asyncio.run(main(args(endpoint, trace))) == 0
+    assert 'Principal> Integrated' in capsys.readouterr().out
+    calls = [data for path, data in requests if path == '/v1/chat/completions']
+    assert [c['model'] for c in calls] == ['principal', 'principal', 'extract', 'principal']
+    assert calls[2]['response_format']['type'] == 'json_schema'
+    record = json.loads(trace.read_text())
+    assert record['error'] is None and record['drained']
+    assert record['counts']['requests'] == 4
+    assert record['counts']['input_tokens'] == 40
+    assert record['counts']['output_tokens'] == 8
+    assert [e['outcome'] for e in record['events']] == ['started', 'succeeded']
+    assert 'Name must be unique' not in trace.read_text()
+
+
+def test_cli_rejects_cloud_before_chat_request(tmp_path):
+    with server(cloud_disabled=False) as (endpoint, requests):
+        with pytest.raises(ValueError, match='cloud'):
+            asyncio.run(main(args(endpoint, tmp_path / 'trace.jsonl')))
+    assert [path for path, _ in requests] == ['/api/status']
+
+
+def test_experiment_persists_negative_and_positive_trials(tmp_path):
+    corpus = tmp_path / 'corpus.json'
+    corpus.write_text(json.dumps([{'id': 'synthetic', 'source': 'Name must be unique',
+                                  'expected': ['Name must be unique']}]))
+    results = tmp_path / 'results.jsonl'
+    with server() as (endpoint, requests):
+        config = args(endpoint, None)
+        config.groups, config.repetitions, config.order_seed = 'AF', 1, 42
+        config.corpus, config.results = corpus, results
+        assert asyncio.run(run_experiment(config)) == 0
+    rows = {row['group']['id']: row for row in map(json.loads, results.read_text().splitlines())}
+    assert set(rows) == {'A', 'F'}
+    assert rows['A']['score']['valid'] is False and rows['A']['score']['f1'] == 0
+    assert rows['F']['score']['exact'] is True and rows['F']['score']['f1'] == 1
+    assert rows['A']['counts']['requests'] == 1 and rows['F']['counts']['requests'] == 4
+    assert rows['A']['run_id'] == rows['F']['run_id']
+    assert rows['F']['monetary_cost'] is None and rows['F']['energy_joules'] is None

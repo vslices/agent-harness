@@ -26,7 +26,7 @@ El sistema mantiene una inteligencia principal conversacional y permite que esta
 
 ## Estado
 
-Investigación exploratoria iniciada el 29 de noviembre de 2026. El MVP en Python, sobre un checkout fijado de TSdantic AI, incluye scheduler, contratos, integración de agentes, CLI local y laboratorio A–F. Hay pruebas independientes verificadas; la integración nativa y la inferencia real siguen pendientes. Las decisiones de alcance se distinguen de hipótesis, propuestas y afirmaciones de terceros.
+Investigación exploratoria iniciada el 29 de noviembre de 2026. El MVP en Python, sobre un checkout fijado de TSdantic AI, incluye scheduler, contratos, integración de agentes, CLI local y laboratorio A–F. Las pruebas independientes y de integración nativa determinista han pasado CI; la inferencia con modelos reales sigue pendiente. Las decisiones de alcance se distinguen de hipótesis, propuestas y afirmaciones de terceros.
 
 Los documentos son materia prima para continuar la investigación; no constituyen especificaciones normativas de VSlices ni ADRs aprobados. Los resultados de terceros requieren reproducibilidad y validación de versiones antes de orientar compras o elecciones de arquitectura.
 

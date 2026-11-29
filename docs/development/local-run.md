@@ -1,6 +1,6 @@
 # Local experimental execution
 
-This is an experimental Python MVP, not a production daemon. The code has not yet passed native integration or real inference tests in the development container. Use an isolated environment with Python 3.12, Git, uv, Node 22 (for regenerating contracts), and a recent Ollama server. Do not point this program to a cloud service.
+This is an experimental Python MVP, not a production daemon. Native FunctionModel integration has passed in CI (run 46324949145); the development container still lacks dependencies. No actual model inference has been verified. Use an isolated environment with Python 3.12, Git, uv, Node 22 (for regenerating contracts), and a recent Ollama server. Do not point this program to a cloud service.
 
 ## Obtain the exact fork
 
@@ -25,7 +25,7 @@ PYTHONPATH="$PWD" uv run --project ../tsdantic-ai --python 3.12 --frozen \
   --with pytest==9.0.2 python -m pytest --noconftest -c /dev/null -q tests/test_agents.py
 ```
 
-See .github/workflows/verify.yml for cross-repository tests and contract regeneration. On Windows PowerShell use $env:PYTHONPATH = (Get-Location).Path and adjust paths/line continuations. The workflows are defined, not proof of success.
+See .github/workflows/verify.yml for cross-repository tests and contract regeneration. On Windows PowerShell use $env:PYTHONPATH = (Get-Location).Path and adjust paths/line continuations. The focused workflows passed at the tested implementation revision; check follow-up changes independently.
 
 ## Run the CLI
 

@@ -11,7 +11,7 @@ Use the same principal, task prompt, output contract, total request/token budget
 | E | Yes | No | Research uses 4B candidate |
 | F | Yes | No | Research 4B + extract 0.8B candidate |
 
-The deterministic retrieval tool returns literal matching lines from text supplied by the principal. It cannot access labels or external data. C's additional review consumes the same total budget. Every trial has fresh conversation history, and order is shuffled reproducibly. The server may retain loaded weights between trials; record cache/residency conditions and repeat orders. The selected small corpus is only a smoke benchmark. No real results exist yet.
+The deterministic retrieval tool returns literal matching lines from text supplied by the principal. It cannot access labels or external data. C's additional review consumes the same total budget. Every trial has fresh conversation history, and order is shuffled reproducibly. The server may retain loaded weights between trials; record cache/residency conditions and repeat orders. The selected small corpus is only a smoke benchmark. Deterministic rubric/baseline tests passed; no real model results exist yet.
 
 ## Corpus and rubric
 

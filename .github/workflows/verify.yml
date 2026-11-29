@@ -51,8 +51,9 @@ jobs:
       - name: Test actual Pydantic AI agents using deterministic FunctionModel
         run: |
           export PYTHONPATH="$GITHUB_WORKSPACE"
-          uv run --project vendor/tsdantic-ai --python 3.12 --frozen --package pydantic-ai-slim --no-default-groups --extra jsonschema --extra openai --with pytest==9.0.2 python -m pytest --noconftest -c /dev/null -q \
+          uv run --project vendor/tsdantic-ai --python 3.12 --frozen --package pydantic-ai-slim --no-default-groups --extra jsonschema --extra openai --with pytest==9.0.2 python -m pytest --noconftest -c /dev/null -p no:cacheprovider -q \
             "$GITHUB_WORKSPACE/tests/test_agents.py" \
+            "$GITHUB_WORKSPACE/tests/test_ollama_wire.py" \
             "$GITHUB_WORKSPACE/vendor/tsdantic-ai/tests/test_external_contracts.py" \
             "$GITHUB_WORKSPACE/vendor/tsdantic-ai/tests/test_tsdantic_generated_schema.py" \
             "$GITHUB_WORKSPACE/vendor/tsdantic-ai/tests/test_tsdantic_contract_tools.py"
