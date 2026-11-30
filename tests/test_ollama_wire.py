@@ -237,3 +237,35 @@ def test_experiment_behavior_report_verifies_and_discloses_lost_or_changed_trace
     assert not changed['complete_trace_role_totals']
     quality = load_report(manifest, results, corpus)
     assert quality['coverage']['observed'] == 2 and quality['groups']['F']['mean_f1'] == 1.0
+
+
+def test_explicit_inference_profile_and_wire_capture(tmp_path):
+    trace = tmp_path / 'chat.jsonl'
+    with server() as (endpoint, requests):
+        config = args(endpoint, trace)
+        config.capture, config.capture_wire = 'full', True
+        config.behavior_dir = tmp_path / 'behavior'
+        config.seed, config.reasoning, config.keep_alive_seconds = 42, 'off', 1800
+        config.expected_context_tokens = 8192
+        config.principal_max_tokens, config.worker_max_tokens = 3072, 2048
+        assert asyncio.run(main(config)) == 0
+    row = json.loads(trace.read_text())
+    ref = row['behavior_trace']
+    loaded = load_trace(config.behavior_dir / ref['file'], ref['sha256'])
+    calls = [body for path, body in requests if path == '/v1/chat/completions']
+    captured = [r['data']['body'] for r in loaded.rows if r['kind'] == 'wire_request']
+    assert loaded.complete and captured == calls and len(calls) == 4
+    for body in calls:
+        assert body['seed'] == 42 and body['reasoning_effort'] == 'none'
+        assert body['keep_alive'] == '1800s' and body['temperature'] == 0
+        assert body['max_tokens'] == (2048 if body['model'] == 'extract' else 3072)
+        assert 'num_ctx' not in body
+    assert row['context_observation']['matches_expected']['principal'] is None
+    assert 'Name must be unique' not in trace.read_text()
+
+
+def test_wire_capture_requires_full_mode(tmp_path):
+    config = args('http://127.0.0.1:1/v1', tmp_path / 'chat.jsonl')
+    config.capture, config.capture_wire = 'behavioral', True
+    with pytest.raises(ValueError, match='full'):
+        asyncio.run(main(config))

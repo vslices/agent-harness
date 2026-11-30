@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install pytest==9.0.2 httpx==0.28.1
-      - run: python -m pytest -q tests/test_runtime.py tests/test_local_config.py tests/test_lab.py tests/test_doctor.py tests/test_benchmark.py tests/test_report.py tests/test_behavior.py tests/test_replay.py
+      - run: python -m pytest -q tests/test_runtime.py tests/test_local_config.py tests/test_inference_profile.py tests/test_lab.py tests/test_doctor.py tests/test_benchmark.py tests/test_report.py tests/test_behavior.py tests/test_replay.py
       - run: python -m compileall -q agent_harness tests
   native-integration:
     runs-on: ubuntu-latest

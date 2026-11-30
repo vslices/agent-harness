@@ -34,7 +34,15 @@ param(
     [string]$BehaviorTrace,
     [string]$TraceHash,
     [ValidateRange(0, 2147483647)][int]$Sequence = 0,
-    [switch]$ShowContent
+    [switch]$ShowContent,
+    [ValidateRange(0.0, 2.0)][double]$Temperature = 0.0,
+    [ValidateRange(0, 2147483647)][int]$Seed,
+    [ValidateSet('default', 'off', 'on')][string]$Reasoning = 'default',
+    [ValidateRange(1, 86400)][int]$KeepAliveSeconds,
+    [ValidateRange(1, 10000000)][int]$ExpectedContextTokens,
+    [ValidateRange(1, 10000000)][int]$PrincipalMaxTokens = 2048,
+    [ValidateRange(1, 10000000)][int]$WorkerMaxTokens = 1024,
+    [switch]$CaptureWire
 )
 
 $ErrorActionPreference = 'Stop'
@@ -138,6 +146,13 @@ try {
     $limits = @('--worker-output', $WorkerOutput, '--seconds', "$Seconds", '--requests', "$Requests",
         '--tokens', "$Tokens", '--delegations', "$Delegations")
 
+    $inference = @('--temperature', $Temperature.ToString([Globalization.CultureInfo]::InvariantCulture),
+        '--reasoning', $Reasoning, '--principal-max-tokens', "$PrincipalMaxTokens", '--worker-max-tokens', "$WorkerMaxTokens")
+    if ($PSBoundParameters.ContainsKey('Seed')) { $inference += @('--seed', "$Seed") }
+    if ($KeepAliveSeconds) { $inference += @('--keep-alive-seconds', "$KeepAliveSeconds") }
+    if ($ExpectedContextTokens) { $inference += @('--expected-context-tokens', "$ExpectedContextTokens") }
+    if ($CaptureWire) { $inference += '--capture-wire' }
+
     switch ($Action) {
         'Prepare' {
             Invoke-Checked uv (@('sync') + $workspace)
@@ -145,7 +160,7 @@ try {
         }
         'Verify' {
             $testFiles = @('tests/test_runtime.py', 'tests/test_local_config.py', 'tests/test_lab.py',
-                'tests/test_doctor.py', 'tests/test_benchmark.py', 'tests/test_report.py', 'tests/test_behavior.py', 'tests/test_replay.py', 'tests/test_native_observation.py', 'tests/test_agents.py', 'tests/test_ollama_wire.py')
+                'tests/test_doctor.py', 'tests/test_inference_profile.py', 'tests/test_benchmark.py', 'tests/test_report.py', 'tests/test_behavior.py', 'tests/test_replay.py', 'tests/test_native_observation.py', 'tests/test_agents.py', 'tests/test_ollama_wire.py')
             Invoke-Checked uv ($run + @('--with', 'pytest==9.0.2', '--with', 'httpx==0.28.1',
                 'python', '-m', 'pytest', '--noconftest', '-c', 'tests/pytest-native.ini',
                 '-p', 'no:cacheprovider', '-q') + $testFiles)
@@ -154,7 +169,7 @@ try {
             Invoke-Checked uv ($run + @('python', '-m', 'agent_harness.doctor') + $models)
         }
         'Chat' {
-            $arguments = $run + @('python', '-m', 'agent_harness.cli') + $models + $limits +
+            $arguments = $run + @('python', '-m', 'agent_harness.cli')  + $models + $limits + $inference +
                 @('--capture', $Capture, '--behavior-dir', (Absolute-Path $BehaviorDir))
             if ($PSBoundParameters.ContainsKey('Prompt')) { $arguments += @('--prompt', $Prompt) }
             if ($Trace) {
@@ -171,7 +186,7 @@ try {
             }
             $resultPath = Absolute-Path $Results
             $null = New-Item -ItemType Directory -Force (Split-Path $resultPath -Parent)
-            $arguments = $run + @('python', '-m', 'agent_harness.experiment') + $models + $limits +
+            $arguments = $run + @('python', '-m', 'agent_harness.experiment')  + $models + $limits + $inference +
                 @('--capture', $Capture) +
                 @('--groups', $Groups, '--repetitions', "$Repetitions", '--order-seed', "$OrderSeed",
                   '--corpus', (Absolute-Path $Corpus), '--results', $resultPath)

@@ -30,7 +30,7 @@ def local_origin(url: str) -> str:
     return f'http://{parts.netloc}'
 
 
-async def verify_local_models(client, origin: str, principal: str, *workers: str) -> tuple[LocalModel, ...]:
+async def verify_local_models(client, origin: str, principal: str, *workers: str, require_principal_tools: bool = True) -> tuple[LocalModel, ...]:
     """Require current Ollama cloud-disabled status and exact installed nonremote tags."""
     status = await client.get(f'{origin}/api/status')
     status.raise_for_status()
@@ -50,7 +50,7 @@ async def verify_local_models(client, origin: str, principal: str, *workers: str
         metadata = show.json()
         if metadata.get('remote_model') or metadata.get('remote_host'):
             raise ValueError('Remote Ollama models are not allowed')
-        if name == principal and 'tools' not in metadata.get('capabilities', []):
+        if require_principal_tools and name == principal and 'tools' not in metadata.get('capabilities', []):
             raise ValueError('The principal must advertise tool calling support')
         details = entry.get('details') or {}
         result.append(LocalModel(name, entry['digest'], details.get('quantization_level'), details.get('parameter_size')))

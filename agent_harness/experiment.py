@@ -13,6 +13,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from .behavior import MODES, capture_to
+from .inference_profile import add_profile_arguments, observe_context, profile_from_args
 from .doctor import host_facts
 from .lab import DIFFICULTIES, FAMILIES, groups, parse_corpus, score, select_cases, strict_json
 from .report import prepare_resume
@@ -61,6 +62,7 @@ def options():
     p.add_argument('--results', type=Path, required=True)
     p.add_argument('--capture', choices=MODES, default='operational')
     p.add_argument('--resume-manifest', type=Path, help='Resume only an intact run with identical arguments')
+    add_profile_arguments(p)
     return p.parse_args()
 
 
@@ -78,11 +80,20 @@ async def execute(args) -> int:
     from pydantic_ai.providers.ollama import OllamaProvider
 
     from .agents import Harness
+    from .native_observation import wire_hooks
 
     capture_mode = getattr(args, 'capture', 'operational')
     if capture_mode not in MODES:
         raise ValueError('Unknown capture mode')
     origin = local_origin(args.endpoint)
+    profile = profile_from_args(args)
+    wire_capture = getattr(args, 'capture_wire', False)
+    if wire_capture and capture_mode != 'full':
+        raise ValueError('Wire capture requires full mode')
+    principal_max = getattr(args, 'principal_max_tokens', 2048)
+    worker_max = getattr(args, 'worker_max_tokens', 1024)
+    profile.settings(principal_max)
+    profile.settings(worker_max)
     if not args.groups or len(set(args.groups)) != len(args.groups) or set(args.groups) - set('ABCDEF'):
         raise ValueError('Select unique groups A-F')
     if min(args.repetitions, args.requests, args.tokens) < 1:
@@ -120,9 +131,12 @@ async def execute(args) -> int:
     evidence_kind = getattr(args, 'evidence_kind', 'local-provider-unattested')
     if evidence_kind not in ('local-provider-unattested', 'scripted-test'):
         raise ValueError('Unknown evidence kind')
-    async with httpx2.AsyncClient(trust_env=False, follow_redirects=False, timeout=args.seconds) as http:
+    async with httpx2.AsyncClient(trust_env=False, follow_redirects=False, timeout=args.seconds,
+                                  event_hooks=wire_hooks(origin, wire_capture)) as http:
         used_workers = tuple(dict.fromkeys(m for g in selected for m in (g.research, g.extract) if m))
-        metadata = await verify_local_models(http, origin, args.principal, *used_workers)
+        require_tools = any(g.tools or g.allowed for g in selected)
+        metadata = await verify_local_models(http, origin, args.principal, *used_workers,
+                                             require_principal_tools=require_tools)
         version = await http.get(f'{origin}/api/version')
         version.raise_for_status()
         server_version = version.json()['version']
@@ -130,8 +144,8 @@ async def execute(args) -> int:
                              max_retries=0, http_client=http)
         provider = OllamaProvider(openai_client=client)
         policy_data = {'seconds': args.seconds, 'requests': args.requests, 'tokens': args.tokens,
-                       'delegations': args.delegations, 'principal_max_tokens': 2048, 'worker_max_tokens': 1024,
-                       'capture': capture_mode}
+                       'delegations': args.delegations, 'principal_max_tokens': principal_max, 'worker_max_tokens': worker_max,
+                       'capture': capture_mode, 'wire_capture': wire_capture, 'inference_profile': profile.metadata()}
         common = {
             'run_id': run_id, 'mode': 'local-ollama', 'evidence_kind': evidence_kind,
             'revision': revision, 'tsdantic_revision': actual_pin, 'ollama_version': server_version,
@@ -152,14 +166,16 @@ async def execute(args) -> int:
         for index, (rep, case, group) in enumerate(trials):
             if index < completed:
                 continue
-            current = await verify_local_models(http, origin, args.principal, *used_workers)
+            current = await verify_local_models(http, origin, args.principal, *used_workers,
+                                                require_principal_tools=require_tools)
             if current != metadata:
                 raise ValueError('Local model metadata changed during experiment')
             def model(name):
                 return OpenAIChatModel(name or args.principal, provider=provider)
             harness = Harness(model(args.principal), model(group.research), model(group.extract),
                               worker_output=args.worker_output, delegation_tools=bool(group.allowed),
-                              deterministic_tools=group.tools, self_review=group.review, capture_mode=capture_mode)
+                              deterministic_tools=group.tools, self_review=group.review, capture_mode=capture_mode,
+                              inference_profile=profile, principal_max_tokens=principal_max, worker_max_tokens=worker_max)
             policy = Policy(group.allowed, max_attempts=args.delegations, wall_seconds=args.seconds)
             done = asyncio.Event()
             sampler = asyncio.create_task(memory_samples(http, origin, done))
@@ -185,6 +201,7 @@ async def execute(args) -> int:
                 'events': [asdict(e) for e in turn.events], 'error': turn.error, 'drained': turn.drained,
                 'memory': memory, 'monetary_cost': None, 'energy_joules': None,
                 'behavior_trace': reference,
+                'context_observation': await observe_context(http, origin, profile, tuple(m.name for m in metadata)),
                 # Only public/synthetic task outputs belong in this experimental file.
                 'output': turn.output,
             }

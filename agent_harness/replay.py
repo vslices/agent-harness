@@ -14,7 +14,7 @@ from .behavior import FORMAT, MODES
 from .lab import strict_json
 
 SCOPED = {'invocation_start', 'invocation_end', 'model_request', 'model_response', 'model_error',
-          'delegation_start', 'delegation_end'}
+          'delegation_start', 'delegation_end', 'wire_request'}
 GLOBAL = {'trace_start', 'trace_end', 'capture_truncated'}
 KINDS = SCOPED | GLOBAL | {'capture_error'}
 METRICS = ('invocations', 'invocation_errors', 'model_requests', 'model_responses', 'model_errors',
@@ -144,6 +144,7 @@ def load_trace(path: Path, expected_sha256=None):
 def validate_lifecycle(rows, header):
     invocations, requests, delegations = {}, {}, {}
     ended, answered, delegation_ends = set(), set(), set()
+    wire_ids = set()
     problems = []
     for row in rows:
         kind, scope, data = row['kind'], row['scope'], row['data']
@@ -185,6 +186,11 @@ def validate_lifecycle(rows, header):
                 require(isinstance(data[key], list) and all(isinstance(t, dict) and is_text(t.get('name'))
                         for t in data[key]), 'Invalid tool catalog')
             requests[rid] = scope
+        elif kind == 'wire_request':
+            rid = data['request_id']
+            require(header['mode'] == 'full' and rid in requests and rid not in wire_ids and rid not in answered
+                    and requests[rid] == scope and isinstance(data.get('body'), dict), 'Invalid wire request linkage')
+            wire_ids.add(rid)
         elif kind in ('model_response', 'model_error'):
             rid = data['request_id']
             require(is_text(rid) and rid not in answered, 'Duplicate/invalid model response ID')
@@ -244,6 +250,8 @@ def analyze(trace, *, timeline=True, show_content=False):
             detail = {'request_id': data['request_id'], 'history_messages': len(data['messages']),
                       'function_tools': [t['name'] for t in data['function_tools']],
                       'output_tools': [t['name'] for t in data['output_tools']], 'output_mode': data.get('output_mode')}
+        elif kind == 'wire_request':
+            detail = {'request_id': data['request_id'], 'body_captured': True}
         elif kind == 'model_response':
             counts['model_responses'] += 1
             request = requests.get(data['request_id'], {})

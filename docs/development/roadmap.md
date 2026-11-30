@@ -30,3 +30,13 @@ R07, R08 and R12 were approved after the initial MVP. They preserve the original
 | --- | --- | --- |
 | R13 — Agent Behavioral Observability | Verified software | Explicit local capture modes; native per-invocation request/response/history and failure evidence; role/tool linkage; no default content persistence; CI |
 | R14 — Behavioral Analysis & Replay | Verified software | Offline integrity-aware timeline and descriptive behavior analysis; disclose missing/truncated evidence; no claims of hidden cognition; CI |
+
+## Owner-approved pre-execution extensions
+
+| Realization | Gate |
+| --- | --- |
+| R15 — Experimental interoperability | Requested settings and wire evidence; isolated adapter revision; no changes to ongoing v1 standalone runs |
+| R16 — Counterfactual execution | Bounded single-request local intervention at a recorded tool-return boundary; original/withheld/alternative; no tool execution; verified lineage |
+| R19 — Experimental provenance (minimum) | Immutable intervention plan and result references, hypothesis/evidence register with explicit limitations |
+
+R17/R18 and adaptive allocation remain dependent on observed evidence; do not delay the existing standalone runs.

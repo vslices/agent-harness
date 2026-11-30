@@ -11,6 +11,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from .behavior import MODES, capture_to
+from .inference_profile import add_profile_arguments, observe_context, profile_from_args
 from .local_config import local_origin, verify_local_models
 
 
@@ -29,6 +30,7 @@ def options():
     parser.add_argument('--capture', choices=MODES, default='operational')
     parser.add_argument('--behavior-dir', type=Path, default=Path('results/behavior'))
     parser.add_argument('--prompt')
+    add_profile_arguments(parser)
     return parser.parse_args()
 
 
@@ -40,24 +42,33 @@ async def main(args) -> int:
     from pydantic_ai.providers.ollama import OllamaProvider
 
     from .agents import Harness
+    from .native_observation import wire_hooks
     from .runtime import Policy
 
     capture_mode = getattr(args, 'capture', 'operational')
     if capture_mode not in MODES:
         raise ValueError('Unknown capture mode')
     origin = local_origin(args.endpoint)
+    profile = profile_from_args(args)
+    wire_capture = getattr(args, 'capture_wire', False)
+    if wire_capture and capture_mode != 'full':
+        raise ValueError('Wire capture requires full mode')
+    principal_max = getattr(args, 'principal_max_tokens', 2048)
+    worker_max = getattr(args, 'worker_max_tokens', 1024)
     if min(args.requests, args.tokens) < 1:
         raise ValueError('Request/token limits must be positive')
     policy = Policy(frozenset({'research', 'extract'}), max_attempts=args.delegations, wall_seconds=args.seconds)
     limits = UsageLimits(request_limit=args.requests, total_tokens_limit=args.tokens)
-    async with httpx2.AsyncClient(trust_env=False, follow_redirects=False, timeout=args.seconds) as http:
+    async with httpx2.AsyncClient(trust_env=False, follow_redirects=False, timeout=args.seconds,
+                                  event_hooks=wire_hooks(origin, wire_capture)) as http:
         metadata = await verify_local_models(http, origin, args.principal, args.research, args.extract)
         client = AsyncOpenAI(base_url=f'{origin}/v1', api_key='local-only', organization='', project='',
                              max_retries=0, http_client=http)
         provider = OllamaProvider(openai_client=client)
         harness = Harness(*(OpenAIChatModel(name, provider=provider) for name in
                             (args.principal, args.research, args.extract)), worker_output=args.worker_output,
-                          capture_mode=capture_mode)
+                          capture_mode=capture_mode, inference_profile=profile,
+                          principal_max_tokens=principal_max, worker_max_tokens=worker_max)
         history = []
         while True:
             if args.prompt is None:
@@ -81,6 +92,7 @@ async def main(args) -> int:
                              'models': [asdict(m) for m in metadata]}) as recorder:
                 turn = await harness.run(prompt, history=history, policy=policy, limits=limits, recorder=recorder)
             reference = recorder.reference() if recorder else None
+            context = await observe_context(http, origin, profile, tuple(m.name for m in metadata))
             if recorder:
                 print(f'Behavior trace: {recorder.path}')
             if args.trace:
@@ -88,7 +100,10 @@ async def main(args) -> int:
                     'id': turn_id, 'utc': datetime.now(timezone.utc).isoformat(), 'mode': 'local-ollama',
                     'models': [asdict(m) for m in metadata], 'worker_output': args.worker_output,
                     'policy': {'seconds': args.seconds, 'requests': args.requests, 'tokens': args.tokens,
-                               'delegations': args.delegations},
+                               'delegations': args.delegations, 'inference_profile': profile.metadata(),
+                               'principal_max_tokens': principal_max, 'worker_max_tokens': worker_max,
+                               'capture': capture_mode, 'wire_capture': wire_capture},
+                    'context_observation': context,
                     'elapsed_seconds': turn.elapsed_seconds, 'counts': asdict(turn.counts),
                     'model_usage': [asdict(m) for m in turn.model_usage], 'events': [asdict(e) for e in turn.events],
                     'error': turn.error, 'drained': turn.drained, 'behavior_trace': reference,

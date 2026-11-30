@@ -27,7 +27,7 @@ def test_reject_nonlocal_or_ambiguous_origin(url):
         local_origin(url)
 
 
-def preflight(*, cloud=True, remote_tag=False, remote_show=False, missing=False, tools=True, old=False):
+def preflight(*, cloud=True, remote_tag=False, remote_show=False, missing=False, tools=True, old=False, require_tools=True):
     async def run():
         seen = []
         def handle(request):
@@ -46,7 +46,8 @@ def preflight(*, cloud=True, remote_tag=False, remote_show=False, missing=False,
             return httpx.Response(200, json={'capabilities': ['completion', 'tools'] if tools else ['completion'],
                                              'remote_model': 'remote' if remote_show else ''})
         async with httpx.AsyncClient(transport=httpx.MockTransport(handle), trust_env=False) as client:
-            result = await verify_local_models(client, 'http://127.0.0.1:11434', 'principal', 'worker', 'worker')
+            result = await verify_local_models(client, 'http://127.0.0.1:11434', 'principal', 'worker', 'worker',
+                                               require_principal_tools=require_tools)
         assert seen == ['/api/status', '/api/tags', '/api/show', '/api/show']
         return result
     return asyncio.run(run())
@@ -69,3 +70,7 @@ def test_preflight_denies_cloud_remote_missing_or_unsupported_model(kwargs):
 def test_preflight_fails_closed_when_server_cannot_attest_cloud_status():
     with pytest.raises(httpx.HTTPStatusError):
         preflight(old=True)
+
+
+def test_standalone_principal_does_not_require_tools():
+    assert preflight(tools=False, require_tools=False)[0].name == 'principal'
