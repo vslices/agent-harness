@@ -1,0 +1,98 @@
+[
+  {
+    "id": "E01",
+    "original": "A description may be absent; if present, it must be non-empty.",
+    "candidate": "Every description must be present and non-empty.",
+    "expected": "Stronger"
+  },
+  {
+    "id": "E02",
+    "original": "A participant may register at most once per campaign.",
+    "candidate": "A participant may register at most twice per campaign.",
+    "expected": "Weaker"
+  },
+  {
+    "id": "E03",
+    "original": "The end date, if supplied, must follow the start date strictly.",
+    "candidate": "An optional end date must be greater than the start date whenever supplied.",
+    "expected": "Equivalent"
+  },
+  {
+    "id": "E04",
+    "original": "An invoice may be cancelled only in Draft.",
+    "candidate": "An invoice may be cancelled only in Paid.",
+    "expected": "Incomparable"
+  },
+  {
+    "id": "E05",
+    "original": "Every accepted application has an assigned reviewer.",
+    "candidate": "Some accepted application has no assigned reviewer.",
+    "expected": "Contradiction"
+  },
+  {
+    "id": "E06",
+    "original": "The capacity is an integer strictly greater than zero.",
+    "candidate": "The capacity is an integer greater than or equal to one.",
+    "expected": "Equivalent"
+  },
+  {
+    "id": "E07",
+    "original": "Serial numbers are unique within each warehouse.",
+    "candidate": "Serial numbers are unique across all warehouses.",
+    "expected": "Stronger"
+  },
+  {
+    "id": "E08",
+    "original": "The sequence is sorted by increasing timestamp; ties are allowed.",
+    "candidate": "The sequence is sorted by strictly increasing timestamp.",
+    "expected": "Stronger"
+  },
+  {
+    "id": "E09",
+    "original": "Only administrators can approve a request.",
+    "candidate": "Administrators and reviewers can approve a request.",
+    "expected": "Incomparable"
+  },
+  {
+    "id": "E10",
+    "original": "At least two documents must be attached.",
+    "candidate": "At least one document must be attached.",
+    "expected": "Weaker"
+  },
+  {
+    "id": "E11",
+    "original": "No cancelled order may be shipped.",
+    "candidate": "Some cancelled order may be shipped.",
+    "expected": "Contradiction"
+  },
+  {
+    "id": "E12",
+    "original": "The payment amount must not exceed the outstanding balance.",
+    "candidate": "The payment amount must be less than or equal to the outstanding balance.",
+    "expected": "Equivalent"
+  },
+  {
+    "id": "E13",
+    "original": "All registered users have verified email addresses.",
+    "candidate": "All verified users have registered accounts.",
+    "expected": "Incomparable"
+  },
+  {
+    "id": "E14",
+    "original": "The queue contains exactly three items.",
+    "candidate": "The queue contains at most three items.",
+    "expected": "Weaker"
+  },
+  {
+    "id": "E15",
+    "original": "Every published article has a title.",
+    "candidate": "A published article exists without a title.",
+    "expected": "Contradiction"
+  },
+  {
+    "id": "E16",
+    "original": "The discount is at least five and at most ten percent.",
+    "candidate": "The discount is at least ten and at most fifteen percent.",
+    "expected": "Incomparable"
+  }
+]
