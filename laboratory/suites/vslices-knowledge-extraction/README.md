@@ -38,10 +38,10 @@ pwsh -File scripts/harness.ps1 -Action Prepare
 Pop-Location
 $env:PYTHONPATH = $harness
 $env:PYTHONNOUSERSITE = "1"
-uv run --project "$harness/vendor/tsdantic-ai" --python 3.12 --frozen --package pydantic-ai-slim --no-default-groups --extra jsonschema --extra openai python "$lab/$suite/run.py" --executor harness --groups AF --domain community-campaign --precision Q8 --attempts 1 --segments 1 --run-id harness-smoke
+uv run --project "$harness/vendor/tsdantic-ai" --python 3.12 --frozen --package pydantic-ai-slim --no-default-groups --extra jsonschema --extra openai python "$lab/$suite/run.py" --executor harness --groups AF --domain community-campaign --precision Q8 --model-sizes 2b --attempts 1 --segments 1 --run-id harness-smoke
 ~~~
 
-Use the actual prepared environment/path and check the harness launcher documentation if uv setup differs. This adapter has not been executed against the installed fork or Ollama yet. Run a tiny pilot before the complete plan. The harness pin requires exact clean tracked checkout, and exact TSdantic AI revision. Harness A-F are existing groups, not a claim of successful real-model tool calling.
+Use --model-sizes 2b to isolate a principal for a pilot; default all three. Non-A groups require advertised tool support for selected principals. Use the actual prepared environment/path and check the harness launcher documentation if uv setup differs. This adapter has not been executed against the installed fork or Ollama yet. Run a tiny pilot before the complete plan. The harness pin requires exact clean tracked checkout, and exact TSdantic AI revision. Harness A-F are existing groups, not a claim of successful real-model tool calling.
 
 ## Review
 ~~~powershell

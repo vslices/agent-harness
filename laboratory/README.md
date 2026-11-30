@@ -36,3 +36,7 @@ For 007/008, prioritize quantifiers, negation, optionality, inclusive/exclusive 
 - profiles/: derived observations, not universal model abilities
 
 Historical results are exploratory and not deployment guarantees. The initial corpus is small; no universal equivalence of Q8 and 16-bit weights has been established.
+
+## VSlices extraction suite
+
+[Eight-domain portable corpus and direct/harness adapters](suites/vslices-knowledge-extraction/README.md). Pilot v1; five repetitions, both precision variants, C1 and D2/D3/D5/D7/D11. Separate reference and shared semantic adjudication. This suite is not the prior isolated classification experiment.

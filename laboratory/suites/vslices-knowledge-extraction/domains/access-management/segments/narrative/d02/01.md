@@ -1,6 +1,6 @@
 When we grant access, we record who gets which role on which resource.
 
-We don't allow duplicate active grants for the same person, role and resource.
+We don't allow duplicate active grants for the same subject, role and resource.
 
 Each role is made up of a set of permissions.
 

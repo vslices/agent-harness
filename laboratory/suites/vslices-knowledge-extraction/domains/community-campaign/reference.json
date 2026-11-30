@@ -13,7 +13,7 @@
     "kind": "constraint",
     "meaning": "A campaign name must not be empty.",
     "evidence": {
-      "narrative": "We never let someone save a campaign with a blank name.",
+      "narrative": "We don't allow campaign names to be blank.",
       "specification": "A campaign name must not be empty."
     }
   },

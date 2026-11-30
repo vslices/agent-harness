@@ -135,7 +135,9 @@ def plan(args, domain):
     rows = []
     for precision in (("Q8", "Full") if args.precision == "Both" else (args.precision,)):
         models = MODELS[precision]
-        for model in models:
+        for index, model in enumerate(models):
+            if ("2b", "0.8b", "0.6b")[index] not in args.model_sizes:
+                continue
             for group in (args.groups if args.executor == "harness" else ("direct",)):
                 for attempt in range(1, args.attempts + 1):
                     for source in SOURCES:
@@ -164,7 +166,7 @@ def api(path, body=None, timeout=30):
         return strict_json(response.read().decode("utf-8"))
 
 
-def preflight(tags, require_tools=False):
+def preflight(tags, require_tools=()):
     if api("/api/status").get("cloud", {}).get("disabled") is not True:
         raise ValueError("Start Ollama with OLLAMA_NO_CLOUD=1")
     available = {m["name"]: m for m in api("/api/tags")["models"]}
@@ -177,7 +179,7 @@ def preflight(tags, require_tools=False):
         show = api("/api/show", {"model": tag})
         if show.get("remote_host") or show.get("remote_model"):
             raise ValueError("Remote model")
-        if require_tools and "tools" not in show.get("capabilities", []):
+        if tag in require_tools and "tools" not in show.get("capabilities", []):
             raise ValueError("Harness principal must advertise tools: " + tag)
         result[tag] = {"digest": entry["digest"], "size": entry["size"], "details": entry.get("details"),
                        "template": show.get("template"), "parameters": show.get("parameters"),
@@ -395,6 +397,7 @@ def main():
     p.add_argument("--plan", action="store_true")
     p.add_argument("--precision", choices=["Both","Q8","Full"], default="Both")
     p.add_argument("--attempts", type=int, default=5)
+    p.add_argument("--model-sizes", nargs="+", choices=["2b","0.8b","0.6b"], default=["2b","0.8b","0.6b"])
     p.add_argument("--segments", type=int, nargs="+", choices=SEGMENTS, default=list(SEGMENTS))
     p.add_argument("--executor", choices=["direct","harness"], default="direct")
     p.add_argument("--groups", default="AF")
@@ -418,6 +421,7 @@ def main():
     if (min(args.attempts,args.seconds,args.context,args.output_tokens,args.worker_tokens,args.requests,args.tokens)<1
             or args.delegations<0 or not args.groups or set(args.groups)-set("ABCDEF")
             or len(set(args.groups))!=len(args.groups) or len(set(args.segments))!=len(args.segments)
+            or len(set(args.model_sizes))!=len(args.model_sizes)
             or len(set(args.domain))!=len(args.domain) or ("all" in args.domain and len(args.domain)!=1)):
         p.error("Invalid experiment dimensions")
     selected = names if args.domain == ["all"] else args.domain
@@ -425,8 +429,7 @@ def main():
         for name in selected:
             load_domain(name)
             rows=plan(args,name)
-            expected=len(args.segments) # scenario dimension is checked separately
-            expected_calls=(2 if args.precision=="Both" else 1)*3*args.attempts*2*sum(args.segments)
+            expected_calls=(2 if args.precision=="Both" else 1)*len(args.model_sizes)*args.attempts*2*sum(args.segments)
             if args.executor=="harness":
                 expected_calls*=len(args.groups)
             assert len(rows)==expected_calls and len({x["id"] for x in rows})==expected_calls
@@ -448,8 +451,17 @@ def main():
             raise ValueError("Use the documented pinned harness checkout")
         if revision(Path(pydantic_ai.__file__).resolve().parent)!=(harness_path/"tsdantic-revision.txt").read_text().strip():
             raise ValueError("Use exact pinned TSdantic AI checkout")
-    tags=[tag for g in (("Q8","Full") if args.precision=="Both" else (args.precision,)) for tag in MODELS[g]]
-    metadata=preflight(tags,require_tools=args.executor=="harness")
+    precisions=("Q8","Full") if args.precision=="Both" else (args.precision,)
+    principals=[tag for g in precisions for i,tag in enumerate(MODELS[g])
+                if ("2b","0.8b","0.6b")[i] in args.model_sizes]
+    tags=list(principals)
+    if args.executor=="harness":
+        if any(g in args.groups for g in "EF"):
+            tags.extend(MODELS[g][1] for g in precisions)
+        if "F" in args.groups:
+            tags.extend(MODELS[g][2] for g in precisions)
+    tags=list(dict.fromkeys(tags))
+    metadata=preflight(tags,require_tools=principals if args.executor=="harness" and args.groups!="A" else ())
     version=api("/api/version")["version"]
     print(f"Run ID: {args.run_id}",flush=True)
     for name in selected:

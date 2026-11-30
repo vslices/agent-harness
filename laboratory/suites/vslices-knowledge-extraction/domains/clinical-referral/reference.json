@@ -22,17 +22,17 @@
     "kind": "constraint",
     "meaning": "A referral must contain a nonempty clinical reason.",
     "evidence": {
-      "narrative": "We can't submit a referral with a blank clinical reason.",
+      "narrative": "Every referral has to contain a clinical reason, and it can't be blank.",
       "specification": "A referral must contain a nonempty clinical reason."
     }
   },
   {
     "id": "K04",
     "kind": "actor",
-    "meaning": "An authorized clinician submits the referral.",
+    "meaning": "Only an authorized clinician may submit a referral.",
     "evidence": {
       "narrative": "Only an authorized clinician submits referrals.",
-      "specification": "An authorized clinician submits the referral."
+      "specification": "Only an authorized clinician may submit a referral."
     }
   },
   {

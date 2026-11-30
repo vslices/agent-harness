@@ -2,7 +2,7 @@ For each referral we record the patient and the specialty they're being referred
 
 We use exactly three priority labels for referrals: routine, urgent and emergency.
 
-We can't submit a referral with a blank clinical reason.
+Every referral has to contain a clinical reason, and it can't be blank.
 
 Only an authorized clinician submits referrals.
 
