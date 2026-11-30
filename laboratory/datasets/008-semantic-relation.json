@@ -49,8 +49,8 @@
   },
   {
     "id": "E09",
-    "original": "Only administrators can approve a request.",
-    "candidate": "Administrators and reviewers can approve a request.",
+    "original": "Every approval is performed by an administrator.",
+    "candidate": "Every approval is performed by a reviewer.",
     "expected": "Incomparable"
   },
   {
@@ -61,8 +61,8 @@
   },
   {
     "id": "E11",
-    "original": "No cancelled order may be shipped.",
-    "candidate": "Some cancelled order may be shipped.",
+    "original": "No cancelled order is shipped.",
+    "candidate": "At least one cancelled order is shipped.",
     "expected": "Contradiction"
   },
   {
