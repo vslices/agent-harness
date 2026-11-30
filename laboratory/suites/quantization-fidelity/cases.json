@@ -51,7 +51,7 @@
   },
   {
     "id": "Q11",
-    "prompt": "Return only JSON with key allowed and a boolean value: A draft request can be cancelled. The request is paid.",
+    "prompt": "Return only JSON with key allowed and a boolean value: A request can be cancelled only while Draft. The request is Paid.",
     "reference": "{\"allowed\":false}"
   },
   {

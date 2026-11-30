@@ -1,0 +1,19 @@
+name: Quantization fidelity offline checks
+on:
+  pull_request:
+    paths:
+      - 'laboratory/suites/quantization-fidelity/**'
+      - '.github/workflows/quantization-fidelity.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python laboratory/suites/quantization-fidelity/run.py --plan
+      - run: python laboratory/suites/quantization-fidelity/test_suite.py
+      - run: python -m py_compile laboratory/suites/quantization-fidelity/gguf.py
