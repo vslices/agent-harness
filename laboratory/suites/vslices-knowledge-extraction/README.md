@@ -51,3 +51,19 @@ python "$suite/evaluate.py" score --domain community-campaign --runs results/kno
 ~~~
 
 Compare matched dimensions only; smoke and full runs are not directly equivalent. The report from run.py is structural/evidence coverage, not semantic truth. Manual adjudication is intentional.
+
+## PowerShell direct convenience launcher
+
+From the repository root:
+
+~~~powershell
+.\laboratory.ps1 -ListDomains
+.\laboratory.ps1 -Verify
+.\laboratory.ps1 -Domain community-campaign -Plan
+.\laboratory.ps1 -Domain community-campaign -Precision Q8 -Attempts 1 -Segments 1,11 -RunId smoke-01
+.\laboratory.ps1 -Domain community-campaign -RunId campaign-v1
+.\laboratory.ps1 -Domain all -RunId all-v1
+# Resume with identical arguments plus -Resume.
+Compress-Archive -Path 'results/knowledge-extraction/community-campaign/campaign-v1' -DestinationPath 'campaign-v1.zip'
+~~~
+The convenience launcher is direct-only; use the Python/uv command above for the pinned harness. Compress only after the domain is complete or stopped and its lock released. Keep original JSONL and manifest together.
