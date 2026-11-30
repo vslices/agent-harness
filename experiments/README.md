@@ -34,3 +34,15 @@ PYTHONPATH="$PWD" uv run --project ../tsdantic-ai --python 3.12 --frozen \
 Then use --groups ABCDEF and multiple repetitions/order seeds. The runner checks clean tracked revisions of both repositories and exact model metadata. The JSONL file is append-only by run_id; it retains individual errors/outputs rather than discarding failures. Interrupted runs may be incomplete; compare only with disclosed coverage and include failure rates. Do not commit private corpus data or outputs. Record machine/hardware, OS, server flags, background load, cache policy and context sizes separately.
 
 Metrics: per-trial quality, wall time, aggregate and per-role token/request counts, delegation events (including validation/authorization failures), and /api/ps sampled max loaded-model bytes and sampled VRAM bytes. Samples are not exact peaks, RAM RSS, or memory bandwidth. They may include previously loaded models. Unavailable metrics are null, including monetary cost and energy. Measure actual energy externally and calculate cost from documented local tariffs if needed. Compare paired tasks with uncertainty, rather than drawing conclusions from one trial or treating deterministic simulations as cognitive data.
+
+## Expanded cognitive corpus (R08)
+
+The existing four-case corpus is still the smallest smoke test. The versioned synthetic-v1 generator provides 36 development and 36 evaluation cases (4 families × 3 nominal difficulty levels × 3 variants), including cases where the correct answer is empty. The two public splits are disjoint but NOT blind/held out from the code author. Generate a new file, do not overwrite a prior one:
+
+```bash
+mkdir -p results
+python -m agent_harness.benchmark --split development --output results/corpus-development.json
+python -m agent_harness.benchmark --split evaluation --output results/corpus-evaluation.json
+```
+
+PowerShell: `pwsh -File scripts/harness.ps1 -Action Corpus -Split development` (and evaluation). The generator needs no model SDK. The task families are explicit requirements (verbatim evidence), conflicting claim pairs (same subject/attribute, distinct value), finite feasibility (inclusive numeric/conditional constraints), and ordered event-state reconstruction (SET/ADD/REMOVE). Derived answers are computed by deterministic rules and independently checked from emitted input. Exact list/set scoring ignores ordering, penalizes duplicates and extras, and treats a valid empty answer on a zero-label case as perfect; invalid JSON always scores zero. No inference results or claims of general intelligence yet. Difficulty is a structural proxy; do not tune on the evaluation split and then report it as independent. Human review and additional independent data are needed for stronger claims.

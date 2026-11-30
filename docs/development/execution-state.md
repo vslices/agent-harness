@@ -18,3 +18,5 @@ Active objective: empirical verification on local hardware and finish inherited 
 ## Experimental readiness extension
 
 Owner approved R07/R08/R12. Fork 124937f corrects formatting and third-party validator typing based on inherited CI logs; runtime pin remains 9c31a21. CodSpeed upload failed HTTP 401 (no external credentials). Harness base e6d6e79 passed both CI runs 46325966750/46325962505. R07 adds read-only doctor, Windows PowerShell launcher and tests; new CI pending. Next: R08 benchmark and R12 coverage-aware reporting. Real Ollama/hardware still unavailable in this environment. H009 remains in force.
+
+R08: synthetic-v1 public development/evaluation generator, 36 cases each, four families, three nominal levels, explicit empty-answer cases, strict JSON scoring, independent oracle tests and corpus selector. Original smoke fixture unchanged. Implementation authored; CI pending. R12 next: manifests, selection flags, coverage and paired reporting.

@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('Prepare', 'Verify', 'Doctor', 'Chat', 'Experiment')]
+    [ValidateSet('Prepare', 'Verify', 'Doctor', 'Chat', 'Experiment', 'Corpus')]
     [string]$Action,
     [string]$ForkPath = 'vendor/tsdantic-ai',
     [string]$Endpoint = 'http://127.0.0.1:11434/v1',
@@ -19,6 +19,7 @@ param(
     [ValidateRange(1, 1000)][int]$Repetitions = 1,
     [int]$OrderSeed = 42,
     [string]$Corpus = 'experiments/corpus.json',
+    [ValidateSet('development', 'evaluation')][string]$Split = 'development',
     [string]$Results,
     [string]$Prompt,
     [string]$Trace
@@ -46,8 +47,19 @@ function Absolute-Path([string]$Path) {
 
 Push-Location $root
 try {
-    $null = Get-Command git -ErrorAction Stop
     $null = Get-Command uv -ErrorAction Stop
+    if ($Action -eq 'Corpus') {
+        $env:PYTHONPATH = $root
+        $env:PYTHONNOUSERSITE = '1'
+        $target = if ($PSBoundParameters.ContainsKey('Corpus')) { Absolute-Path $Corpus } else {
+            Absolute-Path ("results/corpus-$Split.json")
+        }
+        $null = New-Item -ItemType Directory -Force (Split-Path $target -Parent)
+        Invoke-Checked uv @('run', '--no-project', '--python', '3.12', 'python', '-m',
+            'agent_harness.benchmark', '--split', $Split, '--output', $target)
+        return
+    }
+    $null = Get-Command git -ErrorAction Stop
     $fork = Absolute-Path $ForkPath
     $pin = (Get-Content (Join-Path $root 'tsdantic-revision.txt') -Raw).Trim()
     if ($pin -notmatch '^[0-9a-f]{40}$') { throw 'Invalid TSdantic revision pin' }
@@ -81,7 +93,7 @@ try {
         }
         'Verify' {
             $testFiles = @('tests/test_runtime.py', 'tests/test_local_config.py', 'tests/test_lab.py',
-                'tests/test_doctor.py', 'tests/test_agents.py', 'tests/test_ollama_wire.py')
+                'tests/test_doctor.py', 'tests/test_benchmark.py', 'tests/test_agents.py', 'tests/test_ollama_wire.py')
             Invoke-Checked uv ($run + @('--with', 'pytest==9.0.2', '--with', 'httpx==0.28.1',
                 'python', '-m', 'pytest', '--noconftest', '-c', 'tests/pytest-native.ini',
                 '-p', 'no:cacheprovider', '-q') + $testFiles)
