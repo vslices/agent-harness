@@ -150,8 +150,8 @@ def build_plan(trace, sequence, alternative, hypothesis, repetitions=1, order_se
     variants = {'original': copy.deepcopy(body), 'withheld': copy.deepcopy(body), 'alternative': copy.deepcopy(body)}
     variants['withheld']['messages'][index]['content'] = canonical(
         {'intervention': 'contribution withheld; no subordinate evidence provided'}).decode()
-    variants['alternative']['messages'][index]['content'] = json.dumps(alternative, ensure_ascii=False,
-                                                                        separators=(',', ':'), allow_nan=False)
+    # Stable across sorted plan persistence and reload, including nested object keys.
+    variants['alternative']['messages'][index]['content'] = canonical(alternative).decode()
     require(alternative != data['result'], 'Alternative must differ from original contribution')
     planned = [(rep, condition) for rep in range(repetitions) for condition in CONDITIONS]
     random.Random(order_seed).shuffle(planned)

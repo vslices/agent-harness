@@ -53,6 +53,9 @@ def test_variants_change_only_one_tool_return(tmp_path):
         assert modified == body
     assert json.loads(variants['alternative']['messages'][2]['content']) == alternative
     assert verify_plan(plan, trace)[0] == variants
+    persisted = tmp_path / 'persisted-plan.json'
+    write_new(persisted, plan)
+    assert verify_plan(json.loads(persisted.read_text()), trace)[0] == variants
     bad = copy.deepcopy(plan)
     bad['trials'][0]['body_sha256'] = 'forged'
     with pytest.raises(ValueError, match='does not match'):
