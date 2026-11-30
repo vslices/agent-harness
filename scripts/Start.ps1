@@ -29,7 +29,9 @@ try {
         $previous[$name]=[Environment]::GetEnvironmentVariable($name,'Process')
         [Environment]::SetEnvironmentVariable($name,$vars[$key],'Process')
     }
-    & dotnet run -c Release --project (Join-Path $root 'AppHost/AppHost.csproj')
+    $appHost = Join-Path $root 'AppHost/bin/Release/net10.0/AppHost.dll'
+    if (!(Test-Path $appHost)) { throw 'Prepare with -WithAspire first.' }
+    & dotnet $appHost
     if ($LASTEXITCODE -ne 0) { throw "AppHost failed ($LASTEXITCODE)" }
 }
 finally {
