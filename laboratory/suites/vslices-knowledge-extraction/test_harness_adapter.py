@@ -50,14 +50,14 @@ def server(*, tools=True):
                 return
             calls.append(data)
             model = data["model"]
-            tools = {t["function"]["name"] for t in data.get("tools") or []}
+            offered_tools = {t["function"]["name"] for t in data.get("tools") or []}
             completed = [m for m in data["messages"] if m["role"] == "tool"]
             finish = "stop"
             if model == "extract":
                 message = {"role": "assistant", "content": json.dumps({
                     "constraints": [{"evidence": "Name must be unique", "rule": "unique", "kind": "required"}],
                     "unresolved": []})}
-            elif model == "principal" and "delegate" in tools and not completed:
+            elif model == "principal" and "delegate" in offered_tools and not completed:
                 finish = "tool_calls"
                 message = {"role": "assistant", "content": None, "tool_calls": [{"id": "call_1", "type": "function",
                     "function": {"name": "delegate", "arguments": json.dumps({"capability": "extract",
