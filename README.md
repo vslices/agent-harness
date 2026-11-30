@@ -33,7 +33,8 @@ Los documentos son materia prima para continuar la investigación; no constituye
 ## MVP experimental
 
 - [Ejecución local, configuración y seguridad](docs/development/local-run.md)
-- [Laboratorio A–F y rúbrica](experiments/README.md)
+- [Laboratorio A–F, corpus, reanudación e informes](experiments/README.md)
+- [Protocolo de ablaciones controladas](docs/research/2026-11-29/controlled-ablations.md)
 - [Checkpoint operativo](docs/development/execution-state.md)
 - [Roadmap y condiciones de término](docs/development/roadmap.md)
 

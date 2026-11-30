@@ -59,3 +59,13 @@ pwsh -File scripts/harness.ps1 -Action Experiment -Groups AF -Repetitions 1
 ```
 
 Prepare clones the exact fork into ignored vendor/tsdantic-ai if absent and installs the locked dependencies. For existing checkouts it rejects a mismatched pin or dirty files, never resets them. Verify exercises software tests without an actual model; Doctor performs metadata-only loopback checks, does not change server settings, pull models or generate tokens. Start your own Ollama with cloud disabled before Doctor. Supply exact installed tags, including quantization suffixes if present; defaults are examples. The Doctor's ready status is not an inference result. The launcher restores its process environment and working directory; it may create the requested output directory and a pinned virtual environment. No automatic installation of Git, uv, Ollama or weights.
+
+### Generate, select and report experiments on Windows
+
+```powershell
+pwsh -File scripts/harness.ps1 -Action Corpus -Split development
+pwsh -File scripts/harness.ps1 -Action Experiment -Groups AF -Corpus results/corpus-development.json -Family state -Difficulty easy -Results results/state-smoke.jsonl
+pwsh -File scripts/harness.ps1 -Action Report -Corpus results/corpus-development.json -Results results/state-smoke.jsonl -Manifest '<path printed by Experiment>' -ReportJson results/state-report.json -ReportMarkdown results/state-report.md
+```
+
+Corpus and Report do not require the fork or an inference server, only uv/Python. Both refuse to overwrite output files. To resume the same experiment, repeat the original Experiment arguments with the exact -Manifest path and -Results. The runner verifies the original revisions, corpus hash, model metadata, policy, trial order, host facts and intact ordered records; it skips already recorded failures as well as successes. See the recovery cautions in experiments/README.md. For initial hardware exploration use a small case subset and exact installed tags, not necessarily the target 9B/4B/0.8B combination.

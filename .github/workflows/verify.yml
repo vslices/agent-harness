@@ -77,3 +77,6 @@ jobs:
       - name: Verify the pinned PowerShell launcher without models
         shell: pwsh
         run: ./scripts/harness.ps1 -Action Verify
+      - name: Exercise PowerShell corpus and report actions
+        shell: pwsh
+        run: ./tests/test_launcher.ps1
