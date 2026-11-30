@@ -1,0 +1,6 @@
+[submodule "runtime"]
+	path = runtime
+	url = https://github.com/vslices/agent-harness.git
+[submodule "ui"]
+	path = ui
+	url = https://github.com/vslices/IronPrompt.git

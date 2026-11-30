@@ -1,0 +1,49 @@
+name: Verify pinned desktop composition
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: desktop-composition-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows-e2e:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: vslices/tsdantic-ai
+          ref: 9c31a2167174e51222d07dab10c195ad7c49040f
+          path: runtime/vendor/tsdantic-ai
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        with:
+          enable-cache: false
+      - name: Verify gitlinks and prepare pinned modules
+        shell: pwsh
+        run: ./scripts/Prepare.ps1 -ForE2E
+      - name: Native provider smoke
+        shell: pwsh
+        run: ./artifacts/provider-smoke/ProviderSmoke.exe
+      - name: Aspire composition E2E (scripted local provider)
+        shell: pwsh
+        run: uv run --no-project --python 3.12 python tests/run_composition_e2e.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: agent-harness-composed-win-x64
+          path: |
+            artifacts/chat/
+            ui/LICENSE.txt
+            docs/development/desktop-composition.md
+          if-no-files-found: error
+          retention-days: 7

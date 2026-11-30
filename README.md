@@ -26,10 +26,18 @@ El sistema mantiene una inteligencia principal conversacional y permite que esta
 
 ## Estado
 
-Investigación exploratoria iniciada el 29 de noviembre de 2026. No hay aún implementación, dependencias seleccionadas definitivamente ni resultados experimentales propios. Las decisiones de alcance se distinguen de hipótesis, propuestas y afirmaciones de terceros.
+La investigación exploratoria se inició el 29 de noviembre de 2026. Esta rama incorpora una composición experimental de dos submódulos fijados: runtime y cliente nativo. No implica validación científica de modelos reales ni publicación formal. Las ramas de investigación conservan su propia continuidad. Las decisiones de alcance se distinguen de hipótesis, propuestas y afirmaciones de terceros.
 
 Los documentos son materia prima para continuar la investigación; no constituyen especificaciones normativas de VSlices ni ADRs aprobados. Los resultados de terceros requieren reproducibilidad y validación de versiones antes de orientar compras o elecciones de arquitectura.
 
 ## Convención de continuidad
 
 Registrar nuevas investigaciones en `docs/research/YYYY-MM-DD/` con fuentes primarias, versión o fecha, hallazgos, límites y preguntas abiertas. Conservar datos negativos y distinguir resultados reportados de resultados reproducidos. No almacenar credenciales, prompts personales sensibles ni información confidencial de clientes.
+
+## Composición de uso
+
+- `runtime/`: runtime headless fijado a un commit sin submódulos (mismo repositorio, rama de desarrollo independiente).
+- `ui/`: fork de IronPrompt, cliente Avalonia NativeAOT fijado.
+- `AppHost/`: Aspire opcional para desarrollo y pruebas, no dependencia del cliente publicado.
+
+[Preparación, ejecución y pruebas E2E](docs/development/desktop-composition.md).
