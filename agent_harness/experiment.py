@@ -185,6 +185,8 @@ async def execute(args) -> int:
                     'run_id': run_id, 'manifest_sha256': manifest_sha, 'segment_id': segment_id,
                     'trial_index': index, 'case': case.id, 'group': group.id, 'evidence_kind': evidence_kind,
                     'models': common['models'],
+                    **({'ollama_version': server_version, 'inference_profile': profile.metadata()}
+                       if wire_capture else {}),
                 }) as recorder:
                     turn = await harness.run(case.prompt(), policy=policy, limits=limits, recorder=recorder)
                 reference = recorder.reference() if recorder else None

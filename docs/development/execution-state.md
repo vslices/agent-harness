@@ -33,3 +33,5 @@ Review both draft PRs. On the actual local host, run Doctor with exact installed
 ## Pre-execution R15/R16/R19
 
 Owner authorized before-execution extensions while standalone lab v1 runs continue. R15 implemented requested inference profile, per-role caps, A-only tool preflight fix, post-request resident context snapshot, explicit full+wire capture, native lifecycle linkage and PowerShell flags. Previous checkpoint f4b404f green in 46331577308/46331571250. New CI pending. Next: bounded counterfactual planner/executor, provenance, and isolated semantic-lab v2 adapter. Do not alter active research branch or its result files.
+
+R16 implementation: complete externally hash-verified full+wire trace, accepted delegation boundary, exact original/withheld/alternative request variants, source model/version and schema pin, immutable plan, one local response per randomized trial, no tools executed, chained result evidence and offline inspection. Windows actions and deterministic/scripted HTTP tests authored; CI pending. Counterfactuals do not restore model internal state or perform full agent continuation. Next: provenance register and isolated semantic lab adapter.

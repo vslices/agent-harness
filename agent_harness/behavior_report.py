@@ -38,6 +38,9 @@ def behavior_report(manifest_path, results_path, corpus_path):
                 expected = {'run_id': manifest['run_id'], 'manifest_sha256': digest,
                             'segment_id': row['segment_id'], 'trial_index': index, 'case': row['case'],
                             'group': group, 'evidence_kind': manifest['evidence_kind'], 'models': manifest['models']}
+                if manifest['policy'].get('wire_capture'):
+                    expected.update(ollama_version=manifest['ollama_version'],
+                                    inference_profile=manifest['policy']['inference_profile'])
                 require(trace.header['identity'] == expected, 'Trace identity mismatch')
                 require(trace.header['mode'] == mode and trace.header['trace_id'] == reference['trace_id']
                         and trace.complete == reference['complete'], 'Trace reference mismatch')

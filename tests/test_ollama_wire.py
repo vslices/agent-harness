@@ -269,3 +269,40 @@ def test_wire_capture_requires_full_mode(tmp_path):
     config.capture, config.capture_wire = 'behavioral', True
     with pytest.raises(ValueError, match='full'):
         asyncio.run(main(config))
+
+
+def test_counterfactual_single_response_with_actual_sdk_wire(tmp_path):
+    from agent_harness.counterfactual import build_plan, execute, inspect_results, write_new
+    trace = tmp_path / 'chat.jsonl'
+    with server() as (endpoint, requests):
+        config = args(endpoint, trace)
+        config.capture, config.capture_wire = 'full', True
+        config.behavior_dir = tmp_path / 'behavior'
+        config.seed, config.reasoning = 42, 'off'
+        assert asyncio.run(main(config)) == 0
+        ref = json.loads(trace.read_text())['behavior_trace']
+        source = config.behavior_dir / ref['file']
+        captured = load_trace(source, ref['sha256'])
+        event = next(r for r in captured.rows if r['kind'] == 'delegation_end' and r['data']['outcome'] == 'accepted')
+        import copy
+        alternative = copy.deepcopy(event['data']['result'])
+        alternative['constraints'][0]['rule'] = 'deliberately different'
+        plan, variants, _ = build_plan(captured, event['seq'], alternative, 'H-integration', seconds=15)
+        plan_path, results_path = tmp_path / 'plan.json', tmp_path / 'counterfactual.jsonl'
+        write_new(plan_path, plan)
+        before = len([p for p, _ in requests if p == '/v1/chat/completions'])
+        assert asyncio.run(execute(plan_path, source, results_path, endpoint, evidence_kind='scripted-test')) == 0
+        calls = [b for p, b in requests if p == '/v1/chat/completions'][before:]
+        assert calls == [variants[t['condition']] for t in plan['trials']]
+        assert all(body['model'] == 'principal' for body in calls)
+        summary = inspect_results(plan_path, results_path)
+        assert summary['observed'] == summary['planned'] == 3
+        assert summary['evidence_kind'] == 'scripted-test'
+        bad = {'unresolved': []}
+        invalid, _, _ = build_plan(captured, event['seq'], bad, 'H-invalid', seconds=15)
+        invalid_path = tmp_path / 'invalid-plan.json'
+        write_new(invalid_path, invalid)
+        before = len([p for p, _ in requests if p == '/v1/chat/completions'])
+        with pytest.raises(ValueError, match='violates response schema'):
+            asyncio.run(execute(invalid_path, source, tmp_path / 'invalid-results.jsonl', endpoint))
+        assert len([p for p, _ in requests if p == '/v1/chat/completions']) == before

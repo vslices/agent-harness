@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('Prepare', 'Verify', 'Doctor', 'Chat', 'Experiment', 'Corpus', 'Report', 'Replay', 'BehaviorReport')]
+    [ValidateSet('Prepare', 'Verify', 'Doctor', 'Chat', 'Experiment', 'Corpus', 'Report', 'Replay', 'BehaviorReport', 'CounterfactualPlan', 'CounterfactualRun', 'CounterfactualInspect')]
     [string]$Action,
     [string]$ForkPath = 'vendor/tsdantic-ai',
     [string]$Endpoint = 'http://127.0.0.1:11434/v1',
@@ -42,7 +42,9 @@ param(
     [ValidateRange(1, 10000000)][int]$ExpectedContextTokens,
     [ValidateRange(1, 10000000)][int]$PrincipalMaxTokens = 2048,
     [ValidateRange(1, 10000000)][int]$WorkerMaxTokens = 1024,
-    [switch]$CaptureWire
+    [switch]$CaptureWire,
+    [string]$Alternative,
+    [string]$Hypothesis
 )
 
 $ErrorActionPreference = 'Stop'
@@ -98,6 +100,28 @@ try {
             $target = Absolute-Path $ReportJson
             $null = New-Item -ItemType Directory -Force (Split-Path $target -Parent)
             $arguments += @('--json-out', $target)
+        }
+        Invoke-Checked uv $arguments
+        return
+    }
+    if ($Action -eq 'CounterfactualPlan' -or $Action -eq 'CounterfactualInspect') {
+        $env:PYTHONPATH = $root
+        $env:PYTHONNOUSERSITE = '1'
+        if (-not $Manifest) { throw 'Supply -Manifest as the immutable counterfactual plan path.' }
+        $arguments = @('run', '--no-project', '--python', '3.12', 'python', '-m', 'agent_harness.counterfactual')
+        if ($Action -eq 'CounterfactualPlan') {
+            if (-not $BehaviorTrace -or -not $TraceHash -or -not $Sequence -or -not $Alternative -or -not $Hypothesis) {
+                throw 'Plan requires BehaviorTrace, TraceHash, Sequence (accepted delegation_end), Alternative and Hypothesis.'
+            }
+            $target = Absolute-Path $Manifest
+            $null = New-Item -ItemType Directory -Force (Split-Path $target -Parent)
+            $arguments += @('plan', '--trace', (Absolute-Path $BehaviorTrace), '--trace-sha256', $TraceHash,
+                '--delegation-sequence', "$Sequence", '--alternative', (Absolute-Path $Alternative),
+                '--hypothesis', $Hypothesis, '--repetitions', "$Repetitions", '--order-seed', "$OrderSeed",
+                '--seconds', "$Seconds", '--plan', $target)
+        } else {
+            if (-not $Results) { throw 'Inspect requires -Results.' }
+            $arguments += @('inspect', '--plan', (Absolute-Path $Manifest), '--results', (Absolute-Path $Results))
         }
         Invoke-Checked uv $arguments
         return
@@ -160,7 +184,7 @@ try {
         }
         'Verify' {
             $testFiles = @('tests/test_runtime.py', 'tests/test_local_config.py', 'tests/test_lab.py',
-                'tests/test_doctor.py', 'tests/test_inference_profile.py', 'tests/test_benchmark.py', 'tests/test_report.py', 'tests/test_behavior.py', 'tests/test_replay.py', 'tests/test_native_observation.py', 'tests/test_agents.py', 'tests/test_ollama_wire.py')
+                'tests/test_doctor.py', 'tests/test_inference_profile.py', 'tests/test_benchmark.py', 'tests/test_report.py', 'tests/test_behavior.py', 'tests/test_replay.py', 'tests/test_counterfactual.py', 'tests/test_native_observation.py', 'tests/test_agents.py', 'tests/test_ollama_wire.py')
             Invoke-Checked uv ($run + @('--with', 'pytest==9.0.2', '--with', 'httpx==0.28.1',
                 'python', '-m', 'pytest', '--noconftest', '-c', 'tests/pytest-native.ini',
                 '-p', 'no:cacheprovider', '-q') + $testFiles)
@@ -178,6 +202,16 @@ try {
                 $arguments += @('--trace', $tracePath)
             }
             Invoke-Checked uv $arguments
+        }
+        'CounterfactualRun' {
+            if (-not $Manifest -or -not $BehaviorTrace -or -not $Results) {
+                throw 'Run requires -Manifest, -BehaviorTrace and new -Results path.'
+            }
+            $target = Absolute-Path $Results
+            $null = New-Item -ItemType Directory -Force (Split-Path $target -Parent)
+            Invoke-Checked uv ($run + @('python', '-m', 'agent_harness.counterfactual', 'run',
+                '--plan', (Absolute-Path $Manifest), '--trace', (Absolute-Path $BehaviorTrace),
+                '--results', $target, '--endpoint', $Endpoint))
         }
         'Experiment' {
             if ($Manifest -and -not $Results) { throw 'Resume requires the original -Results path.' }

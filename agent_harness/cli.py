@@ -62,6 +62,13 @@ async def main(args) -> int:
     async with httpx2.AsyncClient(trust_env=False, follow_redirects=False, timeout=args.seconds,
                                   event_hooks=wire_hooks(origin, wire_capture)) as http:
         metadata = await verify_local_models(http, origin, args.principal, args.research, args.extract)
+        version = None
+        if wire_capture:
+            response = await http.get(origin + '/api/version')
+            response.raise_for_status()
+            version = response.json()['version']
+            if not isinstance(version, str) or not version:
+                raise ValueError('Invalid local Ollama version')
         client = AsyncOpenAI(base_url=f'{origin}/v1', api_key='local-only', organization='', project='',
                              max_retries=0, http_client=http)
         provider = OllamaProvider(openai_client=client)
@@ -89,7 +96,9 @@ async def main(args) -> int:
             turn_id = uuid4().hex
             with capture_to(getattr(args, 'behavior_dir', Path('results/behavior')), capture_mode,
                             {'turn_id': turn_id, 'mode': 'chat', 'evidence_kind': 'local-provider-unattested',
-                             'models': [asdict(m) for m in metadata]}) as recorder:
+                             'models': [asdict(m) for m in metadata],
+                             **({'ollama_version': version, 'inference_profile': profile.metadata()}
+                                if wire_capture else {})}) as recorder:
                 turn = await harness.run(prompt, history=history, policy=policy, limits=limits, recorder=recorder)
             reference = recorder.reference() if recorder else None
             context = await observe_context(http, origin, profile, tuple(m.name for m in metadata))
