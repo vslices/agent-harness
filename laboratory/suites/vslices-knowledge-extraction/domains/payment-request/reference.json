@@ -1,0 +1,101 @@
+[
+  {
+    "id": "K01",
+    "kind": "concept",
+    "meaning": "A payment request identifies a funding account and an amount.",
+    "evidence": {
+      "narrative": "When someone asks for payment, we record which funding account it comes from and how much they want.",
+      "specification": "A payment request identifies a funding account and an amount."
+    }
+  },
+  {
+    "id": "K02",
+    "kind": "constraint",
+    "meaning": "A payment request amount must be greater than zero.",
+    "evidence": {
+      "narrative": "We don't accept payment requests for zero or negative amounts.",
+      "specification": "A payment request amount must be greater than zero."
+    }
+  },
+  {
+    "id": "K03",
+    "kind": "relationship",
+    "meaning": "Each funding account has a collection of payment requests.",
+    "evidence": {
+      "narrative": "We keep all payment requests associated with their funding account.",
+      "specification": "Each funding account has a collection of payment requests."
+    }
+  },
+  {
+    "id": "K04",
+    "kind": "constraint",
+    "meaning": "An account's approved payment amounts must not exceed its allocated funds in aggregate.",
+    "evidence": {
+      "narrative": "We never approve more money across an account's requests than the account has been allocated.",
+      "specification": "An account's approved payment amounts must not exceed its allocated funds in aggregate."
+    }
+  },
+  {
+    "id": "K05",
+    "kind": "actor",
+    "meaning": "Only an assigned reviewer may approve a payment request.",
+    "evidence": {
+      "narrative": "Approval is reserved for the reviewer assigned to that payment request.",
+      "specification": "Only an assigned reviewer may approve a payment request."
+    }
+  },
+  {
+    "id": "K06",
+    "kind": "precondition",
+    "meaning": "A payment request may be approved only after submission.",
+    "evidence": {
+      "narrative": "Before approving a payment request, we require that it has been submitted.",
+      "specification": "A payment request may be approved only after submission."
+    }
+  },
+  {
+    "id": "K07",
+    "kind": "outcome",
+    "meaning": "Approving a payment request reserves its amount against available account funds.",
+    "evidence": {
+      "narrative": "When we approve a request, its amount is reserved from the account's available funds.",
+      "specification": "Approving a payment request reserves its amount against available account funds."
+    }
+  },
+  {
+    "id": "K08",
+    "kind": "transition",
+    "meaning": "A submitted payment request may be rejected with a nonempty reason.",
+    "evidence": {
+      "narrative": "We can reject a submitted request, but we have to write down a reason that isn't blank.",
+      "specification": "A submitted payment request may be rejected with a nonempty reason."
+    }
+  },
+  {
+    "id": "K09",
+    "kind": "outcome",
+    "meaning": "Cancelling an approved, unpaid request releases its reservation.",
+    "evidence": {
+      "narrative": "If we cancel a request that was approved but not paid, we free up the money reserved for it.",
+      "specification": "Cancelling an approved, unpaid request releases its reservation."
+    }
+  },
+  {
+    "id": "K10",
+    "kind": "exception",
+    "meaning": "A paid request cannot be cancelled; a separate reversal is required.",
+    "evidence": {
+      "narrative": "Once a request has been paid, cancellation is off the table; we have to create a separate reversal.",
+      "specification": "A paid request cannot be cancelled; a separate reversal is required."
+    }
+  },
+  {
+    "id": "K11",
+    "kind": "driver",
+    "meaning": "Reservations prevent committing the same funds twice.",
+    "evidence": {
+      "narrative": "We reserve funds so that we don't promise the same money twice.",
+      "specification": "Reservations prevent committing the same funds twice."
+    }
+  }
+]

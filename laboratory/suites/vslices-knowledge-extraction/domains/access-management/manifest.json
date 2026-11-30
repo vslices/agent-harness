@@ -1,0 +1,463 @@
+{
+  "version": 1,
+  "domain": "access-management",
+  "units": 11,
+  "sources": {
+    "narrative": {
+      "document": "sources/narrative.md",
+      "partitions": {
+        "1": [
+          {
+            "path": "sources/narrative.md",
+            "units": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          }
+        ],
+        "2": [
+          {
+            "path": "segments/narrative/d02/01.md",
+            "units": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "path": "segments/narrative/d02/02.md",
+            "units": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          }
+        ],
+        "3": [
+          {
+            "path": "segments/narrative/d03/01.md",
+            "units": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "path": "segments/narrative/d03/02.md",
+            "units": [
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "path": "segments/narrative/d03/03.md",
+            "units": [
+              8,
+              9,
+              10,
+              11
+            ]
+          }
+        ],
+        "5": [
+          {
+            "path": "segments/narrative/d05/01.md",
+            "units": [
+              1,
+              2
+            ]
+          },
+          {
+            "path": "segments/narrative/d05/02.md",
+            "units": [
+              3,
+              4
+            ]
+          },
+          {
+            "path": "segments/narrative/d05/03.md",
+            "units": [
+              5,
+              6
+            ]
+          },
+          {
+            "path": "segments/narrative/d05/04.md",
+            "units": [
+              7,
+              8
+            ]
+          },
+          {
+            "path": "segments/narrative/d05/05.md",
+            "units": [
+              9,
+              10,
+              11
+            ]
+          }
+        ],
+        "7": [
+          {
+            "path": "segments/narrative/d07/01.md",
+            "units": [
+              1
+            ]
+          },
+          {
+            "path": "segments/narrative/d07/02.md",
+            "units": [
+              2,
+              3
+            ]
+          },
+          {
+            "path": "segments/narrative/d07/03.md",
+            "units": [
+              4
+            ]
+          },
+          {
+            "path": "segments/narrative/d07/04.md",
+            "units": [
+              5,
+              6
+            ]
+          },
+          {
+            "path": "segments/narrative/d07/05.md",
+            "units": [
+              7
+            ]
+          },
+          {
+            "path": "segments/narrative/d07/06.md",
+            "units": [
+              8,
+              9
+            ]
+          },
+          {
+            "path": "segments/narrative/d07/07.md",
+            "units": [
+              10,
+              11
+            ]
+          }
+        ],
+        "11": [
+          {
+            "path": "segments/narrative/d11/01.md",
+            "units": [
+              1
+            ]
+          },
+          {
+            "path": "segments/narrative/d11/02.md",
+            "units": [
+              2
+            ]
+          },
+          {
+            "path": "segments/narrative/d11/03.md",
+            "units": [
+              3
+            ]
+          },
+          {
+            "path": "segments/narrative/d11/04.md",
+            "units": [
+              4
+            ]
+          },
+          {
+            "path": "segments/narrative/d11/05.md",
+            "units": [
+              5
+            ]
+          },
+          {
+            "path": "segments/narrative/d11/06.md",
+            "units": [
+              6
+            ]
+          },
+          {
+            "path": "segments/narrative/d11/07.md",
+            "units": [
+              7
+            ]
+          },
+          {
+            "path": "segments/narrative/d11/08.md",
+            "units": [
+              8
+            ]
+          },
+          {
+            "path": "segments/narrative/d11/09.md",
+            "units": [
+              9
+            ]
+          },
+          {
+            "path": "segments/narrative/d11/10.md",
+            "units": [
+              10
+            ]
+          },
+          {
+            "path": "segments/narrative/d11/11.md",
+            "units": [
+              11
+            ]
+          }
+        ]
+      }
+    },
+    "specification": {
+      "document": "sources/specification.md",
+      "partitions": {
+        "1": [
+          {
+            "path": "sources/specification.md",
+            "units": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          }
+        ],
+        "2": [
+          {
+            "path": "segments/specification/d02/01.md",
+            "units": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "path": "segments/specification/d02/02.md",
+            "units": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          }
+        ],
+        "3": [
+          {
+            "path": "segments/specification/d03/01.md",
+            "units": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "path": "segments/specification/d03/02.md",
+            "units": [
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "path": "segments/specification/d03/03.md",
+            "units": [
+              8,
+              9,
+              10,
+              11
+            ]
+          }
+        ],
+        "5": [
+          {
+            "path": "segments/specification/d05/01.md",
+            "units": [
+              1,
+              2
+            ]
+          },
+          {
+            "path": "segments/specification/d05/02.md",
+            "units": [
+              3,
+              4
+            ]
+          },
+          {
+            "path": "segments/specification/d05/03.md",
+            "units": [
+              5,
+              6
+            ]
+          },
+          {
+            "path": "segments/specification/d05/04.md",
+            "units": [
+              7,
+              8
+            ]
+          },
+          {
+            "path": "segments/specification/d05/05.md",
+            "units": [
+              9,
+              10,
+              11
+            ]
+          }
+        ],
+        "7": [
+          {
+            "path": "segments/specification/d07/01.md",
+            "units": [
+              1
+            ]
+          },
+          {
+            "path": "segments/specification/d07/02.md",
+            "units": [
+              2,
+              3
+            ]
+          },
+          {
+            "path": "segments/specification/d07/03.md",
+            "units": [
+              4
+            ]
+          },
+          {
+            "path": "segments/specification/d07/04.md",
+            "units": [
+              5,
+              6
+            ]
+          },
+          {
+            "path": "segments/specification/d07/05.md",
+            "units": [
+              7
+            ]
+          },
+          {
+            "path": "segments/specification/d07/06.md",
+            "units": [
+              8,
+              9
+            ]
+          },
+          {
+            "path": "segments/specification/d07/07.md",
+            "units": [
+              10,
+              11
+            ]
+          }
+        ],
+        "11": [
+          {
+            "path": "segments/specification/d11/01.md",
+            "units": [
+              1
+            ]
+          },
+          {
+            "path": "segments/specification/d11/02.md",
+            "units": [
+              2
+            ]
+          },
+          {
+            "path": "segments/specification/d11/03.md",
+            "units": [
+              3
+            ]
+          },
+          {
+            "path": "segments/specification/d11/04.md",
+            "units": [
+              4
+            ]
+          },
+          {
+            "path": "segments/specification/d11/05.md",
+            "units": [
+              5
+            ]
+          },
+          {
+            "path": "segments/specification/d11/06.md",
+            "units": [
+              6
+            ]
+          },
+          {
+            "path": "segments/specification/d11/07.md",
+            "units": [
+              7
+            ]
+          },
+          {
+            "path": "segments/specification/d11/08.md",
+            "units": [
+              8
+            ]
+          },
+          {
+            "path": "segments/specification/d11/09.md",
+            "units": [
+              9
+            ]
+          },
+          {
+            "path": "segments/specification/d11/10.md",
+            "units": [
+              10
+            ]
+          },
+          {
+            "path": "segments/specification/d11/11.md",
+            "units": [
+              11
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

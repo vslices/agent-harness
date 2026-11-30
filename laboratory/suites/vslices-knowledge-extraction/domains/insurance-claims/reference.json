@@ -1,0 +1,101 @@
+[
+  {
+    "id": "K01",
+    "kind": "concept",
+    "meaning": "A claim identifies a policy and a loss date.",
+    "evidence": {
+      "narrative": "For every claim we record the policy and the date the loss happened.",
+      "specification": "A claim identifies a policy and a loss date."
+    }
+  },
+  {
+    "id": "K02",
+    "kind": "precondition",
+    "meaning": "A loss date must fall within the policy's inclusive coverage dates for eligibility.",
+    "evidence": {
+      "narrative": "To be eligible, the loss has to happen on or between the policy's coverage dates.",
+      "specification": "A loss date must fall within the policy's inclusive coverage dates for eligibility."
+    }
+  },
+  {
+    "id": "K03",
+    "kind": "constraint",
+    "meaning": "A claimed amount must be positive.",
+    "evidence": {
+      "narrative": "We only accept claims for a positive amount.",
+      "specification": "A claimed amount must be positive."
+    }
+  },
+  {
+    "id": "K04",
+    "kind": "property",
+    "meaning": "A policy specifies a nonnegative deductible.",
+    "evidence": {
+      "narrative": "Each policy sets a deductible, which can be zero but never negative.",
+      "specification": "A policy specifies a nonnegative deductible."
+    }
+  },
+  {
+    "id": "K05",
+    "kind": "outcome",
+    "meaning": "The payable amount is the greater of zero and covered loss minus deductible, capped by the remaining policy limit.",
+    "evidence": {
+      "narrative": "We subtract the deductible from the covered loss, floor it at zero, and never pay more than the remaining policy limit.",
+      "specification": "The payable amount is the greater of zero and covered loss minus deductible, capped by the remaining policy limit."
+    }
+  },
+  {
+    "id": "K06",
+    "kind": "exception",
+    "meaning": "An excluded loss is ineligible even if it falls within coverage dates.",
+    "evidence": {
+      "narrative": "Even if the timing is right, we won't cover a loss that is excluded.",
+      "specification": "An excluded loss is ineligible even if it falls within coverage dates."
+    }
+  },
+  {
+    "id": "K07",
+    "kind": "actor",
+    "meaning": "An assigned adjuster determines covered loss.",
+    "evidence": {
+      "narrative": "The adjuster assigned to a claim decides how much of the loss is covered.",
+      "specification": "An assigned adjuster determines covered loss."
+    }
+  },
+  {
+    "id": "K08",
+    "kind": "precondition",
+    "meaning": "A claim must contain at least one supporting document before approval.",
+    "evidence": {
+      "narrative": "Before approving a claim, we need at least one supporting document.",
+      "specification": "A claim must contain at least one supporting document before approval."
+    }
+  },
+  {
+    "id": "K09",
+    "kind": "transition",
+    "meaning": "A submitted claim can become approved or denied.",
+    "evidence": {
+      "narrative": "Once a claim is submitted, it can be approved or denied.",
+      "specification": "A submitted claim can become approved or denied."
+    }
+  },
+  {
+    "id": "K10",
+    "kind": "constraint",
+    "meaning": "A denied claim must record a nonempty denial reason.",
+    "evidence": {
+      "narrative": "If we deny a claim, we have to record a reason that isn't blank.",
+      "specification": "A denied claim must record a nonempty denial reason."
+    }
+  },
+  {
+    "id": "K11",
+    "kind": "driver",
+    "meaning": "Coverage limits protect the insurer from paying beyond agreed exposure.",
+    "evidence": {
+      "narrative": "We enforce coverage limits so we don't pay beyond the exposure agreed in the policy.",
+      "specification": "Coverage limits protect the insurer from paying beyond agreed exposure."
+    }
+  }
+]

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "K01",
+    "kind": "concept",
+    "meaning": "A campaign has a name.",
+    "evidence": {
+      "narrative": "We give every campaign its own name.",
+      "specification": "A campaign has a name."
+    }
+  },
+  {
+    "id": "K02",
+    "kind": "constraint",
+    "meaning": "A campaign name must not be empty.",
+    "evidence": {
+      "narrative": "We never let someone save a campaign with a blank name.",
+      "specification": "A campaign name must not be empty."
+    }
+  },
+  {
+    "id": "K03",
+    "kind": "property",
+    "meaning": "A campaign description is optional; if supplied, it must not be empty.",
+    "evidence": {
+      "narrative": "People can leave the campaign description out, but if they fill it in, it cannot be blank.",
+      "specification": "A campaign description is optional; if supplied, it must not be empty."
+    }
+  },
+  {
+    "id": "K04",
+    "kind": "constraint",
+    "meaning": "Campaign capacity is a positive integer.",
+    "evidence": {
+      "narrative": "For each campaign we set a whole-number capacity of at least one.",
+      "specification": "Campaign capacity is a positive integer."
+    }
+  },
+  {
+    "id": "K05",
+    "kind": "relationship",
+    "meaning": "A campaign has an ordered collection of participant registrations.",
+    "evidence": {
+      "narrative": "We keep a list of the people who register for each campaign, in registration order.",
+      "specification": "A campaign has an ordered collection of participant registrations."
+    }
+  },
+  {
+    "id": "K06",
+    "kind": "constraint",
+    "meaning": "A participant may register at most once per campaign.",
+    "evidence": {
+      "narrative": "If someone has already signed up for that campaign, we refuse a second signup.",
+      "specification": "A participant may register at most once per campaign."
+    }
+  },
+  {
+    "id": "K07",
+    "kind": "precondition",
+    "meaning": "A campaign accepts a registration only while active and below capacity.",
+    "evidence": {
+      "narrative": "We only take a new signup while the campaign is active and still has room.",
+      "specification": "A campaign accepts a registration only while active and below capacity."
+    }
+  },
+  {
+    "id": "K08",
+    "kind": "transition",
+    "meaning": "A draft campaign becomes active only after its start date is recorded.",
+    "evidence": {
+      "narrative": "Before we activate a draft campaign, we make sure its start date is recorded.",
+      "specification": "A draft campaign becomes active only after its start date is recorded."
+    }
+  },
+  {
+    "id": "K09",
+    "kind": "constraint",
+    "meaning": "A supplied campaign end date must be later than its start date.",
+    "evidence": {
+      "narrative": "When we specify an end date for a campaign, it has to come after its start date.",
+      "specification": "A supplied campaign end date must be later than its start date."
+    }
+  },
+  {
+    "id": "K10",
+    "kind": "transition",
+    "meaning": "A closed or cancelled campaign cannot be reactivated.",
+    "evidence": {
+      "narrative": "Once we close or cancel a campaign, we never open it again.",
+      "specification": "A closed or cancelled campaign cannot be reactivated."
+    }
+  },
+  {
+    "id": "K11",
+    "kind": "driver",
+    "meaning": "The campaign capacity limit exists to prevent overcrowding.",
+    "evidence": {
+      "narrative": "The reason we cap campaign registrations is to avoid overcrowding.",
+      "specification": "The campaign capacity limit exists to prevent overcrowding."
+    }
+  }
+]

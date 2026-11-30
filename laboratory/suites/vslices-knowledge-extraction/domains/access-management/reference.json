@@ -1,0 +1,101 @@
+[
+  {
+    "id": "K01",
+    "kind": "concept",
+    "meaning": "An access grant associates a subject, a role and a resource.",
+    "evidence": {
+      "narrative": "When we grant access, we record who gets which role on which resource.",
+      "specification": "An access grant associates a subject, a role and a resource."
+    }
+  },
+  {
+    "id": "K02",
+    "kind": "constraint",
+    "meaning": "The same subject, role and resource combination may appear at most once among active grants.",
+    "evidence": {
+      "narrative": "We don't allow duplicate active grants for the same person, role and resource.",
+      "specification": "The same subject, role and resource combination may appear at most once among active grants."
+    }
+  },
+  {
+    "id": "K03",
+    "kind": "relationship",
+    "meaning": "A role contains a set of permissions.",
+    "evidence": {
+      "narrative": "Each role is made up of a set of permissions.",
+      "specification": "A role contains a set of permissions."
+    }
+  },
+  {
+    "id": "K04",
+    "kind": "relationship",
+    "meaning": "A role may inherit permissions from other roles.",
+    "evidence": {
+      "narrative": "A role can pick up permissions from other roles it inherits from.",
+      "specification": "A role may inherit permissions from other roles."
+    }
+  },
+  {
+    "id": "K05",
+    "kind": "constraint",
+    "meaning": "Role inheritance must be acyclic.",
+    "evidence": {
+      "narrative": "We never allow roles to inherit in a cycle.",
+      "specification": "Role inheritance must be acyclic."
+    }
+  },
+  {
+    "id": "K06",
+    "kind": "exception",
+    "meaning": "An explicit deny overrides an allow for the same subject, action and resource.",
+    "evidence": {
+      "narrative": "Even if someone has an allow, an explicit deny for that same person, action and resource wins.",
+      "specification": "An explicit deny overrides an allow for the same subject, action and resource."
+    }
+  },
+  {
+    "id": "K07",
+    "kind": "actor",
+    "meaning": "Only a resource administrator may grant a role on that resource.",
+    "evidence": {
+      "narrative": "Only an administrator of a resource can grant a role on it.",
+      "specification": "Only a resource administrator may grant a role on that resource."
+    }
+  },
+  {
+    "id": "K08",
+    "kind": "precondition",
+    "meaning": "A subject must be active when a grant is created.",
+    "evidence": {
+      "narrative": "We only create access grants for subjects that are active.",
+      "specification": "A subject must be active when a grant is created."
+    }
+  },
+  {
+    "id": "K09",
+    "kind": "outcome",
+    "meaning": "Revoking a grant removes permissions derived solely from that grant.",
+    "evidence": {
+      "narrative": "When we revoke a grant, permissions that came only from that grant disappear.",
+      "specification": "Revoking a grant removes permissions derived solely from that grant."
+    }
+  },
+  {
+    "id": "K10",
+    "kind": "constraint",
+    "meaning": "An optional grant expiry must be strictly later than grant creation time.",
+    "evidence": {
+      "narrative": "If a grant expires, the expiry has to come after it was created.",
+      "specification": "An optional grant expiry must be strictly later than grant creation time."
+    }
+  },
+  {
+    "id": "K11",
+    "kind": "driver",
+    "meaning": "Explicit denial supports exceptional restrictions without removing unrelated grants.",
+    "evidence": {
+      "narrative": "We use explicit denies to impose exceptions without taking away unrelated grants.",
+      "specification": "Explicit denial supports exceptional restrictions without removing unrelated grants."
+    }
+  }
+]
