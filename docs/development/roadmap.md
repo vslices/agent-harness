@@ -22,4 +22,4 @@ R07, R08 and R12 were approved after the initial MVP. They preserve the original
 | --- | --- | --- |
 | R07 — Experimental readiness | Verified launcher and doctor | Windows CI and deterministic preflight; actual host check separate |
 | R08 — Cognitive benchmark | Verified deterministic generator and rubric | 72 synthetic cases, separated public splits, independent reference tests; no cognitive claims |
-| R12 — Experimental reporting | Verified report and native resume integration; final Windows recheck pending | Immutable plans, coverage, paired reports, retained failures, cooperative writer lock and resume |
+| R12 — Experimental reporting | Verified report, native resume integration and Windows actions | Immutable plans, coverage, paired reports, retained failures, cooperative writer lock and resume |
