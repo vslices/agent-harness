@@ -60,3 +60,12 @@ Una futura API HTTP u otro adaptador de transporte podrá exponer estas capacida
 ## 6. Estado y orden de realización
 
 El MVP actual es headless (Python, CLI, PowerShell, JSON/JSONL y servicios de experimentación). Chat y Laboratory son la arquitectura de uso decidida para su evolución, no interfaces implementadas. La definición de sus tecnologías, contratos de transporte y realizaciones de UI se deja para una fase posterior. No se bloquean las investigaciones, no se modifica la campaña standalone activa ni se incorpora una nueva dependencia de presentación. La decisión complementa el alcance de autonomous-execution.md y no añade UI como condición de término de R00–R19.
+
+
+## 7. Eficiencia de recursos sin comprometer la experiencia (H021)
+
+Especialización del [principio transversal de VSlices](https://github.com/the-alive-lab/vslices/blob/616f0e810768e8febebe8a27caef216257bd0ef6/principles/resource-efficiency.md). Chat y Laboratory deben minimizar recursos en todos sus perfiles, con especial atención a Chat por su uso continuo. Ambas interfaces deben ser modernas, atractivas, accesibles y funcionales también en hardware limitado. No utilizar navegador embebido ni WebView como base de estas interfaces; seleccionar tecnologías nativas mediante evidencia, sin elegir aún un framework.
+
+Low-End y High-End (y opcionalmente Balanced) son perfiles de recursos de la misma experiencia, no productos de calidad desigual. Adaptar renderizado bajo demanda, virtualización, cachés acotadas, frecuencia de actualización, animaciones y complejidad visual sin perder capacidades esenciales, evidencia ni seguridad. Permitir selección explícita y, si se implementa adaptación automática, hacerla transparente y reversible. No modificar condiciones experimentales ni captura de evidencia por cambios de perfil visual.
+
+Objetivos exploratorios, no requisitos de aceptación medidos: Chat 30 MB en reposo / 60 MB habitual; Laboratory 50 / 100 MB; CPU en reposo cercana a cero; arranque 1 / 2 s; pérdida de tokens/s 1 / 2 %. Definir unidades, hardware, cargas y tolerancias antes de medir. Medir memoria total atribuible a procesos y dependencias, CPU, VRAM, latencia, arranque, historial y 100.000 eventos, e impacto en inferencia frente a baseline. Comparar prototipos equivalentes en hardware limitado; Slint, egui, Iced, FLTK y Avalonia son candidatos, no decisiones. No ejecutar benchmarks concurrentemente con campañas activas. No se añade una puerta de UI al MVP headless.

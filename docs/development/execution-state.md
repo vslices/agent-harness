@@ -50,3 +50,8 @@ Finish the active standalone v1 runs without updating their checkout or server c
 ## Approved usage architecture — H020 (documentation only)
 
 Owner explicitly approved the shared headless Agent Harness/runtime architecture with independent future Agent Harness Chat and Agent Harness Laboratory interfaces. See [usage-architecture.md](usage-architecture.md), decisions.md H020 and the complementary normative section of autonomous-execution.md. CLI/PowerShell/programmatic use remains first-class; no presentation-owned orchestration, authorization, validation or experimental evidence. No UI or API implementation authorized by this documentation decision, no transport/framework selected, no change to the research gates or next concrete action. No runtime/code/test modifications and no new tests executed for this documentation-only checkpoint. Preserve the verified software revisions above and both semantic-lab branches; do not change the active standalone campaign.
+
+
+## H021 — Resource efficiency (documentation only)
+
+Owner approved the cross-suite principle and its Agent Harness specialization. Canonical VSlices source: https://github.com/the-alive-lab/vslices/blob/616f0e810768e8febebe8a27caef216257bd0ef6/principles/resource-efficiency.md. Native-first future Chat/Laboratory, resource profiles, measured budgets and no UI-driven experimental changes. No code or tests changed, no benchmark executed, no framework selected; active research and both laboratory branches remain untouched.

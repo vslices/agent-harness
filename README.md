@@ -49,3 +49,8 @@ Los documentos de investigación son materia prima exploratoria; no constituyen 
 Registrar nuevas investigaciones en `docs/research/YYYY-MM-DD/` con fuentes primarias, versión o fecha, hallazgos, límites y preguntas abiertas. Conservar datos negativos y distinguir resultados reportados de resultados reproducidos. No almacenar credenciales, prompts personales sensibles ni información confidencial de clientes.
 
 - [Observabilidad conductual, captura local, replay e informes](docs/development/behavioral-observation.md)
+
+
+## Eficiencia de recursos
+
+Agent Harness adopta [Resource Efficiency Without Experiential Compromise](https://github.com/the-alive-lab/vslices/blob/616f0e810768e8febebe8a27caef216257bd0ef6/principles/resource-efficiency.md) como principio de VSlices. H021 especializa su aplicación en Chat y Laboratory: interfaces nativas, modernas y eficientes en hardware limitado, con perfiles de recursos y presupuestos evaluados empíricamente. Véase [arquitectura de uso](docs/development/usage-architecture.md).
