@@ -39,7 +39,7 @@ def run(cloud_disabled):
                    AH_PRINCIPAL="principal", AH_RESEARCH="research", AH_EXTRACT="extract",
                    AH_ENDPOINT=f"http://127.0.0.1:{server.server_port}/v1",
                    AH_SECONDS="15", AH_REQUESTS="16", AH_TOKENS="16000", AH_DELEGATIONS="4",
-                   AH_CAPTURE="operational")
+                   AH_CAPTURE="operational", AH_VISUAL_DIR=str(ROOT / "artifacts/visual-demo"))
         result = subprocess.run(["dotnet", str(ROOT / "AppHost/bin/Release/net10.0/AppHost.dll")],
                                 cwd=ROOT, env=env, capture_output=True, encoding="utf-8",
                                 errors="replace", timeout=360)

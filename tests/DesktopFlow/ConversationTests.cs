@@ -20,7 +20,8 @@ public class TestAppBuilder
 {
     public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<App>()
         .WithInterFont()
-        .UseHeadless(new AvaloniaHeadlessPlatformOptions());
+        .UseSkia()
+        .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
 }
 
 public class ConversationTests
@@ -34,6 +35,17 @@ public class ConversationTests
             catch (OperationCanceledException) { Assert.Fail(message); }
         }
         Dispatcher.UIThread.RunJobs();
+    }
+
+    private static void Capture(MainWindow window, string name)
+    {
+        var dir = Environment.GetEnvironmentVariable("AH_VISUAL_DIR");
+        if (string.IsNullOrWhiteSpace(dir)) return;
+        Directory.CreateDirectory(dir);
+        Dispatcher.UIThread.RunJobs();
+        using var bitmap = window.CaptureRenderedFrame()
+            ?? throw new InvalidOperationException("Avalonia produced no rendered frame.");
+        bitmap.Save(Path.Combine(dir, name + ".png"));
     }
 
     [AvaloniaTest]
@@ -81,9 +93,12 @@ public class ConversationTests
                             "Execution summary not bound to visible view.", 10);
                         Assert.That(vm.InputText, Is.Empty);
                     }
+                    Capture(window, "01-empty");
                     await Send("Extract: Name must be unique", 2, "fresh");
+                    Capture(window, "02-delegation");
                     Assert.That(vm.SelectedSession.Messages[^1].ExecutionSummary, Does.Contain("extract: succeeded"));
                     await Send("Continue.", 4, "native_continuation");
+                    Capture(window, "03-continuation");
 
                     // The real serialized transcript must contain only completed visible turns.
                     var file = Path.Combine(temporary, "Sessions", sessionId + ".json");
@@ -117,6 +132,7 @@ public class ConversationTests
                         "Reopened turn did not complete: " + reopened.HarnessStatus);
                     Assert.That(reopened.SelectedSession!.Messages[^1].GetRawContent(), Is.EqualTo("Integrated"));
                     Assert.That(reopened.SelectedSession.Messages[^1].ExecutionSummary, Does.Contain("visible_projection"));
+                    Capture(window, "04-reopened");
                 }
                 finally { window.Close(); }
             }

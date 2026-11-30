@@ -61,6 +61,7 @@ var smoke = builder.AddExecutable("native-e2e", Path.Combine(smokeDir, "Provider
 var viewTest = ConfigureChat(builder.AddExecutable("ui-e2e", "dotnet", root,
     "test", Path.Combine(root, "tests", "DesktopFlow", "DesktopFlow.csproj"),
     "-c", "Release", "--no-build", "--no-restore", "--logger", "console;verbosity=normal"))
+    .WithEnvironment("AH_VISUAL_DIR", Value("AH_VISUAL_DIR", ""))
     .WaitForCompletion(smoke);
 
 await using var app = builder.Build();
