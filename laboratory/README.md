@@ -40,3 +40,7 @@ Historical results are exploratory and not deployment guarantees. The initial co
 ## VSlices extraction suite
 
 [Eight-domain portable corpus and direct/harness adapters](suites/vslices-knowledge-extraction/README.md). Pilot v1; five repetitions, both precision variants, C1 and D2/D3/D5/D7/D11. Separate reference and shared semantic adjudication. This suite is not the prior isolated classification experiment.
+
+## Harness interoperability v2
+
+Separate branch research/semantic-capability-lab-v2 adds a new pinned Harness adapter, explicit requested inference controls, optional principal schema modes and verified behavioral sidecars. Existing standalone v1 campaign remains on the original branch/revision; no resume across revisions. See the extraction suite README and protocol.
