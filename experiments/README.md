@@ -46,3 +46,16 @@ python -m agent_harness.benchmark --split evaluation --output results/corpus-eva
 ```
 
 PowerShell: `pwsh -File scripts/harness.ps1 -Action Corpus -Split development` (and evaluation). The generator needs no model SDK. The task families are explicit requirements (verbatim evidence), conflicting claim pairs (same subject/attribute, distinct value), finite feasibility (inclusive numeric/conditional constraints), and ordered event-state reconstruction (SET/ADD/REMOVE). Derived answers are computed by deterministic rules and independently checked from emitted input. Exact list/set scoring ignores ordering, penalizes duplicates and extras, and treats a valid empty answer on a zero-label case as perfect; invalid JSON always scores zero. No inference results or claims of general intelligence yet. Difficulty is a structural proxy; do not tune on the evaluation split and then report it as independent. Human review and additional independent data are needed for stronger claims.
+
+## Coverage-aware runs and reporting (R12)
+
+New runs write a unique `<results>.jsonl.<run_id>.manifest.json` (or corresponding name for a different results path) before the first trial; the printed path identifies the immutable plan. Each trial record links to its SHA-256. Select a small subset with repeatable `--case`, `--family`, and `--difficulty` flags; selection is an intersection and the manifest enumerates the actual planned cases. For example, on PowerShell:
+
+```powershell
+pwsh -File scripts/harness.ps1 -Action Corpus -Split development
+pwsh -File scripts/harness.ps1 -Action Experiment -Groups AF -Corpus results/corpus-development.json -Family state -Difficulty easy -Results results/state-smoke.jsonl
+# Use the actual manifest path printed by Experiment:
+pwsh -File scripts/harness.ps1 -Action Report -Corpus results/corpus-development.json -Results results/state-smoke.jsonl -Manifest '<actual-manifest-path>' -ReportJson results/state-report.json -ReportMarkdown results/state-report.md
+```
+
+The report verifies exact corpus and run configuration, rejects duplicate/mixed/tampered records, and recomputes the rubric from outputs. It distinguishes observed errors (score zero) from missing trials (not imputed); interrupted runs disclose coverage and any incomplete final line. Reported rates describe observed trials. Pair comparisons match case and repetition, average repeated deltas within case, and resample cases for an exploratory interval only with at least five matched cases. No causal conclusion follows from an A–F contrast: group changes can jointly alter weights, available capabilities and additional inference. Report separately by family/difficulty/split; preserve negative outputs. Token means exclude unmeasured usage, memory samples are approximate and costs/energy remain unmeasured unless measured. Scripted tests are labeled scripted-test; local-provider-unattested identifies the configured local transport and does not prove actual model execution. Existing pre-manifest JSONL records are not accepted as new-format evidence.

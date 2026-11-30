@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('Prepare', 'Verify', 'Doctor', 'Chat', 'Experiment', 'Corpus')]
+    [ValidateSet('Prepare', 'Verify', 'Doctor', 'Chat', 'Experiment', 'Corpus', 'Report')]
     [string]$Action,
     [string]$ForkPath = 'vendor/tsdantic-ai',
     [string]$Endpoint = 'http://127.0.0.1:11434/v1',
@@ -21,6 +21,12 @@ param(
     [string]$Corpus = 'experiments/corpus.json',
     [ValidateSet('development', 'evaluation')][string]$Split = 'development',
     [string]$Results,
+    [string]$Manifest,
+    [string]$ReportJson,
+    [string]$ReportMarkdown,
+    [string[]]$Case = @(),
+    [ValidateSet('extraction', 'contradiction', 'feasibility', 'state')][string[]]$Family = @(),
+    [ValidateSet('smoke', 'easy', 'medium', 'hard')][string[]]$Difficulty = @(),
     [string]$Prompt,
     [string]$Trace
 )
@@ -59,6 +65,23 @@ try {
             'agent_harness.benchmark', '--split', $Split, '--output', $target)
         return
     }
+    if ($Action -eq 'Report') {
+        if (-not $Manifest -or -not $Results) { throw 'Report requires -Manifest and -Results (plus -Corpus if not smoke).' }
+        $env:PYTHONPATH = $root
+        $env:PYTHONNOUSERSITE = '1'
+        $arguments = @('run', '--no-project', '--python', '3.12', 'python', '-m', 'agent_harness.report',
+            '--manifest', (Absolute-Path $Manifest), '--results', (Absolute-Path $Results),
+            '--corpus', (Absolute-Path $Corpus))
+        foreach ($output in @(@{Flag='--json-out'; Path=$ReportJson}, @{Flag='--markdown-out'; Path=$ReportMarkdown})) {
+            if ($output.Path) {
+                $target = Absolute-Path $output.Path
+                $null = New-Item -ItemType Directory -Force (Split-Path $target -Parent)
+                $arguments += @($output.Flag, $target)
+            }
+        }
+        Invoke-Checked uv $arguments
+        return
+    }
     $null = Get-Command git -ErrorAction Stop
     $fork = Absolute-Path $ForkPath
     $pin = (Get-Content (Join-Path $root 'tsdantic-revision.txt') -Raw).Trim()
@@ -93,7 +116,7 @@ try {
         }
         'Verify' {
             $testFiles = @('tests/test_runtime.py', 'tests/test_local_config.py', 'tests/test_lab.py',
-                'tests/test_doctor.py', 'tests/test_benchmark.py', 'tests/test_agents.py', 'tests/test_ollama_wire.py')
+                'tests/test_doctor.py', 'tests/test_benchmark.py', 'tests/test_report.py', 'tests/test_agents.py', 'tests/test_ollama_wire.py')
             Invoke-Checked uv ($run + @('--with', 'pytest==9.0.2', '--with', 'httpx==0.28.1',
                 'python', '-m', 'pytest', '--noconftest', '-c', 'tests/pytest-native.ini',
                 '-p', 'no:cacheprovider', '-q') + $testFiles)
@@ -117,9 +140,13 @@ try {
             }
             $resultPath = Absolute-Path $Results
             $null = New-Item -ItemType Directory -Force (Split-Path $resultPath -Parent)
-            Invoke-Checked uv ($run + @('python', '-m', 'agent_harness.experiment') + $models + $limits +
+            $arguments = $run + @('python', '-m', 'agent_harness.experiment') + $models + $limits +
                 @('--groups', $Groups, '--repetitions', "$Repetitions", '--order-seed', "$OrderSeed",
-                  '--corpus', (Absolute-Path $Corpus), '--results', $resultPath))
+                  '--corpus', (Absolute-Path $Corpus), '--results', $resultPath)
+            foreach ($id in $Case) { $arguments += @('--case', $id) }
+            foreach ($item in $Family) { $arguments += @('--family', $item) }
+            foreach ($item in $Difficulty) { $arguments += @('--difficulty', $item) }
+            Invoke-Checked uv $arguments
         }
     }
 }

@@ -84,7 +84,11 @@ class Case:
 
 
 def load_corpus(path: Path) -> tuple[Case, ...]:
-    rows = strict_json(path.read_text(encoding='utf-8'))
+    return parse_corpus(path.read_text(encoding='utf-8'))
+
+
+def parse_corpus(text: str) -> tuple[Case, ...]:
+    rows = strict_json(text)
     if not isinstance(rows, list) or not rows:
         raise ValueError('Expected a nonempty corpus list')
     cases = []

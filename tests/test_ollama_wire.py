@@ -12,6 +12,7 @@ import pytest
 
 from agent_harness.cli import main
 from agent_harness.experiment import main as run_experiment
+from agent_harness.report import load_report
 
 
 @contextmanager
@@ -131,6 +132,7 @@ def test_experiment_persists_negative_and_positive_trials(tmp_path):
         config = args(endpoint, None)
         config.groups, config.repetitions, config.order_seed = 'AF', 1, 42
         config.corpus, config.results = corpus, results
+        config.evidence_kind = 'scripted-test'
         assert asyncio.run(run_experiment(config)) == 0
     rows = {row['group']['id']: row for row in map(json.loads, results.read_text().splitlines())}
     assert set(rows) == {'A', 'F'}
@@ -139,3 +141,11 @@ def test_experiment_persists_negative_and_positive_trials(tmp_path):
     assert rows['A']['counts']['requests'] == 1 and rows['F']['counts']['requests'] == 4
     assert rows['A']['run_id'] == rows['F']['run_id']
     assert rows['F']['monetary_cost'] is None and rows['F']['energy_joules'] is None
+
+    manifest_path, = tmp_path.glob('results.jsonl.*.manifest.json')
+    report = load_report(manifest_path, results, corpus)
+    assert report['evidence_kind'] == 'scripted-test'
+    assert report['coverage']['observed'] == report['coverage']['planned'] == 2
+    assert report['groups']['A']['mean_f1'] == 0.0
+    assert report['groups']['F']['mean_f1'] == 1.0
+    assert report['comparisons']['A:F']['mean_case_delta_f1'] == 1.0

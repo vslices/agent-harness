@@ -12,7 +12,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
-from .lab import groups, load_corpus, score
+from .doctor import host_facts
+from .lab import DIFFICULTIES, FAMILIES, groups, parse_corpus, score, select_cases
+from .trial_plan import build_manifest, write_manifest
 from .local_config import local_origin, verify_local_models
 from .runtime import Policy
 
@@ -51,6 +53,9 @@ def options():
     p.add_argument('--tokens', type=int, default=16000)
     p.add_argument('--delegations', type=int, default=4)
     p.add_argument('--corpus', type=Path, default=Path('experiments/corpus.json'))
+    p.add_argument('--case', action='append', default=[])
+    p.add_argument('--family', action='append', choices=FAMILIES, default=[])
+    p.add_argument('--difficulty', action='append', choices=DIFFICULTIES, default=[])
     p.add_argument('--results', type=Path, required=True)
     return p.parse_args()
 
@@ -70,8 +75,10 @@ async def main(args) -> int:
         raise ValueError('Select unique groups A-F')
     if min(args.repetitions, args.requests, args.tokens) < 1:
         raise ValueError('Repetitions and request/token limits must be positive')
-    cases = load_corpus(args.corpus)
-    corpus_sha = hashlib.sha256(args.corpus.read_bytes()).hexdigest()
+    corpus_bytes = args.corpus.read_bytes()
+    cases = select_cases(parse_corpus(corpus_bytes.decode('utf-8')), ids=getattr(args, 'case', ()),
+                         families=getattr(args, 'family', ()), difficulties=getattr(args, 'difficulty', ()))
+    corpus_sha = hashlib.sha256(corpus_bytes).hexdigest()
     selected = [g for g in groups(args.principal, args.research, args.extract) if g.id in args.groups]
     trials = [(rep, case, group) for rep in range(args.repetitions) for case in cases for group in selected]
     random.Random(args.order_seed).shuffle(trials)
@@ -87,6 +94,10 @@ async def main(args) -> int:
     if actual_pin != pin or subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=no'], cwd=fork_path):
         raise ValueError('Install the exact clean TSdantic checkout identified by tsdantic-revision.txt')
     run_id = uuid4().hex
+    # Even a loopback server may be scripted. The CLI does not attest model execution.
+    evidence_kind = getattr(args, 'evidence_kind', 'local-provider-unattested')
+    if evidence_kind not in ('local-provider-unattested', 'scripted-test'):
+        raise ValueError('Unknown evidence kind')
     async with httpx2.AsyncClient(trust_env=False, follow_redirects=False, timeout=args.seconds) as http:
         used_workers = tuple(dict.fromkeys(m for g in selected for m in (g.research, g.extract) if m))
         metadata = await verify_local_models(http, origin, args.principal, *used_workers)
@@ -96,6 +107,18 @@ async def main(args) -> int:
         client = AsyncOpenAI(base_url=f'{origin}/v1', api_key='local-only', organization='', project='',
                              max_retries=0, http_client=http)
         provider = OllamaProvider(openai_client=client)
+        policy_data = {'seconds': args.seconds, 'requests': args.requests, 'tokens': args.tokens,
+                       'delegations': args.delegations, 'principal_max_tokens': 2048, 'worker_max_tokens': 1024}
+        common = {
+            'run_id': run_id, 'mode': 'local-ollama', 'evidence_kind': evidence_kind,
+            'revision': revision, 'tsdantic_revision': actual_pin, 'ollama_version': server_version,
+            'corpus_sha256': corpus_sha, 'order_seed': args.order_seed,
+            'models': [asdict(m) for m in metadata], 'principal': args.principal,
+            'worker_output': args.worker_output, 'policy': policy_data,
+        }
+        manifest = build_manifest(common, cases, selected, args.repetitions, trials, host_facts())
+        manifest_path, manifest_sha = write_manifest(args.results, manifest)
+        print(f'Manifest: {manifest_path}')
         for index, (rep, case, group) in enumerate(trials):
             current = await verify_local_models(http, origin, args.principal, *used_workers)
             if current != metadata:
@@ -114,13 +137,9 @@ async def main(args) -> int:
                 done.set()
                 memory = await sampler
             record = {
-                'run_id': run_id, 'utc': datetime.now(timezone.utc).isoformat(), 'mode': 'local-ollama',
-                'revision': revision, 'tsdantic_revision': actual_pin,
-                'ollama_version': server_version, 'corpus_sha256': corpus_sha, 'case': case.id,
-                'group': asdict(group), 'repetition': rep, 'trial_index': index, 'order_seed': args.order_seed,
-                'models': [asdict(m) for m in metadata], 'principal': args.principal, 'worker_output': args.worker_output,
-                'policy': {'seconds': args.seconds, 'requests': args.requests, 'tokens': args.tokens,
-                           'delegations': args.delegations, 'principal_max_tokens': 2048, 'worker_max_tokens': 1024},
+                **common, 'utc': datetime.now(timezone.utc).isoformat(), 'manifest_sha256': manifest_sha,
+                'case': case.id, 'case_family': case.family, 'difficulty': case.difficulty, 'split': case.split,
+                'group': asdict(group), 'repetition': rep, 'trial_index': index,
                 'score': asdict(score(case, turn.output)), 'elapsed_seconds': turn.elapsed_seconds,
                 'counts': asdict(turn.counts), 'model_usage': [asdict(m) for m in turn.model_usage],
                 'events': [asdict(e) for e in turn.events], 'error': turn.error, 'drained': turn.drained,
@@ -128,7 +147,7 @@ async def main(args) -> int:
                 # Only public/synthetic task outputs belong in this experimental file.
                 'output': turn.output,
             }
-            with args.results.open('a', encoding='utf-8') as f:
+            with args.results.open('a', encoding='utf-8', newline='\n') as f:
                 f.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + '\n')
             print(f'{index + 1}/{len(trials)} {case.id} {group.id}: F1={record["score"]["f1"]:.3f} error={turn.error}')
             if not turn.drained or turn.error == 'worker_not_stopped':
