@@ -81,7 +81,7 @@ def project_visible(messages):
             else ModelResponse(parts=[TextPart(content)]) for role, content in messages]
 
 
-def emit(output, kind, **fields):
-    output.write(json.dumps({'v': VERSION, 'type': kind, **fields}, ensure_ascii=True,
+def emit(stream, kind, **fields):
+    stream.write(json.dumps({'v': VERSION, 'type': kind, **fields}, ensure_ascii=True,
                             allow_nan=False, separators=(',', ':')) + '\n')
-    output.flush()
+    stream.flush()

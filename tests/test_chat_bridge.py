@@ -35,3 +35,11 @@ def test_native_continuation_and_explicit_projection():
 def test_invalid_protocol(line):
     with pytest.raises(ValueError):
         parse_request(line)
+
+
+def test_result_output_field_does_not_collide_with_stream():
+    from io import StringIO
+    from agent_harness.chat_bridge import emit
+    stream = StringIO()
+    emit(stream, 'result', output='answer')
+    assert json.loads(stream.getvalue()) == {'v': 1, 'type': 'result', 'output': 'answer'}
