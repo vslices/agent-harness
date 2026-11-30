@@ -306,3 +306,34 @@ def test_counterfactual_single_response_with_actual_sdk_wire(tmp_path):
         with pytest.raises(ValueError, match='violates response schema'):
             asyncio.run(execute(invalid_path, source, tmp_path / 'invalid-results.jsonl', endpoint))
         assert len([p for p, _ in requests if p == '/v1/chat/completions']) == before
+
+
+def test_stdio_bridge_keeps_native_history_and_returns_measured_events(tmp_path):
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    def request(id, session, messages):
+        return json.dumps({'v': 1, 'op': 'turn', 'id': id, 'session_id': session,
+            'messages': [{'role': role, 'content': content} for role, content in messages]}) + '\n'
+
+    first = [('user', 'Extract: Name must be unique')]
+    previous = first + [('assistant', 'Integrated')]
+    with server() as (endpoint, requests):
+        root = Path(__file__).resolve().parents[1]
+        proc = subprocess.run([sys.executable, '-m', 'agent_harness.cli', '--stdio-jsonl',
+            '--endpoint', endpoint, '--principal', 'principal', '--research', 'research',
+            '--extract', 'extract', '--seconds', '15'], cwd=root,
+            input=request('1', 'a', first) + request('2', 'a', previous + [('user', 'continue')])
+                + request('3', 'b', previous + [('user', 'other')]),
+            capture_output=True, encoding='utf-8', timeout=90, env={**os.environ, 'PYTHONPATH': str(root)})
+        assert proc.returncode == 0, proc.stderr
+    ready, a, b, c = map(json.loads, proc.stdout.splitlines())
+    assert ready['type'] == 'ready'
+    assert [row['history_mode'] for row in (a, b, c)] == ['fresh', 'native_continuation', 'visible_projection']
+    assert all(row['output'] == 'Integrated' and row['error'] is None for row in (a, b, c))
+    assert a['counts']['requests'] == 4 and [e['outcome'] for e in a['events']] == ['started', 'succeeded']
+    assert b['counts']['requests'] == 1 and not b['events']
+    assert c['counts']['requests'] == 4 and c['events']
+    assert all(row['drained'] and row['behavior_trace'] is None for row in (a, b, c))

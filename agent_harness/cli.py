@@ -29,7 +29,9 @@ def options():
     parser.add_argument('--trace', type=Path)
     parser.add_argument('--capture', choices=MODES, default='operational')
     parser.add_argument('--behavior-dir', type=Path, default=Path('results/behavior'))
-    parser.add_argument('--prompt')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--prompt')
+    mode.add_argument('--stdio-jsonl', action='store_true', help='Versioned local chat bridge; stdout JSONL only')
     add_profile_arguments(parser)
     return parser.parse_args()
 
@@ -45,6 +47,13 @@ async def main(args) -> int:
     from .native_observation import wire_hooks
     from .runtime import Policy
 
+    import sys
+    from .chat_bridge import MAX_LINE, ConversationState, emit, parse_request, project_visible
+
+    bridge = getattr(args, 'stdio_jsonl', False)
+    if bridge and args.prompt is not None:
+        raise ValueError('Choose prompt or stdio bridge')
+    state = ConversationState() if bridge else None
     capture_mode = getattr(args, 'capture', 'operational')
     if capture_mode not in MODES:
         raise ValueError('Unknown capture mode')
@@ -77,8 +86,25 @@ async def main(args) -> int:
                           capture_mode=capture_mode, inference_profile=profile,
                           principal_max_tokens=principal_max, worker_max_tokens=worker_max)
         history = []
+        if bridge:
+            emit(sys.stdout, 'ready', models=[asdict(m) for m in metadata],
+                 principal=args.principal, research=args.research, extract=args.extract,
+                 policy={'seconds': args.seconds, 'requests': args.requests, 'tokens': args.tokens,
+                         'delegations': args.delegations, 'capture': capture_mode,
+                         'inference_profile': profile.metadata()})
         while True:
-            if args.prompt is None:
+            if bridge:
+                line = sys.stdin.buffer.readline(MAX_LINE + 1)
+                if not line:
+                    return 0
+                try:
+                    request = parse_request(line)
+                    history, history_mode = state.prepare(request, project_visible)
+                except (ValueError, UnicodeError, RecursionError):
+                    emit(sys.stdout, 'fatal', code='invalid_request_or_transcript_conflict')
+                    return 2
+                prompt = request.prompt
+            elif args.prompt is None:
                 try:
                     prompt = input('You> ')
                 except EOFError:
@@ -92,6 +118,9 @@ async def main(args) -> int:
             # Fail closed if the trusted local server configuration changed.
             current = await verify_local_models(http, origin, args.principal, args.research, args.extract)
             if current != metadata:
+                if bridge:
+                    emit(sys.stdout, 'fatal', code='model_metadata_changed')
+                    return 2
                 raise ValueError('Local model metadata changed; restart the session')
             turn_id = uuid4().hex
             with capture_to(getattr(args, 'behavior_dir', Path('results/behavior')), capture_mode,
@@ -102,7 +131,7 @@ async def main(args) -> int:
                 turn = await harness.run(prompt, history=history, policy=policy, limits=limits, recorder=recorder)
             reference = recorder.reference() if recorder else None
             context = await observe_context(http, origin, profile, tuple(m.name for m in metadata))
-            if recorder:
+            if recorder and not bridge:
                 print(f'Behavior trace: {recorder.path}')
             if args.trace:
                 record = {
@@ -119,6 +148,18 @@ async def main(args) -> int:
                 }
                 with args.trace.open('a', encoding='utf-8') as stream:
                     stream.write(json.dumps(record, allow_nan=False) + '\n')
+            if bridge:
+                if turn.error is None:
+                    state.commit(request, turn.output, turn.history)
+                emit(sys.stdout, 'result', id=request.id, session_id=request.session_id,
+                     turn_id=turn_id, history_mode=history_mode, output=turn.output,
+                     error=turn.error, drained=turn.drained, counts=asdict(turn.counts),
+                     elapsed_seconds=turn.elapsed_seconds, model_usage=[asdict(m) for m in turn.model_usage],
+                     events=[asdict(e) for e in turn.events], behavior_trace=reference,
+                     context_observation=context)
+                if not turn.drained or turn.error == 'worker_not_stopped':
+                    return 1
+                continue
             if turn.error:
                 print(f'Run failed: {turn.error}')
             else:

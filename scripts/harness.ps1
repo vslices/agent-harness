@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('Prepare', 'Verify', 'Doctor', 'Chat', 'Experiment', 'Corpus', 'Report', 'Replay', 'BehaviorReport', 'CounterfactualPlan', 'CounterfactualRun', 'CounterfactualInspect')]
+    [ValidateSet('Prepare', 'Verify', 'Doctor', 'Chat', 'ChatBridge', 'Experiment', 'Corpus', 'Report', 'Replay', 'BehaviorReport', 'CounterfactualPlan', 'CounterfactualRun', 'CounterfactualInspect')]
     [string]$Action,
     [string]$ForkPath = 'vendor/tsdantic-ai',
     [string]$Endpoint = 'http://127.0.0.1:11434/v1',
@@ -183,7 +183,7 @@ try {
             Write-Host 'Pinned environment prepared. Start your own cloud-disabled Ollama server, then run Doctor.'
         }
         'Verify' {
-            $testFiles = @('tests/test_runtime.py', 'tests/test_local_config.py', 'tests/test_lab.py',
+            $testFiles = @('tests/test_chat_bridge.py', 'tests/test_runtime.py', 'tests/test_local_config.py', 'tests/test_lab.py',
                 'tests/test_doctor.py', 'tests/test_inference_profile.py', 'tests/test_benchmark.py', 'tests/test_report.py', 'tests/test_behavior.py', 'tests/test_replay.py', 'tests/test_counterfactual.py', 'tests/test_provenance.py', 'tests/test_native_observation.py', 'tests/test_agents.py', 'tests/test_ollama_wire.py')
             Invoke-Checked uv ($run + @('--with', 'pytest==9.0.2', '--with', 'httpx==0.28.1',
                 'python', '-m', 'pytest', '--noconftest', '-c', 'tests/pytest-native.ini',
@@ -192,10 +192,13 @@ try {
         'Doctor' {
             Invoke-Checked uv ($run + @('python', '-m', 'agent_harness.doctor') + $models)
         }
-        'Chat' {
+        { $_ -in 'Chat', 'ChatBridge' } {
             $arguments = $run + @('python', '-m', 'agent_harness.cli')  + $models + $limits + $inference +
                 @('--capture', $Capture, '--behavior-dir', (Absolute-Path $BehaviorDir))
-            if ($PSBoundParameters.ContainsKey('Prompt')) { $arguments += @('--prompt', $Prompt) }
+            if ($Action -eq 'ChatBridge') {
+                if ($PSBoundParameters.ContainsKey('Prompt')) { throw 'ChatBridge does not accept -Prompt.' }
+                $arguments += '--stdio-jsonl'
+            } elseif ($PSBoundParameters.ContainsKey('Prompt')) { $arguments += @('--prompt', $Prompt) }
             if ($Trace) {
                 $tracePath = Absolute-Path $Trace
                 $null = New-Item -ItemType Directory -Force (Split-Path $tracePath -Parent)
