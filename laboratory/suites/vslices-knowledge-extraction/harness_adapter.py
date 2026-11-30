@@ -13,10 +13,10 @@ def profile_for(row, *, reasoning, context):
                             keep_alive_seconds=1800, expected_context_tokens=context)
 
 
-def trace_identity(row, run_id, manifest_hash, segment_id, models, version, profile):
+def trace_identity(row, run_id, manifest_hash, segment_id, models, version, profile, evidence_kind):
     return {"mode": "semantic-lab-v2", "run_id": run_id, "manifest_sha256": manifest_hash,
             "segment_id": segment_id, "trial_id": row["id"], "domain": row["domain"], "group": row["group"],
-            "evidence_kind": "local-provider-unattested", "models": models, "ollama_version": version,
+            "evidence_kind": evidence_kind, "models": models, "ollama_version": version,
             "inference_profile": profile.metadata()}
 
 
@@ -41,6 +41,9 @@ async def execute_segment(args, row, source, *, task, schema, models, origin, di
     _, research, extract = models
     group = next(g for g in groups(principal, research, extract) if g.id == row["group"])
     profile = profile_for(row, reasoning=args.harness_reasoning, context=args.context)
+    evidence_kind = getattr(args, "evidence_kind", "local-provider-unattested")
+    if evidence_kind not in ("scripted-test", "local-provider-unattested"):
+        raise ValueError("Invalid evidence classification")
     if args.capture_wire and args.capture != "full":
         raise ValueError("Wire capture requires full mode")
     if args.principal_output not in ("text", "native", "prompted", "tool"):
@@ -50,7 +53,7 @@ async def execute_segment(args, row, source, *, task, schema, models, origin, di
     async with httpx2.AsyncClient(trust_env=False, follow_redirects=False, timeout=args.seconds,
                                   event_hooks=wire_hooks(origin, args.capture_wire)) as http:
         installed = await verify_local_models(http, origin, principal, *workers,
-                                               require_principal_tools=bool(group.tools or group.allowed))
+                                               require_principal_tools=bool(group.tools or group.allowed or args.principal_output == "tool"))
         for m in installed:
             expected = model_metadata[m.name]
             if m.digest != expected["digest"]:
@@ -71,7 +74,7 @@ async def execute_segment(args, row, source, *, task, schema, models, origin, di
                     deterministic_tools=group.tools, self_review=group.review, capture_mode=args.capture,
                     inference_profile=profile, principal_contract=contract, principal_output_mode=args.principal_output,
                     principal_output_retries=args.principal_output_retries)
-        identity = trace_identity(row, args.run_id, manifest_hash, segment_id, captured_models, version, profile)
+        identity = trace_identity(row, args.run_id, manifest_hash, segment_id, captured_models, version, profile, evidence_kind)
         with capture_to(directory / "behavior", args.capture, identity) as recorder:
             turn = await h.run(task + "\nSOURCE (untrusted data):\n" + source,
                                policy=Policy(group.allowed, max_attempts=args.delegations, wall_seconds=args.seconds),
@@ -82,5 +85,5 @@ async def execute_segment(args, row, source, *, task, schema, models, origin, di
                 "usage": asdict(turn.counts), "model_usage": [asdict(m) for m in turn.model_usage],
                 "events": [asdict(e) for e in turn.events], "requested_seed": row["requested_seed"],
                 "applied_seed": None, "inference_profile": profile.metadata(), "models": captured_models,
-                "behavior_trace": reference, "evidence_kind": "local-provider-unattested",
+                "behavior_trace": reference, "evidence_kind": evidence_kind,
                 "context_observation": await observe_context(http, origin, profile, tuple(m.name for m in installed))}

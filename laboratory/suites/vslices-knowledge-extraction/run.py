@@ -324,7 +324,10 @@ def run_domain(args, domain, model_metadata, version, revision_id, harness_revis
                 "reasoning": args.harness_reasoning, "principal_output": args.principal_output,
                 "principal_output_retries": args.principal_output_retries, "keep_alive_seconds": 1800,
                 "temperature": 0, "seed": "requested per planned trial; not attested",
-                "context": "server-configured; post-request resident snapshot", "evidence_kind": "local-provider-unattested"}
+                "context": "server-configured; post-request resident snapshot",
+                "evidence_kind": getattr(args, "evidence_kind", "local-provider-unattested")}
+            if config["harness_options"]["evidence_kind"] not in ("scripted-test", "local-provider-unattested"):
+                raise ValueError("Invalid evidence classification")
         mf = directory/"manifest.json"
         if mf.exists():
             if not args.resume:
@@ -419,6 +422,8 @@ def main():
         p.error("Invalid experiment dimensions")
     if not 0 <= args.principal_output_retries <= 10:
         p.error("Invalid principal output retry limit")
+    if args.principal_output == "text" and args.principal_output_retries:
+        p.error("Principal output retries require a structured output mode")
     if args.capture_wire and args.capture != "full":
         p.error("Wire capture requires full mode")
     if args.executor == "direct" and (args.capture != "operational" or args.capture_wire
@@ -461,7 +466,8 @@ def main():
         if "F" in args.groups:
             tags.extend(MODELS[g][2] for g in precisions)
     tags=list(dict.fromkeys(tags))
-    metadata=preflight(tags,require_tools=principals if args.executor=="harness" and args.groups!="A" else ())
+    needs_tools = args.executor == "harness" and (args.groups != "A" or args.principal_output == "tool")
+    metadata=preflight(tags,require_tools=principals if needs_tools else ())
     version=api("/api/version")["version"]
     print(f"Run ID: {args.run_id}",flush=True)
     for name in selected:

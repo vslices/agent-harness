@@ -16,6 +16,8 @@ def analyze_run(directory: Path):
             "Behavior report requires a v2 Harness manifest")
     options = manifest["harness_options"]
     mode = options["capture"]
+    evidence_kind = options["evidence_kind"]
+    require(evidence_kind in ("scripted-test", "local-provider-unattested"), "Invalid evidence classification")
     mh = run.digest(manifest)
     planned = manifest["trials"]
     rows = run.read_records(directory / "results.jsonl", planned, mh)
@@ -49,7 +51,8 @@ def analyze_run(directory: Path):
                 for m in row["models"]:
                     require(m["digest"] == manifest["models"][m["name"]]["digest"], "Model digest mismatch")
                 identity = trace_identity(trial, manifest["run_id"], mh, row["segment_id"],
-                                          row["models"], manifest["ollama_version"], profile)
+                                          row["models"], manifest["ollama_version"], profile, evidence_kind)
+                require(row["evidence_kind"] == evidence_kind, "Evidence classification mismatch")
                 require(trace.header["identity"] == identity and trace.header["trace_id"] == reference["trace_id"]
                         and trace.header["mode"] == mode and trace.complete == reference["complete"],
                         "Trace identity mismatch")
@@ -77,7 +80,7 @@ def analyze_run(directory: Path):
     fields = ("planned", "observed", "not_requested", "missing_reference", "missing_file",
               "invalid_trace", "verified_incomplete", "verified_complete")
     return {"format": "semantic-lab-v2-behavior-report", "manifest_sha256": mh,
-            "run_id": manifest["run_id"], "evidence_kind": "local-provider-unattested", "capture": mode,
+            "run_id": manifest["run_id"], "evidence_kind": evidence_kind, "capture": mode,
             "coverage": [{"precision": p, "principal": m, "group": g,
                           **{f: c[f] for f in fields}, "missing_trials": c["planned"] - c["observed"]}
                          for (p, m, g), c in sorted(coverage.items())],

@@ -16,7 +16,7 @@ from analyze_behavior import analyze_run
 
 
 @contextmanager
-def server():
+def server(*, tools=True):
     calls = []
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *_):
@@ -43,7 +43,7 @@ def server():
         def do_POST(self):
             data = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             if self.path == "/api/show":
-                self.reply({"capabilities": ["completion", "tools"]})
+                self.reply({"capabilities": ["completion", "tools"] if tools else ["completion"]})
                 return
             if self.path != "/v1/chat/completions":
                 self.reply({"error": "unknown POST"}, 404)
@@ -91,7 +91,7 @@ class HarnessAdapterTests(unittest.TestCase):
                 host_notes="scripted loopback; no model", seconds=15, requests=16, tokens=24000, delegations=4,
                 context=8192, output_tokens=3072, worker_tokens=2048, worker_output="native",
                 direct_output="native", principal_output="native", principal_output_retries=0,
-                harness_reasoning="off", capture="full", capture_wire=True)
+                harness_reasoning="off", capture="full", capture_wire=True, evidence_kind="scripted-test")
             models = {"Q8": ("principal", "research", "extract")}
             with patch.object(run, "MODELS", models), patch.object(run, "ORIGIN", origin):
                 metadata = run.preflight(models["Q8"], require_tools=("principal",))
@@ -109,12 +109,38 @@ class HarnessAdapterTests(unittest.TestCase):
             self.assertTrue(all(body["response_format"]["type"] == "json_schema"
                                 for body in calls if body["model"] == "principal"))
             report = analyze_run(directory)
+            self.assertEqual(report["evidence_kind"], "scripted-test")
             self.assertEqual(sum(x["verified_complete"] for x in report["coverage"]), 4)
             self.assertEqual(report["complete_trace_delegate_choices"][1]["choices"], {"extract": 2})
             first = directory / "behavior" / rows[0]["behavior_trace"]["file"]
             first.write_bytes(first.read_bytes() + b" ")
             changed = analyze_run(directory)
             self.assertEqual(sum(x["invalid_trace"] for x in changed["coverage"]), 1)
+
+
+    def test_a_native_does_not_require_tools_but_tool_output_does(self):
+        import asyncio
+        from harness_adapter import execute_segment
+        with tempfile.TemporaryDirectory() as tmp, server(tools=False) as (origin, calls):
+            args = argparse.Namespace(harness_reasoning="off", context=8192, capture="operational",
+                capture_wire=False, principal_output="native", principal_output_retries=0, worker_output="native",
+                seconds=15, output_tokens=3072, worker_tokens=2048, requests=16, tokens=24000, delegations=4,
+                run_id="scripted-test", evidence_kind="scripted-test")
+            row = {"id": "test", "domain": "community-campaign", "model": "principal", "group": "A", "requested_seed": 42}
+            models = ("principal", "research", "extract")
+            with patch.object(run, "ORIGIN", origin):
+                metadata = run.preflight(("principal",))
+            kwargs = dict(task=run.TASK, schema=run.SCHEMA, models=models, origin=origin, directory=Path(tmp),
+                          manifest_hash="test", segment_id="segment", model_metadata=metadata, version="scripted")
+            result = asyncio.run(execute_segment(args, row, "Name must be unique", **kwargs))
+            self.assertIsNone(result["error"])
+            self.assertTrue(run.parse_output(result["raw"], "Name must be unique")[0])
+            self.assertIsNone(result["behavior_trace"])
+            self.assertEqual(len(calls), 1)
+            args.principal_output = "tool"
+            with self.assertRaisesRegex(ValueError, "tool calling"):
+                asyncio.run(execute_segment(args, row, "Name must be unique", **kwargs))
+            self.assertEqual(len(calls), 1)
 
 
 if __name__ == "__main__":

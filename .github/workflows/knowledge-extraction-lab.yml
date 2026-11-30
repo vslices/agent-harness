@@ -21,7 +21,10 @@ jobs:
       - run: python laboratory/suites/vslices-knowledge-extraction/test_suite.py
       - run: python -m py_compile laboratory/suites/vslices-knowledge-extraction/evaluate.py
   native-harness-v2:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -45,6 +48,6 @@ jobs:
         with:
           enable-cache: false
       - name: Verify actual pinned Harness via scripted local HTTP
-        run: |
-          export PYTHONPATH="$GITHUB_WORKSPACE/vendor/agent-harness"
-          uv run --project vendor/tsdantic-ai --python 3.12 --frozen --package pydantic-ai-slim --no-default-groups --extra jsonschema --extra openai python laboratory/suites/vslices-knowledge-extraction/test_harness_adapter.py
+        env:
+          PYTHONPATH: ${{ github.workspace }}/vendor/agent-harness
+        run: uv run --project vendor/tsdantic-ai --python 3.12 --frozen --package pydantic-ai-slim --no-default-groups --extra jsonschema --extra openai python laboratory/suites/vslices-knowledge-extraction/test_harness_adapter.py
