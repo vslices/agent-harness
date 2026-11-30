@@ -1,0 +1,119 @@
+#Requires -Version 7.0
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)]
+    [ValidateSet('Prepare', 'Verify', 'Doctor', 'Chat', 'Experiment')]
+    [string]$Action,
+    [string]$ForkPath = 'vendor/tsdantic-ai',
+    [string]$Endpoint = 'http://127.0.0.1:11434/v1',
+    [string]$Principal = 'qwen3.5:9b',
+    [string]$Research = 'qwen3.5:4b',
+    [string]$Extract = 'qwen3.5:0.8b',
+    [ValidateSet('native', 'prompted', 'tool')]
+    [string]$WorkerOutput = 'native',
+    [ValidateRange(1, 3600)][int]$Seconds = 180,
+    [ValidateRange(1, 10000)][int]$Requests = 16,
+    [ValidateRange(1, 10000000)][int]$Tokens = 16000,
+    [ValidateRange(0, 10000)][int]$Delegations = 4,
+    [ValidatePattern('^[A-F]+$')][string]$Groups = 'AF',
+    [ValidateRange(1, 1000)][int]$Repetitions = 1,
+    [int]$OrderSeed = 42,
+    [string]$Corpus = 'experiments/corpus.json',
+    [string]$Results,
+    [string]$Prompt,
+    [string]$Trace
+)
+
+$ErrorActionPreference = 'Stop'
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$previousPythonPath = $env:PYTHONPATH
+$previousEnvironment = $env:UV_PROJECT_ENVIRONMENT
+$previousNoUserSite = $env:PYTHONNOUSERSITE
+
+function Invoke-Checked([string]$Program, [string[]]$Arguments) {
+    & $Program @Arguments
+    if ($LASTEXITCODE -ne 0) {
+        throw "$Program exited with code $LASTEXITCODE"
+    }
+}
+
+function Absolute-Path([string]$Path) {
+    if ([IO.Path]::IsPathRooted($Path)) {
+        return [IO.Path]::GetFullPath($Path)
+    }
+    return [IO.Path]::GetFullPath((Join-Path $root $Path))
+}
+
+Push-Location $root
+try {
+    $null = Get-Command git -ErrorAction Stop
+    $null = Get-Command uv -ErrorAction Stop
+    $fork = Absolute-Path $ForkPath
+    $pin = (Get-Content (Join-Path $root 'tsdantic-revision.txt') -Raw).Trim()
+    if ($pin -notmatch '^[0-9a-f]{40}$') { throw 'Invalid TSdantic revision pin' }
+
+    if (-not (Test-Path $fork)) {
+        if ($Action -ne 'Prepare') { throw 'Missing pinned fork. Run -Action Prepare first.' }
+        $null = New-Item -ItemType Directory -Force (Split-Path $fork -Parent)
+        Invoke-Checked git @('clone', 'https://github.com/vslices/tsdantic-ai.git', $fork)
+        Invoke-Checked git @('-C', $fork, 'checkout', '--detach', $pin)
+    }
+    # Never reset, clean, or switch an existing checkout automatically.
+    $actual = (Invoke-Checked git @('-C', $fork, 'rev-parse', 'HEAD') | Out-String).Trim()
+    if ($actual -ne $pin) { throw "Fork revision mismatch. Expected $pin. Use a separate clean checkout." }
+    $dirty = (Invoke-Checked git @('-C', $fork, 'status', '--porcelain', '--untracked-files=normal') | Out-String).Trim()
+    if ($dirty) { throw 'Fork checkout is dirty. Use a separate clean checkout.' }
+
+    $env:PYTHONPATH = $root
+    $env:UV_PROJECT_ENVIRONMENT = Join-Path $fork '.venv'
+    $env:PYTHONNOUSERSITE = '1'
+    $workspace = @('--project', $fork, '--python', '3.12', '--frozen', '--package', 'pydantic-ai-slim',
+        '--no-default-groups', '--extra', 'jsonschema', '--extra', 'openai')
+    $run = @('run') + $workspace
+    $models = @('--endpoint', $Endpoint, '--principal', $Principal, '--research', $Research, '--extract', $Extract)
+    $limits = @('--worker-output', $WorkerOutput, '--seconds', "$Seconds", '--requests', "$Requests",
+        '--tokens', "$Tokens", '--delegations', "$Delegations")
+
+    switch ($Action) {
+        'Prepare' {
+            Invoke-Checked uv (@('sync') + $workspace)
+            Write-Host 'Pinned environment prepared. Start your own cloud-disabled Ollama server, then run Doctor.'
+        }
+        'Verify' {
+            $testFiles = @('tests/test_runtime.py', 'tests/test_local_config.py', 'tests/test_lab.py',
+                'tests/test_doctor.py', 'tests/test_agents.py', 'tests/test_ollama_wire.py')
+            Invoke-Checked uv ($run + @('--with', 'pytest==9.0.2', '--with', 'httpx==0.28.1',
+                'python', '-m', 'pytest', '--noconftest', '-c', 'tests/pytest-native.ini',
+                '-p', 'no:cacheprovider', '-q') + $testFiles)
+        }
+        'Doctor' {
+            Invoke-Checked uv ($run + @('python', '-m', 'agent_harness.doctor') + $models)
+        }
+        'Chat' {
+            $arguments = $run + @('python', '-m', 'agent_harness.cli') + $models + $limits
+            if ($PSBoundParameters.ContainsKey('Prompt')) { $arguments += @('--prompt', $Prompt) }
+            if ($Trace) {
+                $tracePath = Absolute-Path $Trace
+                $null = New-Item -ItemType Directory -Force (Split-Path $tracePath -Parent)
+                $arguments += @('--trace', $tracePath)
+            }
+            Invoke-Checked uv $arguments
+        }
+        'Experiment' {
+            if (-not $Results) {
+                $Results = 'results/smoke-' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff') + '.jsonl'
+            }
+            $resultPath = Absolute-Path $Results
+            $null = New-Item -ItemType Directory -Force (Split-Path $resultPath -Parent)
+            Invoke-Checked uv ($run + @('python', '-m', 'agent_harness.experiment') + $models + $limits +
+                @('--groups', $Groups, '--repetitions', "$Repetitions", '--order-seed', "$OrderSeed",
+                  '--corpus', (Absolute-Path $Corpus), '--results', $resultPath))
+        }
+    }
+}
+finally {
+    $env:PYTHONPATH = $previousPythonPath
+    $env:UV_PROJECT_ENVIRONMENT = $previousEnvironment
+    $env:PYTHONNOUSERSITE = $previousNoUserSite
+    Pop-Location
+}

@@ -45,3 +45,17 @@ Use --prompt for a single turn, or /exit for interactive exit. If native structu
 ## Security and limitations
 
 No cloud fallback. Endpoint must be an explicit HTTP loopback IP/port, no environment proxies or redirects. Trust local server/host; API preflight is not cryptographic attestation. The application does not execute arbitrary model-provided code, access external search, or expose shell tools. Contract validation is necessary but does not prove semantic truth. Subordinate evidence remains untrusted. Run-scoped budgets include denied attempts and native usage limits; SDK token counts arrive after responses, so these are not hard generation caps. No guarantee that all models fit in VRAM; sequential inference limits application concurrency, not physical residency. Cancellation of a client task does not prove the server stopped inference. A stuck worker blocks further application runs. CLI traces intentionally omit prompts/answers/history and raw exceptions.
+
+## Windows / PowerShell 7
+
+From the Agent Harness repository on the implementation branch (or reviewed successor), with Git and uv already installed:
+
+```powershell
+pwsh -File scripts/harness.ps1 -Action Prepare
+pwsh -File scripts/harness.ps1 -Action Verify
+pwsh -File scripts/harness.ps1 -Action Doctor -Principal 'qwen3.5:9b' -Research 'qwen3.5:4b' -Extract 'qwen3.5:0.8b'
+pwsh -File scripts/harness.ps1 -Action Chat -Prompt 'Extract constraints from: Name must be unique.' -Trace results/chat.jsonl
+pwsh -File scripts/harness.ps1 -Action Experiment -Groups AF -Repetitions 1
+```
+
+Prepare clones the exact fork into ignored vendor/tsdantic-ai if absent and installs the locked dependencies. For existing checkouts it rejects a mismatched pin or dirty files, never resets them. Verify exercises software tests without an actual model; Doctor performs metadata-only loopback checks, does not change server settings, pull models or generate tokens. Start your own Ollama with cloud disabled before Doctor. Supply exact installed tags, including quantization suffixes if present; defaults are examples. The Doctor's ready status is not an inference result. The launcher restores its process environment and working directory; it may create the requested output directory and a pinned virtual environment. No automatic installation of Git, uv, Ollama or weights.

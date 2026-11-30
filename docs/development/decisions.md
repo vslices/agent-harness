@@ -11,3 +11,5 @@
 - H008: synthetic corpus and exact evidence rubric; preserve negative outcomes and malformed answers, no LLM judge. Four cases are a smoke corpus, not sufficient evidence of general cognitive improvement. Local memory samples are approximate loaded bytes, not exact peak/RSS; energy and monetary cost remain null until measured.
 
 - H009 (owner decision, 2026-11-29): Agent Harness remains an unlicensed, early experimental research repository. No commercialization or formal distribution is planned at this stage. Do not add a LICENSE or assume an open-source license grant; revisit licensing only if the owner changes this direction. This does not change the licenses of third-party dependencies or the TSdantic AI fork.
+
+- H010 (owner-approved extension): prioritize R07/R08/R12 after R00–R06's software gates. Actual model inference remains an external experimental gate, not an assumption. Keep original A–F smoke and add controlled protocols separately. Windows launchers use PowerShell 7 and pinned uv workspace; do not mutate existing checkouts or Ollama configuration.

@@ -14,3 +14,7 @@ Agent Harness:
 - No actual local model inference, GPU memory/residency, real A–F cognitive trials, energy or monetary cost measured. No evidence of real model comparative performance or generalization.
 
 Active objective: empirical verification on local hardware and finish inherited fork CI quality/review disposition. Next: inspect both PRs and full CI 46325109485; fix real findings, not bypass review gates. Then use exact installed local tags on cloud-disabled Ollama to execute CLI one-shot, A/F smoke and A–F repetitions, record all failures, hardware and quantization. See local-run.md and experiments/README.md. If container still lacks SDK/models, use the documented network-enabled checkout and actual hardware rather than claim real inference. Both PRs remain draft. Owner decision H009: keep Agent Harness unlicensed for now; no commercialization or formal distribution. This is not an MVP blocker. Larger independently reviewed corpus and real cost/energy evidence remain open. No paid/cloud resources required.
+
+## Experimental readiness extension
+
+Owner approved R07/R08/R12. Fork 124937f corrects formatting and third-party validator typing based on inherited CI logs; runtime pin remains 9c31a21. CodSpeed upload failed HTTP 401 (no external credentials). Harness base e6d6e79 passed both CI runs 46325966750/46325962505. R07 adds read-only doctor, Windows PowerShell launcher and tests; new CI pending. Next: R08 benchmark and R12 coverage-aware reporting. Real Ollama/hardware still unavailable in this environment. H009 remains in force.
