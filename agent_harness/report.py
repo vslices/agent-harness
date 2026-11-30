@@ -13,6 +13,7 @@ from statistics import mean, median
 
 from .lab import parse_corpus, score, strict_json
 from .trial_plan import COMMON_FIELDS, FORMAT, require_appendable
+from .replay import check_reference
 
 COUNT_FIELDS = ('requests', 'input_tokens', 'output_tokens', 'unmeasured_requests')
 OUTCOMES = {'started', 'succeeded', 'failed', 'rejected', 'cancelled'}
@@ -129,6 +130,7 @@ def validate_record(row, manifest, digest, groups, cases, plan, corpus):
     require(all(integer(counts[k]) for k in COUNT_FIELDS), 'Invalid usage counts')
     require(counts['unmeasured_requests'] == 0 or error is not None, 'Unmeasured usage cannot attest success')
     require(isinstance(row.get('segment_id'), str) and bool(row['segment_id']), 'Missing segment ID')
+    check_reference(row.get('behavior_trace'), manifest['policy'].get('capture', 'operational'))
     require(number(row['elapsed_seconds']), 'Invalid elapsed time')
     usage = row['model_usage']
     require(isinstance(usage, list) and all(isinstance(x, dict) for x in usage), 'Invalid per-model usage')

@@ -12,6 +12,7 @@ from pydantic_ai.models.function import FunctionModel
 from agent_harness.agents import Harness
 from agent_harness.behavior import capture_to
 from agent_harness.runtime import Policy
+from agent_harness.replay import analyze, load_trace
 
 
 def response(*parts):
@@ -79,6 +80,14 @@ def test_native_capture_roles_linkage_retry_and_no_extra_requests(tmp_path, mode
     ended = next(r for r in records if r['kind'] == 'delegation_end')
     assert worker['delegation_id'] == started['data']['delegation_id'] == ended['data']['delegation_id']
     assert ended['data']['outcome'] == 'accepted'
+    summary = analyze(load_trace(rec.path, rec.reference()['sha256']))
+    assert summary['complete'] and summary['hash_verified']
+    by_role = {item['role']: item for item in summary['by_role']}
+    assert by_role['extract']['model_responses'] == 2
+    assert by_role['extract']['retried_tool_returns'] == 1
+    assert by_role['principal']['delegations_accepted'] == 1
+    assert summary['observed_delegate_choices'] == {'extract': 1}
+    assert by_role['extract']['thinking_nonempty_parts'] == (2 if mode == 'full' else None)
     assert ('synthetic worker thinking' in raw) == (mode == 'full')
     assert ('synthetic principal thinking' in raw) == (mode == 'full')
     assert records[-1]['data']['runtime_events'][-1]['outcome'] == 'succeeded'

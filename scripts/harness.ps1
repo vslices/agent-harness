@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('Prepare', 'Verify', 'Doctor', 'Chat', 'Experiment', 'Corpus', 'Report')]
+    [ValidateSet('Prepare', 'Verify', 'Doctor', 'Chat', 'Experiment', 'Corpus', 'Report', 'Replay', 'BehaviorReport')]
     [string]$Action,
     [string]$ForkPath = 'vendor/tsdantic-ai',
     [string]$Endpoint = 'http://127.0.0.1:11434/v1',
@@ -30,7 +30,11 @@ param(
     [string]$Prompt,
     [string]$Trace,
     [ValidateSet('operational', 'behavioral', 'full')][string]$Capture = 'operational',
-    [string]$BehaviorDir = 'results/behavior'
+    [string]$BehaviorDir = 'results/behavior',
+    [string]$BehaviorTrace,
+    [string]$TraceHash,
+    [ValidateRange(0, 2147483647)][int]$Sequence = 0,
+    [switch]$ShowContent
 )
 
 $ErrorActionPreference = 'Stop'
@@ -65,6 +69,29 @@ try {
         $null = New-Item -ItemType Directory -Force (Split-Path $target -Parent)
         Invoke-Checked uv @('run', '--no-project', '--python', '3.12', 'python', '-m',
             'agent_harness.benchmark', '--split', $Split, '--output', $target)
+        return
+    }
+    if ($Action -eq 'Replay' -or $Action -eq 'BehaviorReport') {
+        $env:PYTHONPATH = $root
+        $env:PYTHONNOUSERSITE = '1'
+        $arguments = @('run', '--no-project', '--python', '3.12', 'python', '-m')
+        if ($Action -eq 'Replay') {
+            if (-not $BehaviorTrace) { throw 'Replay requires -BehaviorTrace.' }
+            $arguments += @('agent_harness.replay', '--trace', (Absolute-Path $BehaviorTrace))
+            if ($TraceHash) { $arguments += @('--sha256', $TraceHash) }
+            if ($Sequence -gt 0) { $arguments += @('--sequence', "$Sequence") }
+            if ($ShowContent) { $arguments += '--show-content' }
+        } else {
+            if (-not $Manifest -or -not $Results) { throw 'BehaviorReport requires -Manifest and -Results.' }
+            $arguments += @('agent_harness.behavior_report', '--manifest', (Absolute-Path $Manifest),
+                '--results', (Absolute-Path $Results), '--corpus', (Absolute-Path $Corpus))
+        }
+        if ($ReportJson) {
+            $target = Absolute-Path $ReportJson
+            $null = New-Item -ItemType Directory -Force (Split-Path $target -Parent)
+            $arguments += @('--json-out', $target)
+        }
+        Invoke-Checked uv $arguments
         return
     }
     if ($Action -eq 'Report') {
@@ -118,7 +145,7 @@ try {
         }
         'Verify' {
             $testFiles = @('tests/test_runtime.py', 'tests/test_local_config.py', 'tests/test_lab.py',
-                'tests/test_doctor.py', 'tests/test_benchmark.py', 'tests/test_report.py', 'tests/test_behavior.py', 'tests/test_native_observation.py', 'tests/test_agents.py', 'tests/test_ollama_wire.py')
+                'tests/test_doctor.py', 'tests/test_benchmark.py', 'tests/test_report.py', 'tests/test_behavior.py', 'tests/test_replay.py', 'tests/test_native_observation.py', 'tests/test_agents.py', 'tests/test_ollama_wire.py')
             Invoke-Checked uv ($run + @('--with', 'pytest==9.0.2', '--with', 'httpx==0.28.1',
                 'python', '-m', 'pytest', '--noconftest', '-c', 'tests/pytest-native.ini',
                 '-p', 'no:cacheprovider', '-q') + $testFiles)

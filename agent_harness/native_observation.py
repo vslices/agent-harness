@@ -124,14 +124,19 @@ async def run_observed(agent, prompt, *, recorder, role, model_id, execution_id=
         with capture_run_messages() as captured:
             recorder.record('invocation_start', scope, lambda: {})
             error = None
+            result = None
             try:
-                return await agent.run(prompt, run_id=invocation_id, **kwargs)
+                result = await agent.run(prompt, run_id=invocation_id, **kwargs)
+                return result
             except BaseException as exc:
                 error = type(exc).__name__
                 raise
             finally:
-                observe(recorder, 'invocation_end', scope, lambda: {
-                    'native_error': error, 'history': snapshot(captured, recorder.mode),
-                })
+                def final_history():
+                    messages = result.all_messages() if result is not None else captured
+                    return {'native_error': error, 'history': snapshot(messages, recorder.mode),
+                            'new_message_start': len(messages) - len(result.new_messages())
+                            if result is not None else None}
+                observe(recorder, 'invocation_end', scope, final_history)
     finally:
         _active.reset(token)

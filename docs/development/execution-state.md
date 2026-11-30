@@ -22,3 +22,5 @@ Inspect both draft PR heads and latest Actions, including the documentation-only
 ## R13/R14 owner-approved extension
 
 R13 implementation: behavior.py and native_observation.py, native requests/responses and nested invocation histories, operational default, detailed local traces, linked CLI and experiment records, capture mode in manifest policy. R13 tests authored and CI pending; R14 offline analysis/replay next. No real inference. Prior checkpoint eb507a6 passed both Harness CI runs 46328684665/46328689456. H009 remains in force.
+
+R13 native CI initially failed two tests due to deprecated RetryPromptPart assumption, fixed at 6b403d4: native tool-return outcome=retried, explicit delegation start/end and link IDs. Both Linux native integration jobs 141560853201 and 141560834695 passed on that revision. R14 adds offline Replay, verified sidecar BehaviorReport, per-role metrics and PowerShell actions. Tests authored; follow-up CI pending. No actual model inference.
