@@ -10,13 +10,15 @@ from types import SimpleNamespace
 
 import pytest
 
+from agent_harness.behavior_report import behavior_report
+from agent_harness.replay import analyze, load_trace
 from agent_harness.cli import main
 from agent_harness.experiment import main as run_experiment
 from agent_harness.report import load_report
 
 
 @contextmanager
-def server(cloud_disabled=True):
+def server(cloud_disabled=True, reasoning=False):
     requests = []
     names = ['principal', 'research', 'extract']
 
@@ -78,6 +80,8 @@ def server(cloud_disabled=True):
             else:
                 self.reply({'error': 'unexpected model'}, 400)
                 return
+            if reasoning:
+                message['reasoning'] = f'Scripted reasoning from {model}'
             self.reply({'id': 'synthetic', 'object': 'chat.completion', 'created': 1, 'model': model,
                         'choices': [{'index': 0, 'message': message, 'finish_reason': finish}],
                         'usage': {'prompt_tokens': 10, 'completion_tokens': 2, 'total_tokens': 12}})
@@ -114,6 +118,8 @@ def test_cli_real_http_sdk_and_native_worker_output(tmp_path, capsys):
     assert record['counts']['output_tokens'] == 8
     assert [e['outcome'] for e in record['events']] == ['started', 'succeeded']
     assert 'Name must be unique' not in trace.read_text()
+    assert record['behavior_trace'] is None
+    assert not (tmp_path / 'behavior').exists()
 
 
 def test_cli_rejects_cloud_before_chat_request(tmp_path):
@@ -176,3 +182,58 @@ def test_experiment_resume_skips_recorded_trials(tmp_path):
     report = load_report(manifest, results, corpus)
     assert report['coverage']['observed'] == 2 and len(report['segments']) == 2
     assert len(list(tmp_path.glob('results.jsonl.*.manifest.json'))) == 1
+
+
+@pytest.mark.parametrize('mode', ['behavioral', 'full'])
+def test_chat_captures_sdk_exposed_reasoning_only_in_full(tmp_path, mode):
+    trace = tmp_path / 'chat.jsonl'
+    with server(reasoning=True) as (endpoint, requests):
+        config = args(endpoint, trace)
+        config.capture, config.behavior_dir = mode, tmp_path / 'behavior'
+        assert asyncio.run(main(config)) == 0
+    record = json.loads(trace.read_text())
+    ref = record['behavior_trace']
+    captured = config.behavior_dir / ref['file']
+    result = analyze(load_trace(captured, ref['sha256']))
+    assert ref['complete'] and result['complete'] and result['hash_verified']
+    assert result['observed_delegate_choices'] == {'extract': 1}
+    roles = {item['role']: item for item in result['by_role']}
+    assert roles['principal']['model_responses'] == 3
+    assert roles['extract']['model_responses'] == 1
+    assert roles['extract']['thinking_parts'] == 1
+    assert roles['extract']['thinking_nonempty_parts'] == (1 if mode == 'full' else None)
+    assert ('Scripted reasoning from extract' in captured.read_text()) == (mode == 'full')
+    assert 'Scripted reasoning' not in trace.read_text()
+    assert 'Name must be unique' not in trace.read_text()
+
+
+def test_experiment_behavior_report_verifies_and_discloses_lost_or_changed_traces(tmp_path):
+    corpus = tmp_path / 'corpus.json'
+    corpus.write_text(json.dumps([{'id': 'synthetic', 'source': 'Name must be unique',
+                                  'expected': ['Name must be unique']}]))
+    results = tmp_path / 'results.jsonl'
+    with server(reasoning=True) as (endpoint, requests):
+        config = args(endpoint, None)
+        config.groups, config.repetitions, config.order_seed = 'AF', 1, 42
+        config.corpus, config.results = corpus, results
+        config.evidence_kind, config.capture = 'scripted-test', 'full'
+        assert asyncio.run(run_experiment(config)) == 0
+    rows = {row['group']['id']: row for row in map(json.loads, results.read_text().splitlines())}
+    manifest, = tmp_path.glob('results.jsonl.*.manifest.json')
+    report = behavior_report(manifest, results, corpus)
+    assert report['evidence_kind'] == 'scripted-test' and report['capture_mode'] == 'full'
+    assert report['groups']['A']['verified_complete'] == report['groups']['F']['verified_complete'] == 1
+    assert report['complete_trace_delegate_choices']['F'] == {'extract': 1}
+    assert all(t['trace_status'] == 'verified_complete' for t in report['trials'])
+    assert 'Scripted reasoning' not in json.dumps(report)
+    directory = results.with_name(results.name + '.behavior')
+    a_trace = directory / rows['A']['behavior_trace']['file']
+    f_trace = directory / rows['F']['behavior_trace']['file']
+    a_trace.unlink()
+    f_trace.write_bytes(f_trace.read_bytes() + b' ')
+    changed = behavior_report(manifest, results, corpus)
+    assert changed['groups']['A']['missing_file'] == 1
+    assert changed['groups']['F']['invalid_trace'] == 1
+    assert not changed['complete_trace_role_totals']
+    quality = load_report(manifest, results, corpus)
+    assert quality['coverage']['observed'] == 2 and quality['groups']['F']['mean_f1'] == 1.0

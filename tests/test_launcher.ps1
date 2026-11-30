@@ -28,7 +28,8 @@ try {
 
     $env:PYTHONPATH = $root
     $env:PYTHONNOUSERSITE = '1'
-    $manifest = (& uv run --no-project --python 3.12 python tests/launcher_fixture.py $corpus $results | Out-String).Trim()
+    $behaviorTrace = Join-Path $tmp 'synthetic trace.behavior.jsonl'
+    $manifest = (& uv run --no-project --python 3.12 python tests/launcher_fixture.py $corpus $results $behaviorTrace | Out-String).Trim()
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path $manifest)) { throw 'Could not create report fixture' }
     & $launcher -Action Report -Manifest $manifest -Results $results -Corpus $corpus -ReportJson $reportJson -ReportMarkdown $reportMd
     $report = Get-Content $reportJson -Raw | ConvertFrom-Json
@@ -38,6 +39,26 @@ try {
     }
     if (-not ((Get-Content $reportMd -Raw).Contains('0/2 trials'))) { throw 'Markdown coverage missing' }
     Write-Host 'PowerShell Corpus and Report actions passed, including paths with spaces and no-overwrite.'
+    $replayOut = Join-Path $tmp 'replay output.json'
+    $eventOut = Join-Path $tmp 'event output.json'
+    $behaviorOut = Join-Path $tmp 'behavior output.json'
+    $traceHash = (Get-FileHash -Algorithm SHA256 $behaviorTrace).Hash.ToLowerInvariant()
+    & $launcher -Action Replay -BehaviorTrace $behaviorTrace -TraceHash $traceHash -ReportJson $replayOut
+    $replay = Get-Content $replayOut -Raw | ConvertFrom-Json
+    if (-not $replay.complete -or -not $replay.hash_verified -or $replay.by_role[0].model_responses -ne 1) {
+        throw 'Unexpected replay summary'
+    }
+    if ((Get-Content $replayOut -Raw).Contains('Synthetic answer')) { throw 'Default replay exposed content' }
+    & $launcher -Action Replay -BehaviorTrace $behaviorTrace -Sequence 4 -ReportJson $eventOut
+    $event = Get-Content $eventOut -Raw | ConvertFrom-Json
+    if ($event.kind -ne 'model_response' -or $event.data.message.parts[0].content -ne 'Synthetic answer') {
+        throw 'Replay did not select exact event'
+    }
+    & $launcher -Action BehaviorReport -Manifest $manifest -Results $results -Corpus $corpus -ReportJson $behaviorOut
+    $behavior = Get-Content $behaviorOut -Raw | ConvertFrom-Json
+    if ($behavior.coverage.planned -ne 2 -or $behavior.coverage.observed -ne 0 -or
+        $behavior.evidence_kind -ne 'scripted-test') { throw 'Unexpected behavioral coverage' }
+    Write-Host 'PowerShell Replay and BehaviorReport actions passed, with hash and exact event inspection.'
 }
 finally {
     $env:PYTHONPATH = $previousPythonPath

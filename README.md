@@ -41,3 +41,5 @@ Los documentos son materia prima para continuar la investigación; no constituye
 ## Convención de continuidad
 
 Registrar nuevas investigaciones en `docs/research/YYYY-MM-DD/` con fuentes primarias, versión o fecha, hallazgos, límites y preguntas abiertas. Conservar datos negativos y distinguir resultados reportados de resultados reproducidos. No almacenar credenciales, prompts personales sensibles ni información confidencial de clientes.
+
+- [Observabilidad conductual, captura local, replay e informes](docs/development/behavioral-observation.md)
