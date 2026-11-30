@@ -40,3 +40,7 @@ R07, R08 and R12 were approved after the initial MVP. They preserve the original
 | R19 — Experimental provenance (minimum) | Verified software | Content-addressed hypothesis/evidence dossier, counterfactual plan and result lineage, explicit limitations |
 
 Core CI 46336278318 (5fa39d8); adapter CI 46336604319 (f26da32). These are deterministic/scripted software results, not real inference. R17/R18 and adaptive allocation remain dependent on observed evidence; do not delay or modify ongoing standalone v1 runs.
+
+## Approved usage architecture (H020; future presentation work)
+
+The [usage architecture](usage-architecture.md) defines a shared headless core, with independent Agent Harness Chat and Agent Harness Laboratory interfaces and continued first-class CLI/PowerShell/programmatic access. Both graphical interfaces and any required integration/API adapter are future work, not additional R00–R19 acceptance gates. No realization ID, stack, transport or implementation schedule is assigned yet. Continue the headless research path unchanged.

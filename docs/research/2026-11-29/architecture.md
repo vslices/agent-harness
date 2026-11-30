@@ -2,6 +2,10 @@
 
 Fecha: 2026-11-29. Estado: hipótesis de diseño, no especificación aprobada.
 
+## Relación con la arquitectura de uso aprobada
+
+Este documento conserva su carácter exploratorio original. La decisión posterior H020 establece explícitamente el núcleo headless y dos interfaces independientes (Chat y Laboratory) como arquitectura de uso de nuestro sistema. Véase [arquitectura de uso](../../development/usage-architecture.md) para las responsabilidades y límites aprobados.
+
 ## Motivación
 Separar curiosidad y trabajo de cuotas externas; optimizar capacidad efectiva del sistema, no parámetros ni tokens/s aisladamente. La infraestructura debe evolucionar según evidencia. El experimento inicial es 7–9B + 4B + 0.8–1B; el objetivo posterior es 30–35B MoE + 12B + 4B. El principal permanece disponible para conversar y decide si delegar; no es un router que reemplaza la identidad conversacional.
 

@@ -21,6 +21,10 @@ TypeScript es la primera fuente de verdad de contratos. El núcleo debe consumir
 
 No exigir VSlices/C# en el MVP. No construir una IR universal: conservar solo la frontera necesaria para la futura evolución.
 
+### Arquitectura de uso (decisión posterior aprobada H020)
+
+El núcleo Agent Harness/runtime permanece headless, independiente de la presentación. Nuestro sistema contempla dos interfaces futuras e independientes sobre el mismo núcleo: Agent Harness Chat, para interacción conversacional, y Agent Harness Laboratory, para investigación y análisis experimental. CLI, PowerShell y consumidores programáticos mantienen acceso al núcleo sin depender de esas interfaces. La autorización, los presupuestos, la validación, la orquestación y la evidencia permanecen fuera de la presentación. Una eventual API propia es un adaptador de integración, no un requisito del MVP. Véase [arquitectura de uso](usage-architecture.md). No se amplían las condiciones de término ni se interrumpen las investigaciones para construir UI.
+
 ## 3. Realizaciones de corto plazo
 
 Los plazos son unidades de trabajo de LLM, no sprints humanos. Una realización puede ocupar varios turnos o varias realizaciones pueden completarse en uno. No detenerse artificialmente entre ellas.
