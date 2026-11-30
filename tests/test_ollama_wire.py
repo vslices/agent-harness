@@ -149,3 +149,30 @@ def test_experiment_persists_negative_and_positive_trials(tmp_path):
     assert report['groups']['A']['mean_f1'] == 0.0
     assert report['groups']['F']['mean_f1'] == 1.0
     assert report['comparisons']['A:F']['mean_case_delta_f1'] == 1.0
+
+
+def test_experiment_resume_skips_recorded_trials(tmp_path):
+    corpus = tmp_path / 'corpus.json'
+    corpus.write_text(json.dumps([{'id': 'synthetic', 'source': 'Name must be unique',
+                                  'expected': ['Name must be unique']}]))
+    results = tmp_path / 'results.jsonl'
+    with server() as (endpoint, requests):
+        config = args(endpoint, None)
+        config.groups, config.repetitions, config.order_seed = 'AF', 1, 42
+        config.corpus, config.results, config.evidence_kind = corpus, results, 'scripted-test'
+        assert asyncio.run(run_experiment(config)) == 0
+        manifest, = tmp_path.glob('results.jsonl.*.manifest.json')
+        first, second = results.read_bytes().splitlines(keepends=True)
+        # Simulate a stopped process with only an intact first record on disk.
+        results.write_bytes(first)
+        before = len([p for p, _ in requests if p == '/v1/chat/completions'])
+        config.resume_manifest = manifest
+        assert asyncio.run(run_experiment(config)) == 0
+        after = len([p for p, _ in requests if p == '/v1/chat/completions'])
+        assert after - before == json.loads(second)['counts']['requests']
+    lines = results.read_bytes().splitlines(keepends=True)
+    assert len(lines) == 2 and lines[0] == first
+    assert json.loads(lines[0])['segment_id'] != json.loads(lines[1])['segment_id']
+    report = load_report(manifest, results, corpus)
+    assert report['coverage']['observed'] == 2 and len(report['segments']) == 2
+    assert len(list(tmp_path.glob('results.jsonl.*.manifest.json'))) == 1

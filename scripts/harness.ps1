@@ -135,6 +135,7 @@ try {
             Invoke-Checked uv $arguments
         }
         'Experiment' {
+            if ($Manifest -and -not $Results) { throw 'Resume requires the original -Results path.' }
             if (-not $Results) {
                 $Results = 'results/smoke-' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff') + '.jsonl'
             }
@@ -146,6 +147,7 @@ try {
             foreach ($id in $Case) { $arguments += @('--case', $id) }
             foreach ($item in $Family) { $arguments += @('--family', $item) }
             foreach ($item in $Difficulty) { $arguments += @('--difficulty', $item) }
+            if ($Manifest) { $arguments += @('--resume-manifest', (Absolute-Path $Manifest)) }
             Invoke-Checked uv $arguments
         }
     }

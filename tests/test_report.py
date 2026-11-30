@@ -8,8 +8,8 @@ import pytest
 
 from agent_harness.benchmark import serialize
 from agent_harness.lab import Case, groups, score
-from agent_harness.report import bootstrap_interval, load_report, markdown
-from agent_harness.trial_plan import build_manifest, write_manifest
+from agent_harness.report import bootstrap_interval, load_report, markdown, prepare_resume
+from agent_harness.trial_plan import build_manifest, result_lock, write_manifest
 
 
 def fixture(tmp_path, *, reps=2, n=2):
@@ -35,7 +35,8 @@ def fixture(tmp_path, *, reps=2, n=2):
         output = json.dumps({'evidence': list(case.expected)}) if good else 'invalid'
         counts = {'requests': 4 if good else 1, 'input_tokens': 40 if good else 10,
                   'output_tokens': 8 if good else 2, 'unmeasured_requests': 0}
-        rows.append({**common, 'manifest_sha256': digest, 'case': case.id, 'case_family': case.family,
+        rows.append({**common, 'manifest_sha256': digest, 'segment_id': 'segment-1',
+                     'case': case.id, 'case_family': case.family,
                      'difficulty': case.difficulty, 'split': case.split, 'group': asdict(group),
                      'repetition': rep, 'trial_index': index, 'output': output, 'score': asdict(score(case, output)),
                      'error': None, 'drained': True, 'counts': counts, 'elapsed_seconds': 2.0 if good else 1.0,
@@ -93,6 +94,8 @@ def test_unknown_usage_excluded_and_other_runs_not_combined(tmp_path):
     manifest, results, corpus, rows = fixture(tmp_path)
     rows[1]['counts']['unmeasured_requests'] = 1
     rows[1]['model_usage'][0]['counts']['unmeasured_requests'] = 1
+    rows[1]['error'], rows[1]['output'] = 'unmeasured_usage', None
+    rows[1]['score'] = asdict(score(Case('case-0', 'Rule 0 is mandatory.', ('Rule 0 is mandatory.',)), None))
     write_rows(results, [{'run_id': 'other'}] + rows)
     r = load_report(manifest, results, corpus)
     assert r['coverage']['observed'] == 8
@@ -145,3 +148,69 @@ def test_exploratory_interval_resamples_cases_deterministically(tmp_path):
     report = load_report(manifest, results, corpus)
     assert report['comparisons']['A:F']['exploratory_cluster_bootstrap_95'] == [1.0, 1.0]
     assert bootstrap_interval([0, 1, 0, -1, 0.5]) == bootstrap_interval([0, 1, 0, -1, 0.5])
+
+
+def test_resume_checks_exact_config_and_prefix(tmp_path):
+    manifest, results, corpus, rows = fixture(tmp_path)
+    write_rows(results, rows[:3])
+    candidate = json.loads(manifest.read_text())
+    candidate['utc'] = 'another segment time'
+    digest, completed = prepare_resume(manifest, results, corpus.read_bytes(), candidate)
+    assert completed == 3 and digest == rows[0]['manifest_sha256']
+    candidate['policy']['tokens'] += 1
+    with pytest.raises(ValueError, match='configuration'):
+        prepare_resume(manifest, results, corpus.read_bytes(), candidate)
+
+
+@pytest.mark.parametrize('change,message', [
+    ('hole', 'contiguous'),
+    ('order', 'contiguous'),
+    ('truncated', 'truncated'),
+    ('newline', 'final newline'),
+    ('undrained', 'undrained'),
+])
+def test_resume_denies_unsafe_or_incomplete_prefix(tmp_path, change, message):
+    manifest, results, corpus, rows = fixture(tmp_path)
+    if change == 'hole':
+        selected = [rows[0], rows[2]]
+    elif change == 'order':
+        selected = [rows[1], rows[0]]
+    else:
+        selected = rows[:2]
+    if change == 'undrained':
+        selected[0]['drained'] = False
+        selected[0]['error'], selected[0]['output'] = 'worker_not_stopped', None
+    write_rows(results, selected, tail='{"run_id":' if change == 'truncated' else '')
+    if change == 'newline':
+        results.write_bytes(results.read_bytes().rstrip(b'\n\r'))
+    with pytest.raises(ValueError, match=message):
+        prepare_resume(manifest, results, corpus.read_bytes(), json.loads(manifest.read_text()))
+
+
+def test_lock_is_exclusive_and_does_not_remove_existing_lock(tmp_path):
+    results = tmp_path / 'results.jsonl'
+    lock = tmp_path / 'results.jsonl.lock'
+    with result_lock(results):
+        assert lock.exists()
+        with pytest.raises(FileExistsError):
+            with result_lock(results):
+                pytest.fail('Concurrent writer allowed')
+        assert lock.exists()
+    assert not lock.exists()
+    lock.write_text('existing')
+    with pytest.raises(FileExistsError):
+        with result_lock(results):
+            pytest.fail('Stale lock silently removed')
+    assert lock.read_text() == 'existing'
+
+
+def test_report_segments_disclose_resume(tmp_path):
+    manifest, results, corpus, rows = fixture(tmp_path)
+    for row in rows[4:]:
+        row['segment_id'] = 'segment-2'
+    write_rows(results, rows)
+    report = load_report(manifest, results, corpus)
+    assert report['segments'] == [
+        {'id': 'segment-1', 'observed': 4, 'first_index': 0, 'last_index': 3},
+        {'id': 'segment-2', 'observed': 4, 'first_index': 4, 'last_index': 7},
+    ]

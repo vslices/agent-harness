@@ -13,8 +13,9 @@ from pathlib import Path
 from uuid import uuid4
 
 from .doctor import host_facts
-from .lab import DIFFICULTIES, FAMILIES, groups, parse_corpus, score, select_cases
-from .trial_plan import build_manifest, write_manifest
+from .lab import DIFFICULTIES, FAMILIES, groups, parse_corpus, score, select_cases, strict_json
+from .report import prepare_resume
+from .trial_plan import FORMAT, build_manifest, require_appendable, result_lock, write_manifest
 from .local_config import local_origin, verify_local_models
 from .runtime import Policy
 
@@ -57,10 +58,16 @@ def options():
     p.add_argument('--family', action='append', choices=FAMILIES, default=[])
     p.add_argument('--difficulty', action='append', choices=DIFFICULTIES, default=[])
     p.add_argument('--results', type=Path, required=True)
+    p.add_argument('--resume-manifest', type=Path, help='Resume only an intact run with identical arguments')
     return p.parse_args()
 
 
 async def main(args) -> int:
+    with result_lock(args.results):
+        return await execute(args)
+
+
+async def execute(args) -> int:
     import httpx2
     from openai import AsyncOpenAI
     import pydantic_ai
@@ -93,7 +100,17 @@ async def main(args) -> int:
     actual_pin = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=fork_path, text=True).strip()
     if actual_pin != pin or subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=no'], cwd=fork_path):
         raise ValueError('Install the exact clean TSdantic checkout identified by tsdantic-revision.txt')
-    run_id = uuid4().hex
+    resume_path = getattr(args, 'resume_manifest', None)
+    if resume_path is None:
+        require_appendable(args.results)
+        run_id = uuid4().hex
+    else:
+        prior = strict_json(resume_path.read_text(encoding='utf-8'))
+        if (not isinstance(prior, dict) or prior.get('format') != FORMAT or
+                not isinstance(prior.get('run_id'), str) or not prior['run_id']):
+            raise ValueError('Invalid resume manifest')
+        run_id = prior['run_id']
+    segment_id = uuid4().hex
     # Even a loopback server may be scripted. The CLI does not attest model execution.
     evidence_kind = getattr(args, 'evidence_kind', 'local-provider-unattested')
     if evidence_kind not in ('local-provider-unattested', 'scripted-test'):
@@ -117,9 +134,18 @@ async def main(args) -> int:
             'worker_output': args.worker_output, 'policy': policy_data,
         }
         manifest = build_manifest(common, cases, selected, args.repetitions, trials, host_facts())
-        manifest_path, manifest_sha = write_manifest(args.results, manifest)
+        if resume_path is None:
+            manifest_path, manifest_sha = write_manifest(args.results, manifest)
+            completed = 0
+        else:
+            manifest_path = resume_path
+            manifest_sha, completed = prepare_resume(manifest_path, args.results, corpus_bytes, manifest)
         print(f'Manifest: {manifest_path}')
+        if completed:
+            print(f'Resuming after {completed}/{len(trials)} recorded trials')
         for index, (rep, case, group) in enumerate(trials):
+            if index < completed:
+                continue
             current = await verify_local_models(http, origin, args.principal, *used_workers)
             if current != metadata:
                 raise ValueError('Local model metadata changed during experiment')
@@ -138,6 +164,7 @@ async def main(args) -> int:
                 memory = await sampler
             record = {
                 **common, 'utc': datetime.now(timezone.utc).isoformat(), 'manifest_sha256': manifest_sha,
+                'segment_id': segment_id,
                 'case': case.id, 'case_family': case.family, 'difficulty': case.difficulty, 'split': case.split,
                 'group': asdict(group), 'repetition': rep, 'trial_index': index,
                 'score': asdict(score(case, turn.output)), 'elapsed_seconds': turn.elapsed_seconds,

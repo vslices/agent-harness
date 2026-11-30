@@ -12,7 +12,7 @@ from pathlib import Path
 from statistics import mean, median
 
 from .lab import parse_corpus, score, strict_json
-from .trial_plan import COMMON_FIELDS, FORMAT
+from .trial_plan import COMMON_FIELDS, FORMAT, require_appendable
 
 COUNT_FIELDS = ('requests', 'input_tokens', 'output_tokens', 'unmeasured_requests')
 OUTCOMES = {'started', 'succeeded', 'failed', 'rejected', 'cancelled'}
@@ -127,6 +127,8 @@ def validate_record(row, manifest, digest, groups, cases, plan, corpus):
     require(row['score'] == calculated, 'Stored score disagrees with reference rubric')
     counts = row['counts']
     require(all(integer(counts[k]) for k in COUNT_FIELDS), 'Invalid usage counts')
+    require(counts['unmeasured_requests'] == 0 or error is not None, 'Unmeasured usage cannot attest success')
+    require(isinstance(row.get('segment_id'), str) and bool(row['segment_id']), 'Missing segment ID')
     require(number(row['elapsed_seconds']), 'Invalid elapsed time')
     usage = row['model_usage']
     require(isinstance(usage, list) and all(isinstance(x, dict) for x in usage), 'Invalid per-model usage')
@@ -233,18 +235,42 @@ def compare(left, right, plan, rows):
     }
 
 
-def load_report(manifest_path: Path, results_path: Path, corpus_path: Path) -> dict:
+def load_evidence(manifest_path: Path, results_path: Path, corpus_bytes: bytes):
     manifest_bytes = manifest_path.read_bytes()
     digest = hashlib.sha256(manifest_bytes).hexdigest()
     manifest = strict_json(manifest_bytes.decode('utf-8'))
-    corpus_bytes = corpus_path.read_bytes()
+    require(isinstance(manifest, dict), 'Invalid manifest')
     require(hashlib.sha256(corpus_bytes).hexdigest() == manifest.get('corpus_sha256'), 'Corpus hash mismatch')
     corpus = {case.id: case for case in parse_corpus(corpus_bytes.decode('utf-8'))}
-    groups, cases, plan = validate_manifest(manifest, corpus)
-    records, truncated = read_records(results_path, manifest['run_id'])
-    for row in records:
-        validate_record(row, manifest, digest, groups, cases, plan, corpus)
-    rows = _unique(records, 'trial_index', 'recorded trial index')
+    try:
+        groups, cases, plan = validate_manifest(manifest, corpus)
+        records, truncated = read_records(results_path, manifest['run_id'])
+        for row in records:
+            validate_record(row, manifest, digest, groups, cases, plan, corpus)
+        rows = _unique(records, 'trial_index', 'recorded trial index')
+    except (KeyError, TypeError, OverflowError) as exc:
+        raise ValueError('Malformed manifest or trial record') from exc
+    return manifest, digest, groups, cases, plan, rows, truncated
+
+
+def prepare_resume(manifest_path: Path, results_path: Path, corpus_bytes: bytes, candidate: dict):
+    """Require identical plan/config and an intact, ordered prefix; never retry recorded failures."""
+    manifest, digest, _, _, plan, rows, truncated = load_evidence(manifest_path, results_path, corpus_bytes)
+    expected_name = results_path.name + '.' + manifest['run_id'] + '.manifest.json'
+    require(manifest_path.resolve() == results_path.with_name(expected_name).resolve(),
+            'Resume manifest must be the sidecar for the results file')
+    require({k: v for k, v in manifest.items() if k != 'utc'} ==
+            {k: v for k, v in candidate.items() if k != 'utc'}, 'Resume configuration or trial plan changed')
+    require(not truncated, 'Cannot append to a truncated JSONL tail')
+    require_appendable(results_path)
+    require(list(rows) == list(range(len(rows))), 'Resume requires an ordered contiguous trial prefix')
+    require(all(row['drained'] for row in rows.values()), 'Cannot resume a run with an undrained worker')
+    return digest, len(rows)
+
+
+def load_report(manifest_path: Path, results_path: Path, corpus_path: Path) -> dict:
+    manifest, digest, groups, cases, plan, rows, truncated = load_evidence(
+        manifest_path, results_path, corpus_path.read_bytes())
     summary = {}
     strata = {}
     for group in sorted(groups):
@@ -258,6 +284,9 @@ def load_report(manifest_path: Path, results_path: Path, corpus_path: Path) -> d
                 strata[group][field][value] = summarize([rows[i] for i in indices if i in rows], len(indices))
     comparisons = {left + ':' + right: compare(left, right, plan, rows)
                    for left, right in PAIRS if left in groups and right in groups}
+    segments = defaultdict(list)
+    for index, row in sorted(rows.items()):
+        segments[row['segment_id']].append(index)
     return {
         'format': 'agent-harness-report-v1', 'run_id': manifest['run_id'], 'manifest_sha256': digest,
         'evidence_kind': manifest['evidence_kind'], 'corpus_sha256': manifest['corpus_sha256'],
@@ -265,12 +294,15 @@ def load_report(manifest_path: Path, results_path: Path, corpus_path: Path) -> d
         'coverage': {'planned': len(plan), 'observed': len(rows), 'missing': len(plan) - len(rows),
                      'truncated_jsonl_tail': truncated, 'missing_trial_indices': sorted(set(plan) - set(rows))},
         'groups': summary, 'strata': strata, 'comparisons': comparisons,
+        'segments': [{'id': key, 'observed': len(indices), 'first_index': min(indices), 'last_index': max(indices)}
+                     for key, indices in segments.items()],
         'limitations': [
             'Observed failures are scored zero; missing trials are not imputed. Paired comparisons use observed pairs only.',
             'Scripted tests are software evidence; local provider metadata alone does not attest real model inference.',
             'Group changes may alter both available capabilities and model weights. Differences are not causal attribution.',
             'Token metrics exclude trials with unmeasured usage. Memory is sampled loaded bytes, not physical peak/RSS.',
             'Cluster bootstrap resamples matched cases (minimum five); public synthetic tasks and partial runs limit inference.',
+            'Resumed segments can have different model cache and host conditions even when recorded metadata matches.',
         ],
     }
 
@@ -284,6 +316,7 @@ def markdown(report):
     lines = ['# Experimental run report', '',
              f"Evidence: {report['evidence_kind']} (not an attestation of cognitive performance).",
              f"Coverage: {coverage['observed']}/{coverage['planned']} trials; {coverage['missing']} missing.",
+             f"Observed execution segments: {len(report['segments'])}.",
              '']
     if coverage['truncated_jsonl_tail']:
         lines += ['Warning: incomplete final JSONL record; excluded and disclosed in coverage.', '']
