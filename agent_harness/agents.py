@@ -15,7 +15,7 @@ from pydantic_ai.messages import ModelMessage
 from pydantic_ai.models import Model
 
 from .behavior import MODES, Recorder
-from .native_observation import ObservedModel, delegation_link, run_observed
+from .native_observation import ObservedModel, delegate_observed, run_observed
 from .lab import matching_lines
 from .runtime import Capability, DelegationRejected, Event, Object, Policy, Runtime, Scope
 
@@ -139,8 +139,7 @@ class Harness:
         async def delegate(ctx: RunContext[Runtime], capability: str, payload: Object) -> Object:
             """Request a contribution using a listed capability ID and its exact input object."""
             try:
-                with delegation_link(ctx.tool_call_id):
-                    return await ctx.deps.delegate(capability, payload)
+                return await delegate_observed(ctx.deps, capability, payload, ctx.tool_call_id)
             except DelegationRejected as exc:
                 # A cancelled provider may keep computing. Do not resume the principal
                 # against the same resource budget while its worker is still running.

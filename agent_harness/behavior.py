@@ -63,6 +63,10 @@ class Recorder:
         self._bytes += len(encoded)
         self._sequence += 1
 
+    @property
+    def accepting(self):
+        return not (self._closed or self._finished or self._truncated)
+
     def record(self, kind, scope, build):
         """Snapshot before model/framework mutation; serialization failure is disclosed."""
         if self._closed or self._finished or self._truncated:

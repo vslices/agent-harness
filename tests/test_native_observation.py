@@ -70,7 +70,15 @@ def test_native_capture_roles_linkage_retry_and_no_extra_requests(tmp_path, mode
     worker = responses[1]['scope']
     assert worker['execution_id'] == result.events[0].execution_id
     assert worker['parent_id'] == rec.root_id and worker['tool_call_id'] == 'delegate-1'
-    assert 'Name must be unique' in raw and 'invalid-kind' in raw and 'retry-prompt' in raw
+    assert 'Name must be unique' in raw and 'invalid-kind' in raw
+    worker_history = next(r['data']['history'] for r in records
+                          if r['kind'] == 'invocation_end' and r['scope']['role'] == 'extract')
+    assert any(p.get('part_kind') == 'tool-return' and p.get('outcome') == 'retried'
+               for m in worker_history for p in m['parts'])
+    started = next(r for r in records if r['kind'] == 'delegation_start')
+    ended = next(r for r in records if r['kind'] == 'delegation_end')
+    assert worker['delegation_id'] == started['data']['delegation_id'] == ended['data']['delegation_id']
+    assert ended['data']['outcome'] == 'accepted'
     assert ('synthetic worker thinking' in raw) == (mode == 'full')
     assert ('synthetic principal thinking' in raw) == (mode == 'full')
     assert records[-1]['data']['runtime_events'][-1]['outcome'] == 'succeeded'

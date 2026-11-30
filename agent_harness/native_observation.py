@@ -1,7 +1,6 @@
 """Native Pydantic AI observation without changing prompts or enabling streaming."""
 from __future__ import annotations
 
-from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import asdict
 from uuid import uuid4
@@ -11,9 +10,10 @@ from pydantic_ai.messages import ModelMessagesTypeAdapter
 from pydantic_ai.models.wrapper import WrapperModel
 
 from .behavior import Recorder
+from .runtime import DelegationRejected
 
 _active: ContextVar[tuple[Recorder, dict] | None] = ContextVar('behavior_scope', default=None)
-_tool_call: ContextVar[str | None] = ContextVar('behavior_tool_call', default=None)
+_link: ContextVar[tuple[str | None, str | None]] = ContextVar('behavior_delegation', default=(None, None))
 
 # Behavioral excludes provider reasoning and opaque metadata. Full is the native
 # normalized message representation, NOT raw HTTP or hidden internal computation.
@@ -54,6 +54,8 @@ def request_data(messages, settings, parameters, mode):
 def observe(recorder, kind, scope, build):
     # Native serialization may fail on unknown part types; never use repr as a
     # content fallback. IO failures are not hidden.
+    if not recorder.accepting:
+        return
     try:
         data = build()
     except Exception as exc:
@@ -84,13 +86,28 @@ class ObservedModel(WrapperModel):
         return result
 
 
-@contextmanager
-def delegation_link(tool_call_id):
-    token = _tool_call.set(tool_call_id)
+async def delegate_observed(runtime, capability, payload, tool_call_id):
+    active = _active.get()
+    if active is None:
+        return await runtime.delegate(capability, payload)
+    recorder, scope = active
+    delegation_id = uuid4().hex
+    token = _link.set((tool_call_id, delegation_id))
+    common = {'delegation_id': delegation_id, 'tool_call_id': tool_call_id, 'capability': capability}
     try:
-        yield
+        recorder.record('delegation_start', scope, lambda: {**common, 'payload': payload})
+        try:
+            result = await runtime.delegate(capability, payload)
+        except BaseException as exc:
+            recorder.record('delegation_end', scope, lambda: {
+                **common, 'outcome': 'rejected' if isinstance(exc, DelegationRejected) else 'error',
+                'reason': exc.code if isinstance(exc, DelegationRejected) else type(exc).__name__,
+            })
+            raise
+        recorder.record('delegation_end', scope, lambda: {**common, 'outcome': 'accepted', 'result': result})
+        return result
     finally:
-        _tool_call.reset(token)
+        _link.reset(token)
 
 
 async def run_observed(agent, prompt, *, recorder, role, model_id, execution_id=None, **kwargs):
@@ -100,7 +117,8 @@ async def run_observed(agent, prompt, *, recorder, role, model_id, execution_id=
     scope = {'role': role, 'model_id': model_id, 'invocation_id': invocation_id,
              'execution_id': execution_id or recorder.root_id,
              'parent_id': recorder.root_id if execution_id else None,
-             'tool_call_id': _tool_call.get() if execution_id else None}
+             'tool_call_id': _link.get()[0] if execution_id else None,
+             'delegation_id': _link.get()[1] if execution_id else None}
     token = _active.set((recorder, scope))
     try:
         with capture_run_messages() as captured:
