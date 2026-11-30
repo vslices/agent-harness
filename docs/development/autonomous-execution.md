@@ -21,6 +21,10 @@ TypeScript es la primera fuente de verdad de contratos. El núcleo debe consumir
 
 No exigir VSlices/C# en el MVP. No construir una IR universal: conservar solo la frontera necesaria para la futura evolución.
 
+### Arquitectura de uso (decisión posterior aprobada H020)
+
+El núcleo Agent Harness/runtime permanece headless, independiente de la presentación. Nuestro sistema contempla dos interfaces futuras e independientes sobre el mismo núcleo: Agent Harness Chat, para interacción conversacional, y Agent Harness Laboratory, para investigación y análisis experimental. CLI, PowerShell y consumidores programáticos mantienen acceso al núcleo sin depender de esas interfaces. La autorización, los presupuestos, la validación, la orquestación y la evidencia permanecen fuera de la presentación. Una eventual API propia es un adaptador de integración, no un requisito del MVP. Véase [arquitectura de uso](usage-architecture.md). No se amplían las condiciones de término ni se interrumpen las investigaciones para construir UI.
+
 ## 3. Realizaciones de corto plazo
 
 Los plazos son unidades de trabajo de LLM, no sprints humanos. Una realización puede ocupar varios turnos o varias realizaciones pueden completarse en uno. No detenerse artificialmente entre ellas.
@@ -153,3 +157,8 @@ Estado inicial: ninguna condición ha sido verificada todavía. R00 puede ajusta
 Al comenzar la ejecución, iniciar R00 en tsdantic-ai. Al terminar una realización, continuar con la siguiente sin solicitar autorización adicional para decisiones comprendidas en la política de autonomía. Si el usuario dice «continúa», consultar el estado persistido y retomar la siguiente acción pendiente. Si no existe checkpoint, reconstruirlo a partir del estado real de ambos repositorios y este bootstrap.
 
 La prioridad es entregar el MVP funcional y verificable con el menor trabajo redundante posible, aprovechando las capacidades existentes de Pydantic AI. La ventana de trabajo deseada es el 29–30 de noviembre de 2026; no constituye una garantía de ejecución ni de finalización.
+
+
+### Eficiencia de recursos (H021)
+
+Aplicar el [principio transversal de VSlices](https://github.com/the-alive-lab/vslices/blob/616f0e810768e8febebe8a27caef216257bd0ef6/principles/resource-efficiency.md) al núcleo y a ambas interfaces futuras. Priorizar hardware limitado, minimizar recursos en todos los perfiles y preservar calidad de interacción y capacidades esenciales. Las interfaces no se basarán en navegador embebido ni WebView. Los perfiles de presentación no alteran la evidencia ni las condiciones experimentales. Véase [arquitectura de uso](usage-architecture.md#7-eficiencia-de-recursos-sin-comprometer-la-experiencia-h021). No se selecciona tecnología ni se amplía el MVP.

@@ -1,0 +1,83 @@
+name: Verify experimental harness
+
+on:
+  push:
+    branches: [main, feat/contract-driven-harness]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  control-plane:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pytest==9.0.2 httpx==0.28.1
+      - run: python -m pytest -q tests/test_runtime.py tests/test_local_config.py tests/test_inference_profile.py tests/test_lab.py tests/test_doctor.py tests/test_benchmark.py tests/test_report.py tests/test_behavior.py tests/test_replay.py tests/test_counterfactual.py tests/test_provenance.py
+      - run: python -m compileall -q agent_harness tests
+  native-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: vslices/tsdantic-ai
+          ref: 9c31a2167174e51222d07dab10c195ad7c49040f
+          path: vendor/tsdantic-ai
+          fetch-depth: 0
+          persist-credentials: false
+      - run: test "$(git -C vendor/tsdantic-ai rev-parse HEAD)" = "$(cat tsdantic-revision.txt)"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify generated contracts
+        run: |
+          (cd vendor/tsdantic-ai/typescript-contracts && npm install --ignore-scripts --no-audit --no-fund && npm test)
+          node vendor/tsdantic-ai/typescript-contracts/lower.mjs contracts/capabilities.ts ResearchRequest ResearchResult ExtractionRequest ExtractionResult | cmp contracts/capabilities.schema.json -
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        with:
+          enable-cache: false
+      - name: Test actual Pydantic AI agents using deterministic FunctionModel
+        run: |
+          export PYTHONPATH="$GITHUB_WORKSPACE"
+          uv run --project vendor/tsdantic-ai --python 3.12 --frozen --package pydantic-ai-slim --no-default-groups --extra jsonschema --extra openai --with pytest==9.0.2 python -m pytest --noconftest -c /dev/null -p no:cacheprovider -q \
+            "$GITHUB_WORKSPACE/tests/test_agents.py" \
+            "$GITHUB_WORKSPACE/tests/test_native_observation.py" \
+            "$GITHUB_WORKSPACE/tests/test_ollama_wire.py" \
+            "$GITHUB_WORKSPACE/vendor/tsdantic-ai/tests/test_external_contracts.py" \
+            "$GITHUB_WORKSPACE/vendor/tsdantic-ai/tests/test_tsdantic_generated_schema.py" \
+            "$GITHUB_WORKSPACE/vendor/tsdantic-ai/tests/test_tsdantic_contract_tools.py"
+  windows-launcher:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: vslices/tsdantic-ai
+          ref: 9c31a2167174e51222d07dab10c195ad7c49040f
+          path: vendor/tsdantic-ai
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        with:
+          enable-cache: false
+      - name: Verify the pinned PowerShell launcher without models
+        shell: pwsh
+        run: ./scripts/harness.ps1 -Action Verify
+      - name: Exercise PowerShell corpus and report actions
+        shell: pwsh
+        run: ./tests/test_launcher.ps1
