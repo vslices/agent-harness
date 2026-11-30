@@ -116,3 +116,35 @@ def test_baseline_tool_exposure_and_shared_review_budget(tools, review, requests
     assert turn.error is None and turn.counts.requests == requests
     assert turn.output == ('Reviewed' if review else 'Initial')
     assert not turn.events
+
+
+@pytest.mark.parametrize('mode', ['native', 'prompted', 'tool'])
+def test_principal_accepts_external_output_contract(mode):
+    import json
+    from pydantic_ai.external_contracts import ExternalContract
+    contract = ExternalContract('PilotResult', {'type': 'object', 'required': ['answer'],
+                                 'additionalProperties': False, 'properties': {'answer': {'type': 'string'}}})
+    def principal(messages, info):
+        value = {'answer': 'valid'}
+        return response(ToolCallPart(info.output_tools[0].name, value)) if mode == 'tool' else response(
+            TextPart(json.dumps(value)))
+    def forbidden(messages, info):
+        pytest.fail('No worker allowed')
+    h = Harness(FunctionModel(principal), FunctionModel(forbidden), FunctionModel(forbidden),
+                delegation_tools=False, principal_contract=contract, principal_output_mode=mode,
+                principal_output_retries=0)
+    turn = run(h, frozenset())
+    assert turn.error is None and json.loads(turn.output) == {'answer': 'valid'}
+    assert turn.counts.requests == 1
+
+
+def test_principal_contract_rejects_invalid_without_retry():
+    from pydantic_ai.external_contracts import ExternalContract
+    contract = ExternalContract('PilotResult', {'type': 'object', 'required': ['answer'],
+                                 'additionalProperties': False, 'properties': {'answer': {'type': 'string'}}})
+    def bad(messages, info):
+        return response(TextPart('{"answer":1}'))
+    h = Harness(FunctionModel(bad), FunctionModel(bad), FunctionModel(bad), delegation_tools=False,
+                principal_contract=contract, principal_output_mode='native', principal_output_retries=0)
+    turn = run(h, frozenset())
+    assert turn.error is not None and turn.output is None and turn.counts.requests == 1

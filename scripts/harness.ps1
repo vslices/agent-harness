@@ -184,7 +184,7 @@ try {
         }
         'Verify' {
             $testFiles = @('tests/test_runtime.py', 'tests/test_local_config.py', 'tests/test_lab.py',
-                'tests/test_doctor.py', 'tests/test_inference_profile.py', 'tests/test_benchmark.py', 'tests/test_report.py', 'tests/test_behavior.py', 'tests/test_replay.py', 'tests/test_counterfactual.py', 'tests/test_native_observation.py', 'tests/test_agents.py', 'tests/test_ollama_wire.py')
+                'tests/test_doctor.py', 'tests/test_inference_profile.py', 'tests/test_benchmark.py', 'tests/test_report.py', 'tests/test_behavior.py', 'tests/test_replay.py', 'tests/test_counterfactual.py', 'tests/test_provenance.py', 'tests/test_native_observation.py', 'tests/test_agents.py', 'tests/test_ollama_wire.py')
             Invoke-Checked uv ($run + @('--with', 'pytest==9.0.2', '--with', 'httpx==0.28.1',
                 'python', '-m', 'pytest', '--noconftest', '-c', 'tests/pytest-native.ini',
                 '-p', 'no:cacheprovider', '-q') + $testFiles)
