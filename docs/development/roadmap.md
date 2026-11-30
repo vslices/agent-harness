@@ -33,10 +33,10 @@ R07, R08 and R12 were approved after the initial MVP. They preserve the original
 
 ## Owner-approved pre-execution extensions
 
-| Realization | Gate |
-| --- | --- |
-| R15 — Experimental interoperability | Requested settings and wire evidence; isolated adapter revision; no changes to ongoing v1 standalone runs |
-| R16 — Counterfactual execution | Bounded single-request local intervention at a recorded tool-return boundary; original/withheld/alternative; no tool execution; verified lineage |
-| R19 — Experimental provenance (minimum) | Immutable intervention plan and result references, hypothesis/evidence register with explicit limitations |
+| Realization | State | Gate / evidence |
+| --- | --- | --- |
+| R15 — Experimental interoperability | Verified software | Requested controls, wire evidence, optional principal contracts; isolated semantic-lab v2 verified on Linux/Windows; v1 untouched |
+| R16 — Counterfactual execution | Verified bounded software | Single-request local intervention at a linked accepted tool return; original/withheld/alternative; no tool execution; verified lineage |
+| R19 — Experimental provenance (minimum) | Verified software | Content-addressed hypothesis/evidence dossier, counterfactual plan and result lineage, explicit limitations |
 
-R17/R18 and adaptive allocation remain dependent on observed evidence; do not delay the existing standalone runs.
+Core CI 46336278318 (5fa39d8); adapter CI 46336604319 (f26da32). These are deterministic/scripted software results, not real inference. R17/R18 and adaptive allocation remain dependent on observed evidence; do not delay or modify ongoing standalone v1 runs.

@@ -54,3 +54,7 @@ uv run --no-project --python 3.12 python -m agent_harness.provenance verify --ro
 ~~~
 
 Use new dossier files for evidence updates. The register verifies artifact identity, not the hypothesis or whether the evidence is comprehensive. Keep adverse and inconclusive evidence. R17/R18 empirical interpretation remains separate.
+
+## Isolated semantic-lab v2
+
+Use [draft PR #3](https://github.com/vslices/agent-harness/pull/3) only in a separate checkout after the running standalone v1 campaign is finished. Exact tested adapter f26da3230586f4f19bb1aaaef33f01d046cccf08 pins core 5fa39d8026fea8da86b32ad33ac5412773a233e4. CI 46336604319 passed on Linux/Windows. Start with a four-call A/F pilot and fresh run ID; consult the v2 suite README. Keep text/native/prompted/tool modes and retry counts as distinct conditions; R16 requires the linked full+wire trace and text-only principal request. Preserve original v1 results untouched. Scripted CI is not real inference.
