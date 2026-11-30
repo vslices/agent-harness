@@ -18,3 +18,7 @@ Date: 2026-11-29. Normative source: autonomous-execution.md on main (unchanged);
 
 ## Next concrete action
 Inspect both draft PR heads and latest Actions, including the documentation-only follow-up and inherited fork quality. Fix actual findings without bypass. Then perform Doctor on a network-enabled Windows/local host with exact installed model tags and cloud disabled. Run Chat one-shot and minimal A/F pilot, preserving manifest, failures, quantization, host/cache notes and segment data. Expand development cases, freeze design before evaluation, then controlled comparisons in docs/research/2026-11-29/controlled-ablations.md. No paid/cloud resources, hardware purchases, or real model inference attempted here. Local container lacks network/runtime packages and Ollama/GPU; actual inference, cognitive performance, resource residency, energy and monetary cost remain unmeasured. Keep PRs draft until reviewed.
+
+## R13/R14 owner-approved extension
+
+R13 implementation: behavior.py and native_observation.py, native requests/responses and nested invocation histories, operational default, detailed local traces, linked CLI and experiment records, capture mode in manifest policy. R13 tests authored and CI pending; R14 offline analysis/replay next. No real inference. Prior checkpoint eb507a6 passed both Harness CI runs 46328684665/46328689456. H009 remains in force.

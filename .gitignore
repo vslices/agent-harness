@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 vendor/
 results/
+
+# Opt-in research traces can contain sensitive content.
+*.behavior.jsonl
+*.jsonl.behavior/

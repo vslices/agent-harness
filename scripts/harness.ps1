@@ -28,7 +28,9 @@ param(
     [ValidateSet('extraction', 'contradiction', 'feasibility', 'state')][string[]]$Family = @(),
     [ValidateSet('smoke', 'easy', 'medium', 'hard')][string[]]$Difficulty = @(),
     [string]$Prompt,
-    [string]$Trace
+    [string]$Trace,
+    [ValidateSet('operational', 'behavioral', 'full')][string]$Capture = 'operational',
+    [string]$BehaviorDir = 'results/behavior'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -116,7 +118,7 @@ try {
         }
         'Verify' {
             $testFiles = @('tests/test_runtime.py', 'tests/test_local_config.py', 'tests/test_lab.py',
-                'tests/test_doctor.py', 'tests/test_benchmark.py', 'tests/test_report.py', 'tests/test_agents.py', 'tests/test_ollama_wire.py')
+                'tests/test_doctor.py', 'tests/test_benchmark.py', 'tests/test_report.py', 'tests/test_behavior.py', 'tests/test_native_observation.py', 'tests/test_agents.py', 'tests/test_ollama_wire.py')
             Invoke-Checked uv ($run + @('--with', 'pytest==9.0.2', '--with', 'httpx==0.28.1',
                 'python', '-m', 'pytest', '--noconftest', '-c', 'tests/pytest-native.ini',
                 '-p', 'no:cacheprovider', '-q') + $testFiles)
@@ -125,7 +127,8 @@ try {
             Invoke-Checked uv ($run + @('python', '-m', 'agent_harness.doctor') + $models)
         }
         'Chat' {
-            $arguments = $run + @('python', '-m', 'agent_harness.cli') + $models + $limits
+            $arguments = $run + @('python', '-m', 'agent_harness.cli') + $models + $limits +
+                @('--capture', $Capture, '--behavior-dir', (Absolute-Path $BehaviorDir))
             if ($PSBoundParameters.ContainsKey('Prompt')) { $arguments += @('--prompt', $Prompt) }
             if ($Trace) {
                 $tracePath = Absolute-Path $Trace
@@ -142,6 +145,7 @@ try {
             $resultPath = Absolute-Path $Results
             $null = New-Item -ItemType Directory -Force (Split-Path $resultPath -Parent)
             $arguments = $run + @('python', '-m', 'agent_harness.experiment') + $models + $limits +
+                @('--capture', $Capture) +
                 @('--groups', $Groups, '--repetitions', "$Repetitions", '--order-seed', "$OrderSeed",
                   '--corpus', (Absolute-Path $Corpus), '--results', $resultPath)
             foreach ($id in $Case) { $arguments += @('--case', $id) }

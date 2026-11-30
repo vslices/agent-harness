@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
+from .behavior import MODES, capture_to
 from .doctor import host_facts
 from .lab import DIFFICULTIES, FAMILIES, groups, parse_corpus, score, select_cases, strict_json
 from .report import prepare_resume
@@ -58,6 +59,7 @@ def options():
     p.add_argument('--family', action='append', choices=FAMILIES, default=[])
     p.add_argument('--difficulty', action='append', choices=DIFFICULTIES, default=[])
     p.add_argument('--results', type=Path, required=True)
+    p.add_argument('--capture', choices=MODES, default='operational')
     p.add_argument('--resume-manifest', type=Path, help='Resume only an intact run with identical arguments')
     return p.parse_args()
 
@@ -77,6 +79,9 @@ async def execute(args) -> int:
 
     from .agents import Harness
 
+    capture_mode = getattr(args, 'capture', 'operational')
+    if capture_mode not in MODES:
+        raise ValueError('Unknown capture mode')
     origin = local_origin(args.endpoint)
     if not args.groups or len(set(args.groups)) != len(args.groups) or set(args.groups) - set('ABCDEF'):
         raise ValueError('Select unique groups A-F')
@@ -125,7 +130,8 @@ async def execute(args) -> int:
                              max_retries=0, http_client=http)
         provider = OllamaProvider(openai_client=client)
         policy_data = {'seconds': args.seconds, 'requests': args.requests, 'tokens': args.tokens,
-                       'delegations': args.delegations, 'principal_max_tokens': 2048, 'worker_max_tokens': 1024}
+                       'delegations': args.delegations, 'principal_max_tokens': 2048, 'worker_max_tokens': 1024,
+                       'capture': capture_mode}
         common = {
             'run_id': run_id, 'mode': 'local-ollama', 'evidence_kind': evidence_kind,
             'revision': revision, 'tsdantic_revision': actual_pin, 'ollama_version': server_version,
@@ -153,12 +159,19 @@ async def execute(args) -> int:
                 return OpenAIChatModel(name or args.principal, provider=provider)
             harness = Harness(model(args.principal), model(group.research), model(group.extract),
                               worker_output=args.worker_output, delegation_tools=bool(group.allowed),
-                              deterministic_tools=group.tools, self_review=group.review)
+                              deterministic_tools=group.tools, self_review=group.review, capture_mode=capture_mode)
             policy = Policy(group.allowed, max_attempts=args.delegations, wall_seconds=args.seconds)
             done = asyncio.Event()
             sampler = asyncio.create_task(memory_samples(http, origin, done))
             try:
-                turn = await harness.run(case.prompt(), policy=policy, limits=limits)
+                directory = args.results.with_name(args.results.name + '.behavior')
+                with capture_to(directory, capture_mode, {
+                    'run_id': run_id, 'manifest_sha256': manifest_sha, 'segment_id': segment_id,
+                    'trial_index': index, 'case': case.id, 'group': group.id, 'evidence_kind': evidence_kind,
+                    'models': common['models'],
+                }) as recorder:
+                    turn = await harness.run(case.prompt(), policy=policy, limits=limits, recorder=recorder)
+                reference = recorder.reference() if recorder else None
             finally:
                 done.set()
                 memory = await sampler
@@ -171,6 +184,7 @@ async def execute(args) -> int:
                 'counts': asdict(turn.counts), 'model_usage': [asdict(m) for m in turn.model_usage],
                 'events': [asdict(e) for e in turn.events], 'error': turn.error, 'drained': turn.drained,
                 'memory': memory, 'monetary_cost': None, 'energy_joules': None,
+                'behavior_trace': reference,
                 # Only public/synthetic task outputs belong in this experimental file.
                 'output': turn.output,
             }

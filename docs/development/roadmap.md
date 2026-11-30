@@ -23,3 +23,10 @@ R07, R08 and R12 were approved after the initial MVP. They preserve the original
 | R07 — Experimental readiness | Verified launcher and doctor | Windows CI and deterministic preflight; actual host check separate |
 | R08 — Cognitive benchmark | Verified deterministic generator and rubric | 72 synthetic cases, separated public splits, independent reference tests; no cognitive claims |
 | R12 — Experimental reporting | Verified report, native resume integration and Windows actions | Immutable plans, coverage, paired reports, retained failures, cooperative writer lock and resume |
+
+## Owner-approved behavioral observation extension
+
+| Realization | Gate |
+| --- | --- |
+| R13 — Agent Behavioral Observability | Explicit local capture modes; native per-invocation request/response/history and failure evidence; role/tool linkage; no default content persistence; CI |
+| R14 — Behavioral Analysis & Replay | Offline integrity-aware timeline and descriptive behavior analysis; disclose missing/truncated evidence; no claims of hidden cognition; CI |

@@ -14,6 +14,8 @@ from pydantic_ai.external_contracts import ExternalContract
 from pydantic_ai.messages import ModelMessage
 from pydantic_ai.models import Model
 
+from .behavior import MODES, Recorder
+from .native_observation import ObservedModel, delegation_link, run_observed
 from .lab import matching_lines
 from .runtime import Capability, DelegationRejected, Event, Object, Policy, Runtime, Scope
 
@@ -86,11 +88,17 @@ class Harness:
         worker_output: Literal['native', 'prompted', 'tool'] = 'native',
         principal_max_tokens: int = 2048, worker_max_tokens: int = 1024,
         delegation_tools: bool = True, deterministic_tools: bool = False, self_review: bool = False,
+        capture_mode: str = 'operational',
     ) -> None:
         if worker_output not in ('native', 'prompted', 'tool'):
             raise ValueError('Unsupported worker output mode')
         if min(principal_max_tokens, worker_max_tokens) < 1:
             raise ValueError('Token caps must be positive')
+        if capture_mode not in MODES:
+            raise ValueError('Unknown capture mode')
+        self._capture_mode = capture_mode
+        if capture_mode != 'operational':
+            principal, research, extract = (ObservedModel(m) for m in (principal, research, extract))
         schemas = json.loads(SCHEMA_FILE.read_text(encoding='utf-8'))
         contracts = {name: ExternalContract(name, schema) for name, schema in schemas.items()}
 
@@ -131,7 +139,8 @@ class Harness:
         async def delegate(ctx: RunContext[Runtime], capability: str, payload: Object) -> Object:
             """Request a contribution using a listed capability ID and its exact input object."""
             try:
-                return await ctx.deps.delegate(capability, payload)
+                with delegation_link(ctx.tool_call_id):
+                    return await ctx.deps.delegate(capability, payload)
             except DelegationRejected as exc:
                 # A cancelled provider may keep computing. Do not resume the principal
                 # against the same resource budget while its worker is still running.
@@ -152,20 +161,27 @@ class Harness:
 
     async def run(
         self, prompt: str, *, history: Sequence[ModelMessage] = (), policy: Policy,
-        limits: UsageLimits,
+        limits: UsageLimits, recorder: Recorder | None = None,
     ) -> Turn:
         # Shared usage attribution is valid only with sequential, depth-one delegation.
         if policy.max_concurrency != 1 or policy.max_depth > 1:
             raise ValueError('Native MVP supports one active worker and depth at most one')
         if self._running or self._blocked:
             raise RuntimeError('Harness already running or previous worker did not stop')
+        if (recorder.mode if recorder else 'operational') != self._capture_mode:
+            raise ValueError('Recorder must match configured capture mode')
         self._running = True
         try:
-            return await self._run(prompt, history, policy, limits)
+            turn = await self._run(prompt, history, policy, limits, recorder)
+            if recorder:
+                from dataclasses import asdict
+                recorder.finish(error=turn.error, drained=turn.drained, counts=asdict(turn.counts),
+                                events=[asdict(event) for event in turn.events])
+            return turn
         finally:
             self._running = False
 
-    async def _run(self, prompt, history, policy, limits) -> Turn:
+    async def _run(self, prompt, history, policy, limits, recorder) -> Turn:
         usage = RunUsage()
         worker_usage: list[ModelUsage] = []
 
@@ -174,8 +190,10 @@ class Harness:
                 before = Counts.capture(usage)
                 started = time.monotonic()
                 try:
-                    result = await spec.agent.run(json.dumps(payload, ensure_ascii=False, allow_nan=False),
-                                                  usage=usage, usage_limits=limits)
+                    result = await run_observed(
+                        spec.agent, json.dumps(payload, ensure_ascii=False, allow_nan=False),
+                        recorder=recorder, role=spec.id, model_id=spec.model_id,
+                        execution_id=scope.execution_id, usage=usage, usage_limits=limits)
                     output = spec.response.validate(result.output)
                     if spec.id == 'extract' and any(c['evidence'] not in payload['source'] for c in output['constraints']):
                         raise ValueError('Nonverbatim evidence')
@@ -191,14 +209,16 @@ class Harness:
         new_history = list(history)
         error = None
         try:
-            result = await self._principal.run(prompt, deps=runtime, message_history=history,
-                                               usage=usage, usage_limits=limits, timeout=policy.wall_seconds)
+            result = await run_observed(
+                self._principal, prompt, recorder=recorder, role='principal', model_id=self._principal_model_id,
+                deps=runtime, message_history=history, usage=usage, usage_limits=limits, timeout=policy.wall_seconds)
             if self._self_review:
                 remaining = policy.wall_seconds - (time.monotonic() - started)
                 if remaining <= 0:
                     raise TimeoutError('Review deadline')
-                result = await self._principal.run(
-                    'Review your previous answer against the original task. Correct any errors and return only the final answer.',
+                result = await run_observed(
+                    self._principal, 'Review your previous answer against the original task. Correct any errors and return only the final answer.',
+                    recorder=recorder, role='principal', model_id=self._principal_model_id,
                     deps=runtime, message_history=result.all_messages(), usage=usage,
                     usage_limits=limits, timeout=remaining,
                 )

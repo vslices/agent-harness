@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
+from .behavior import MODES, capture_to
 from .local_config import local_origin, verify_local_models
 
 
@@ -25,6 +26,8 @@ def options():
     parser.add_argument('--tokens', type=int, default=16000)
     parser.add_argument('--delegations', type=int, default=4)
     parser.add_argument('--trace', type=Path)
+    parser.add_argument('--capture', choices=MODES, default='operational')
+    parser.add_argument('--behavior-dir', type=Path, default=Path('results/behavior'))
     parser.add_argument('--prompt')
     return parser.parse_args()
 
@@ -39,6 +42,9 @@ async def main(args) -> int:
     from .agents import Harness
     from .runtime import Policy
 
+    capture_mode = getattr(args, 'capture', 'operational')
+    if capture_mode not in MODES:
+        raise ValueError('Unknown capture mode')
     origin = local_origin(args.endpoint)
     if min(args.requests, args.tokens) < 1:
         raise ValueError('Request/token limits must be positive')
@@ -50,7 +56,8 @@ async def main(args) -> int:
                              max_retries=0, http_client=http)
         provider = OllamaProvider(openai_client=client)
         harness = Harness(*(OpenAIChatModel(name, provider=provider) for name in
-                            (args.principal, args.research, args.extract)), worker_output=args.worker_output)
+                            (args.principal, args.research, args.extract)), worker_output=args.worker_output,
+                          capture_mode=capture_mode)
         history = []
         while True:
             if args.prompt is None:
@@ -68,16 +75,23 @@ async def main(args) -> int:
             current = await verify_local_models(http, origin, args.principal, args.research, args.extract)
             if current != metadata:
                 raise ValueError('Local model metadata changed; restart the session')
-            turn = await harness.run(prompt, history=history, policy=policy, limits=limits)
+            turn_id = uuid4().hex
+            with capture_to(getattr(args, 'behavior_dir', Path('results/behavior')), capture_mode,
+                            {'turn_id': turn_id, 'mode': 'chat', 'evidence_kind': 'local-provider-unattested',
+                             'models': [asdict(m) for m in metadata]}) as recorder:
+                turn = await harness.run(prompt, history=history, policy=policy, limits=limits, recorder=recorder)
+            reference = recorder.reference() if recorder else None
+            if recorder:
+                print(f'Behavior trace: {recorder.path}')
             if args.trace:
                 record = {
-                    'id': uuid4().hex, 'utc': datetime.now(timezone.utc).isoformat(), 'mode': 'local-ollama',
+                    'id': turn_id, 'utc': datetime.now(timezone.utc).isoformat(), 'mode': 'local-ollama',
                     'models': [asdict(m) for m in metadata], 'worker_output': args.worker_output,
                     'policy': {'seconds': args.seconds, 'requests': args.requests, 'tokens': args.tokens,
                                'delegations': args.delegations},
                     'elapsed_seconds': turn.elapsed_seconds, 'counts': asdict(turn.counts),
                     'model_usage': [asdict(m) for m in turn.model_usage], 'events': [asdict(e) for e in turn.events],
-                    'error': turn.error, 'drained': turn.drained,
+                    'error': turn.error, 'drained': turn.drained, 'behavior_trace': reference,
                 }
                 with args.trace.open('a', encoding='utf-8') as stream:
                     stream.write(json.dumps(record, allow_nan=False) + '\n')
