@@ -8,6 +8,7 @@ import importlib.util
 import os
 from pathlib import Path
 import subprocess
+import sys
 from http.server import ThreadingHTTPServer
 from threading import Thread
 
@@ -62,6 +63,9 @@ def run(cloud_disabled):
 
 
 if __name__ == "__main__":
+    # Aspire emits Unicode even when Windows redirects stdout to a legacy code page.
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     run(True)
     run(False)
     print("Composition E2E: native client, headless UI, persistence, restart projection, fail-closed preflight passed.")
