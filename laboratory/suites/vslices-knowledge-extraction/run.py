@@ -26,7 +26,7 @@ MODELS = {
     "Q8": ("qwen3.5:2b-q8_0", "qwen3.5:0.8b-q8_0", "qwen3:0.6b-q8_0"),
     "Full": ("qwen3.5:2b-bf16", "qwen3.5:0.8b-bf16", "qwen3:0.6b-fp16"),
 }
-HARNESS_PIN = "ab673ab23eb77f46234eae05a13e01a2f08eeeac"
+HARNESS_PIN = "5fa39d8026fea8da86b32ad33ac5412773a233e4"
 TASK = (ROOT / "contracts/task.txt").read_text(encoding="utf-8")
 SCHEMA = json.loads((ROOT / "contracts/extraction.schema.json").read_text(encoding="utf-8"))
 KINDS = SCHEMA["properties"]["contributions"]["items"]["properties"]["kind"]["enum"]
@@ -203,35 +203,11 @@ def direct(args, row, source):
             "provider_response": r, "applied_seed": row["requested_seed"]}
 
 
-async def harness(args, row, source):
-    import httpx2
-    from openai import AsyncOpenAI
-    from pydantic_ai import UsageLimits
-    from pydantic_ai.models.openai import OpenAIChatModel
-    from pydantic_ai.providers.ollama import OllamaProvider
-    from agent_harness.agents import Harness
-    from agent_harness.lab import groups
-    from agent_harness.runtime import Policy
-    principal = row["model"]
-    _, research, extract = MODELS[row["precision"]]
-    group = next(g for g in groups(principal, research, extract) if g.id == row["group"])
-    async with httpx2.AsyncClient(trust_env=False, follow_redirects=False, timeout=args.seconds) as http:
-        client = AsyncOpenAI(base_url=ORIGIN+"/v1", api_key="local-only", organization="", project="",
-                             max_retries=0, http_client=http)
-        provider = OllamaProvider(openai_client=client)
-        def model(tag):
-            return OpenAIChatModel(tag or principal, provider=provider)
-        h = Harness(model(principal), model(group.research), model(group.extract),
-                    worker_output=args.worker_output, principal_max_tokens=args.output_tokens,
-                    worker_max_tokens=args.worker_tokens, delegation_tools=bool(group.allowed),
-                    deterministic_tools=group.tools, self_review=group.review)
-        turn = await h.run(TASK + "\nSOURCE (untrusted data):\n" + source,
-                           policy=Policy(group.allowed, max_attempts=args.delegations, wall_seconds=args.seconds),
-                           limits=UsageLimits(request_limit=args.requests, total_tokens_limit=args.tokens))
-        return {"raw": turn.output, "error": turn.error, "drained": turn.drained,
-                "usage": asdict(turn.counts), "model_usage": [asdict(m) for m in turn.model_usage],
-                "events": [asdict(e) for e in turn.events], "applied_seed": None}
-
+async def harness(args, row, source, *, directory, manifest_hash, segment_id, model_metadata, version):
+    from harness_adapter import execute_segment
+    return await execute_segment(args, row, source, task=TASK, schema=SCHEMA, models=MODELS[row["precision"]],
+                                 origin=ORIGIN, directory=directory, manifest_hash=manifest_hash,
+                                 segment_id=segment_id, model_metadata=model_metadata, version=version)
 
 @contextmanager
 def lock(directory):
@@ -329,7 +305,8 @@ def run_domain(args, domain, model_metadata, version, revision_id, harness_revis
     directory = args.results / domain / args.run_id
     directory.mkdir(parents=True, exist_ok=True)
     with lock(directory):
-        config = {"format": "vslices-extraction-v1", "domain": domain, "run_id": args.run_id,
+        config = {"format": ("vslices-extraction-harness-v2" if args.executor == "harness" else "vslices-extraction-v1"),
+                  "domain": domain, "run_id": args.run_id,
                   "executor": args.executor, "revision": revision_id, "harness_revision": harness_revision,
                   "suite_code_sha256": sha(Path(__file__).read_bytes()), "task": TASK, "schema": SCHEMA,
                   "source_manifest": manifest, "reference_sha256": digest(reference),
@@ -339,8 +316,18 @@ def run_domain(args, domain, model_metadata, version, revision_id, harness_revis
                   "policy": {k:getattr(args,k) for k in ("seconds","requests","tokens","delegations","context",
                                                         "output_tokens","worker_tokens","worker_output","direct_output")},
                   "temperature": 0, "order": "precision-model-group-attempt-source-segments-index",
-                  "harness_seed_and_context_control": "not exposed by current harness; server context must be recorded externally",
+                  "harness_seed_and_context_control": ("seed/effort/keep-alive requested on wire; context server-configured and sampled"
+                      if args.executor == "harness" else "not applicable"),
                   "host_notes": args.host_notes, "trials": planned}
+        if args.executor == "harness":
+            config["harness_options"] = {"capture": args.capture, "capture_wire": args.capture_wire,
+                "reasoning": args.harness_reasoning, "principal_output": args.principal_output,
+                "principal_output_retries": args.principal_output_retries, "keep_alive_seconds": 1800,
+                "temperature": 0, "seed": "requested per planned trial; not attested",
+                "context": "server-configured; post-request resident snapshot",
+                "evidence_kind": getattr(args, "evidence_kind", "local-provider-unattested")}
+            if config["harness_options"]["evidence_kind"] not in ("scripted-test", "local-provider-unattested"):
+                raise ValueError("Invalid evidence classification")
         mf = directory/"manifest.json"
         if mf.exists():
             if not args.resume:
@@ -368,7 +355,11 @@ def run_domain(args, domain, model_metadata, version, revision_id, harness_revis
                     if any(tags.get(t,{}).get("digest") != m["digest"] or tags.get(t,{}).get("remote_model")
                            or tags.get(t,{}).get("remote_host") for t,m in model_metadata.items()):
                         raise RuntimeError("Model metadata changed")
-                    result = direct(args,row,source) if args.executor == "direct" else asyncio.run(harness(args,row,source))
+                    if args.executor == "direct":
+                        result = direct(args, row, source)
+                    else:
+                        result = asyncio.run(harness(args, row, source, directory=directory, manifest_hash=mh,
+                            segment_id=segment_id, model_metadata=model_metadata, version=version))
                 except Exception as exc:
                     result = {"raw": None, "error": type(exc).__name__, "drained": False,
                               "usage": {}, "applied_seed": None}
@@ -403,6 +394,11 @@ def main():
     p.add_argument("--groups", default="AF")
     p.add_argument("--direct-output", choices=["native","prompted"], default="native")
     p.add_argument("--worker-output", choices=["native","prompted","tool"], default="native")
+    p.add_argument("--principal-output", choices=["text","native","prompted","tool"], default="text")
+    p.add_argument("--principal-output-retries", type=int, default=0)
+    p.add_argument("--harness-reasoning", choices=["default","off","on"], default="off")
+    p.add_argument("--capture", choices=["operational","behavioral","full"], default="operational")
+    p.add_argument("--capture-wire", action="store_true")
     p.add_argument("--results", type=Path, default=Path("results/knowledge-extraction"))
     p.add_argument("--run-id", default=None)
     p.add_argument("--resume", action="store_true")
@@ -424,6 +420,15 @@ def main():
             or len(set(args.model_sizes))!=len(args.model_sizes)
             or len(set(args.domain))!=len(args.domain) or ("all" in args.domain and len(args.domain)!=1)):
         p.error("Invalid experiment dimensions")
+    if not 0 <= args.principal_output_retries <= 10:
+        p.error("Invalid principal output retry limit")
+    if args.principal_output == "text" and args.principal_output_retries:
+        p.error("Principal output retries require a structured output mode")
+    if args.capture_wire and args.capture != "full":
+        p.error("Wire capture requires full mode")
+    if args.executor == "direct" and (args.capture != "operational" or args.capture_wire
+            or args.principal_output != "text" or args.principal_output_retries or args.harness_reasoning != "off"):
+        p.error("Harness-specific options require --executor harness")
     selected = names if args.domain == ["all"] else args.domain
     if args.verify or args.plan:
         for name in selected:
@@ -461,7 +466,8 @@ def main():
         if "F" in args.groups:
             tags.extend(MODELS[g][2] for g in precisions)
     tags=list(dict.fromkeys(tags))
-    metadata=preflight(tags,require_tools=principals if args.executor=="harness" and args.groups!="A" else ())
+    needs_tools = args.executor == "harness" and (args.groups != "A" or args.principal_output == "tool")
+    metadata=preflight(tags,require_tools=principals if needs_tools else ())
     version=api("/api/version")["version"]
     print(f"Run ID: {args.run_id}",flush=True)
     for name in selected:
