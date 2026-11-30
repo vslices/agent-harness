@@ -1,4 +1,4 @@
-"""Actual token IDs and full-vocabulary logits for one GGUF pair.
+"""Actual token IDs and full-vocabulary logits for one GGUF pair at any selected quantization.
 
 Requires numpy and llama-cpp-python compiled for the model architecture.
 Stores temporary arrays on disk; only one model resident at a time.
@@ -58,7 +58,7 @@ def stats(a,b,k=10):
     p,q=probability(a),probability(b)
     ai,bi=int(a.argmax()),int(b.argmax())
     aa=np.sort(a)[-2:]
-    return {"full_top1":ai,"q8_top1":bi,"top1_equal":ai==bi,
+    return {"full_top1":ai,"quantized_top1":bi,"top1_equal":ai==bi,
             "full_margin":float(aa[-1]-aa[-2]),
             "top10_overlap":len(set(np.argsort(a)[-k:])&set(np.argsort(b)[-k:]))/k,
             "logit_rmse":float(np.sqrt(np.mean((a.astype(np.float64)-b)**2))),
@@ -67,7 +67,8 @@ def stats(a,b,k=10):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--full",type=Path,required=True)
-    p.add_argument("--q8",type=Path,required=True)
+    p.add_argument("--quantized","--q8",dest="quantized",type=Path,required=True)
+    p.add_argument("--level",choices=["Q8","Q6","Q5","Q4"],default="Q8")
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--cap",type=int,default=64)
     p.add_argument("--context",type=int,default=512)
@@ -81,10 +82,10 @@ def main():
         cases=[c for c in cases if c["id"] in a.cases]
     a.output.mkdir(parents=True,exist_ok=False)
     import llama_cpp
-    manifest={"full_sha256":file_hash(a.full),"q8_sha256":file_hash(a.q8),
+    manifest={"full_sha256":file_hash(a.full),"quantized_sha256":file_hash(a.quantized),
               "llama_cpp_python":llama_cpp.__version__,"numpy":np.__version__,
               "context":a.context,"threads":a.threads,"cap":a.cap,"cases":cases,
-              "temperature":0,"prompt":"raw tokenization, no chat template",
+              "level":a.level,"temperature":0,"prompt":"raw tokenization, no chat template",
               "provenance":"user must establish same checkpoint"}
     (a.output/"manifest.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")
     with tempfile.TemporaryDirectory(dir=a.output) as temp:
@@ -100,7 +101,7 @@ def main():
                 refs[c["id"]]=(prefix,ids,ids==again,m.n_vocab(),m.token_eos())
         finally:
             m.close();del m;gc.collect()
-        m=load(a.q8,a)
+        m=load(a.quantized,a)
         try:
             with (a.output/"results.jsonl").open("x",encoding="utf-8") as f:
                 for c in cases:
@@ -114,8 +115,8 @@ def main():
                     if full.shape!=z.shape:raise ValueError("Logit shape mismatch")
                     first=next((i+1 for i,(x,y) in enumerate(zip(ids,qids)) if x!=y),None)
                     if first is None and len(ids)!=len(qids):first=min(len(ids),len(qids))+1
-                    row={"case":c["id"],"prefix_ids":prefix,"full_ids":ids,"q8_ids":qids,
-                         "full_reproducible":stable,"q8_reproducible":qids==again,
+                    row={"case":c["id"],"prefix_ids":prefix,"full_ids":ids,"quantized_ids":qids,
+                         "full_reproducible":stable,"quantized_reproducible":qids==again,
                          "first_token_divergence":first,"positions":[{"position":i+1,**stats(x,y)}
                          for i,(x,y) in enumerate(zip(full,z))]}
                     f.write(json.dumps(row,allow_nan=False)+"\n");f.flush()

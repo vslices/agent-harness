@@ -12,11 +12,14 @@ from datetime import datetime, timezone
 
 ROOT=Path(__file__).resolve().parent
 ORIGIN="http://127.0.0.1:11434"
-PAIRS={
-    "2b":("qwen3.5:2b-q8_0","qwen3.5:2b-bf16"),
-    "0.8b":("qwen3.5:0.8b-q8_0","qwen3.5:0.8b-bf16"),
-    "0.6b":("qwen3:0.6b-q8_0","qwen3:0.6b-fp16"),
-}
+BASES={"2b":"qwen3.5:2b-bf16","0.8b":"qwen3.5:0.8b-bf16","0.6b":"qwen3:0.6b-fp16"}
+LEVELS=("Full","Q8","Q6","Q5","Q4")
+QUANTS={"Q8":"q8_0","Q6":"q6_K","Q5":"q5_K_M","Q4":"q4_K_M"}
+def model_tag(size,level,source="derived"):
+    if level=="Full":return BASES[size]
+    if source=="legacy" and level=="Q8":
+        return BASES[size].rsplit("-",1)[0]+"-q8_0"
+    return "fidelity-qwen:"+size+"-"+QUANTS[level].lower()
 CAPS=(1,2,4,8,16,32,64)
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):
@@ -50,10 +53,10 @@ def metadata(tags):
         out[tag]={"tag":m,"show":show}
     return out
 
-def plan(cases,sizes,caps,repetitions):
+def plan(cases,sizes,caps,repetitions,levels=LEVELS,source="derived"):
     # Block by model variant to avoid repeated weight swaps; identical case order.
     return [{"size":size,"precision":precision,"model":tag,"case":c["id"],"cap":cap,"repeat":repeat}
-            for size in sizes for precision,tag in zip(("Q8","Full"),PAIRS[size])
+            for size in sizes for precision in levels for tag in (model_tag(size,precision,source),)
             for repeat in range(repetitions) for c in cases for cap in caps]
 
 def first_diff(a,b):
@@ -81,10 +84,11 @@ def summarize(rows):
     pairs=[]; controls=[]
     for (size,case,cap),g in groups.items():
         for rep in sorted({r for _,r in g}):
-            if ("Q8",rep) in g and ("Full",rep) in g:
-                pairs.append({"size":size,"case":case,"cap":cap,"repeat":rep,
-                              "comparison":compare(g["Q8",rep],g["Full",rep])})
-        for precision in ("Q8","Full"):
+            for precision in LEVELS[1:]:
+                if (precision,rep) in g and ("Full",rep) in g:
+                    pairs.append({"size":size,"case":case,"cap":cap,"repeat":rep,"precision":precision,
+                                  "comparison":compare(g[precision,rep],g["Full",rep])})
+        for precision in LEVELS:
             if (precision,0) in g:
                 for rep in sorted(r for p,r in g if p==precision and r!=0):
                     controls.append({"size":size,"case":case,"cap":cap,"precision":precision,
@@ -94,7 +98,9 @@ def summarize(rows):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--sizes",nargs="+",choices=tuple(PAIRS),default=list(PAIRS))
+    p.add_argument("--sizes",nargs="+",choices=tuple(BASES),default=list(BASES))
+    p.add_argument("--levels",nargs="+",choices=LEVELS,default=list(LEVELS))
+    p.add_argument("--source",choices=["derived","legacy"],default="derived")
     p.add_argument("--caps",nargs="+",type=int,choices=CAPS,default=list(CAPS))
     p.add_argument("--repetitions",type=int,default=3)
     p.add_argument("--cases",nargs="+")
@@ -108,17 +114,23 @@ def main():
     if a.cases:
         if set(a.cases)-{c["id"] for c in cases}:p.error("Unknown case")
         cases=[c for c in cases if c["id"] in a.cases]
-    trials=plan(cases,a.sizes,a.caps,a.repetitions)
+    if len(set(a.levels))!=len(a.levels) or "Full" not in a.levels:p.error("Select unique levels including Full")
+    trials=plan(cases,a.sizes,a.caps,a.repetitions,a.levels,a.source)
     print(f"{len(trials)} calls",flush=True)
     if a.plan:return
     tags=list(dict.fromkeys(t["model"] for t in trials))
     models=metadata(tags)
+    for t in trials:
+        actual=models[t["model"]]["tag"].get("details",{}).get("quantization_level","").upper()
+        expected=QUANTS.get(t["precision"],"").upper()
+        if (expected and actual!=expected) or (not expected and actual not in ("BF16","F16","FP16")):
+            raise ValueError("Unexpected quantization for "+t["model"]+": "+actual)
     out=a.output or Path("results/quantization-fidelity")/datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out.mkdir(parents=True,exist_ok=False)
     options={"temperature":0,"seed":42,"num_ctx":a.context,"top_k":1,"top_p":1.0,
              "repeat_penalty":1.0,"min_p":0.0}
-    manifest={"format":"quantization-fidelity-ollama-v1","cases":cases,"trials":trials,
-              "models":models,"options":options,"ollama_version":api("/api/version"),
+    manifest={"format":"quantization-fidelity-ollama-v2","cases":cases,"trials":trials,
+              "models":models,"quantization_source":a.source,"options":options,"ollama_version":api("/api/version"),
               "host":platform.platform(),"cpu_count":os.cpu_count(),
               "runner_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               "notes":"raw completion; context token IDs best effort, not logits"}
@@ -132,6 +144,9 @@ def main():
                 started=time.monotonic()
                 row={"trial":t,"error":None,"manifest_sha256":digest(manifest)}
                 try:
+                    if api("/api/status").get("cloud",{}).get("disabled") is not True:raise ValueError("Cloud enabled")
+                    tags_now={m["name"]:m for m in api("/api/tags")["models"]}
+                    if tags_now.get(t["model"],{}).get("digest")!=models[t["model"]]["tag"]["digest"]:raise ValueError("Model changed")
                     r=api("/api/generate",{"model":t["model"],"prompt":prompt,"raw":False,
                           "stream":False,"think":False,"keep_alive":"30m",
                           "options":{**options,"num_predict":t["cap"]}},timeout=300)
