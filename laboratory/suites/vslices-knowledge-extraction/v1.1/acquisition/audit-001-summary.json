@@ -1,0 +1,129 @@
+{
+  "source_commit": "ba742a1e1710ef2854aaffa32dbf505932027d9a",
+  "status": "screened-not-adjudicated",
+  "extractor": "PyMuPDF 1.26.7",
+  "total_candidate_blocks": 805,
+  "target_natural_records": 384,
+  "review_sample": {
+    "n": 64,
+    "usable": 36,
+    "context": 23,
+    "reject": 5,
+    "independent": false
+  },
+  "domains": {
+    "community-campaign": {
+      "candidates": 111,
+      "families": {
+        "quintero-fondeso": 58,
+        "santiago-fondos": 10,
+        "mma-pilotos": 20,
+        "cempre": 23
+      },
+      "review": [
+        3,
+        2,
+        3
+      ]
+    },
+    "payment-request": {
+      "candidates": 127,
+      "families": {
+        "dipres-sgdte": 87,
+        "tta": 31,
+        "tgr": 6,
+        "chilecompra-pagos": 3
+      },
+      "review": [
+        5,
+        3,
+        0
+      ]
+    },
+    "recycling-inventory": {
+      "candidates": 221,
+      "families": {
+        "cempre": 121,
+        "mma-pilotos": 100
+      },
+      "review": [
+        5,
+        2,
+        1
+      ]
+    },
+    "resource-booking": {
+      "candidates": 83,
+      "families": {
+        "uc": 12,
+        "udd": 9,
+        "uchile": 2,
+        "uahc": 20,
+        "ucm": 24,
+        "achipia": 16
+      },
+      "review": [
+        4,
+        4,
+        0
+      ]
+    },
+    "insurance-claims": {
+      "candidates": 51,
+      "families": {
+        "cmf-d1055": 42,
+        "bci": 9
+      },
+      "review": [
+        6,
+        2,
+        0
+      ]
+    },
+    "access-management": {
+      "candidates": 105,
+      "families": {
+        "dipres-sgdte": 46,
+        "isp-svi": 43,
+        "chilecompra-seguridad": 16
+      },
+      "review": [
+        4,
+        3,
+        1
+      ]
+    },
+    "manufacturing": {
+      "candidates": 57,
+      "families": {
+        "achipia": 57
+      },
+      "review": [
+        4,
+        4,
+        0
+      ]
+    },
+    "clinical-referral": {
+      "candidates": 50,
+      "families": {
+        "minsal-red-2019": 34,
+        "suseso-derivacion": 9,
+        "bcn-ges": 7
+      },
+      "review": [
+        5,
+        3,
+        0
+      ]
+    }
+  },
+  "corpus": {
+    "records": 480,
+    "synthetic": 384,
+    "natural_derived": 96,
+    "natural": 0,
+    "target": 960
+  },
+  "rights_cleared": false
+}
