@@ -1,7 +1,7 @@
 #Requires -Version 7.0
 [CmdletBinding()]
 param(
-    [string[]]$Domain = @('community-campaign','resource-booking','insurance-claims'),
+    [string[]]$Domain = @('all'),
     [ValidateSet('Both','Q8','Full')][string]$Precision = 'Both',
     [ValidateRange(1,1000)][int]$Attempts = 5,
     [ValidateSet(1,2,3,5,7,11)][int[]]$Segments = @(1,2,3,5,7,11),
