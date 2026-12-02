@@ -1,0 +1,52 @@
+{
+  "version": "1.1-candidate.1",
+  "date": "2026-12-02",
+  "status": "authored candidate; not frozen",
+  "language": "es",
+  "domains": {
+    "community-campaign": {
+      "records": 48,
+      "derived": 12,
+      "synthetic": 36
+    },
+    "payment-request": {
+      "records": 48,
+      "derived": 12,
+      "synthetic": 36
+    },
+    "recycling-inventory": {
+      "records": 48,
+      "derived": 12,
+      "synthetic": 36
+    },
+    "resource-booking": {
+      "records": 48,
+      "derived": 12,
+      "synthetic": 36
+    },
+    "insurance-claims": {
+      "records": 48,
+      "derived": 12,
+      "synthetic": 36
+    },
+    "access-management": {
+      "records": 48,
+      "derived": 12,
+      "synthetic": 36
+    },
+    "manufacturing": {
+      "records": 48,
+      "derived": 12,
+      "synthetic": 36
+    },
+    "clinical-referral": {
+      "records": 48,
+      "derived": 12,
+      "synthetic": 36
+    }
+  },
+  "records": 384,
+  "original_v1_tree": "3c4d115bcac15cfadbcbe6868fffad8e28e23e98",
+  "source_rights": "No verbatim source documents ingested; paraphrases require provenance and reuse review before release",
+  "evaluation": "exposed evaluation/regression candidate; independent confirmatory split not established"
+}
