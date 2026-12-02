@@ -1,0 +1,62 @@
+{
+  "municipal": {
+    "url": "https://www.munistgo.cl/fondos/",
+    "publisher": "Municipalidad de Santiago",
+    "edition": "Fondos concursables 2026"
+  },
+  "quintero": {
+    "url": "https://www.muniquintero.cl/index.php/fondo-social-comunitario/",
+    "publisher": "Municipalidad de Quintero",
+    "edition": "FONDESO 2026"
+  },
+  "compras": {
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209290&idVersion=2024-12-13",
+    "publisher": "Ministerio de Hacienda / BCN",
+    "edition": "Decreto 661, versión 2024-12-13"
+  },
+  "residuos": {
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1090894",
+    "publisher": "Ministerio del Medio Ambiente / BCN",
+    "edition": "Ley 20.920"
+  },
+  "uc": {
+    "url": "https://reservadesalas.bibliotecas.uc.cl/",
+    "publisher": "Bibliotecas UC",
+    "edition": "Políticas consultadas 2026-12-02"
+  },
+  "udd": {
+    "url": "https://biblioteca.udd.cl/sobre-la-biblioteca/reglamentos/",
+    "publisher": "Biblioteca UDD",
+    "edition": "Reglamentos consultados 2026-12-02"
+  },
+  "seguros": {
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1047527",
+    "publisher": "Ministerio de Hacienda / BCN",
+    "edition": "Decreto 1055"
+  },
+  "auth": {
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1195122&idVersion=2023-08-17",
+    "publisher": "Ministerio Secretaría General de la Presidencia / BCN",
+    "edition": "Decreto 9, 2023-08-17"
+  },
+  "sp": {
+    "url": "https://www.spensiones.cl/portal/institucional/594/w3-article-14810.html",
+    "publisher": "Superintendencia de Pensiones",
+    "edition": "Capítulo II consultado 2026-12-02"
+  },
+  "alimentos": {
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=71271&idParte=8716328&idVersion=2024-10-23",
+    "publisher": "Ministerio de Salud / BCN",
+    "edition": "Decreto 977, versión 2024-10-23"
+  },
+  "suseso": {
+    "url": "https://www.suseso.gob.cl/613/w3-propertyvalue-137027.html",
+    "publisher": "SUSESO",
+    "edition": "Compendio, Libro V, Título III"
+  },
+  "ges": {
+    "url": "https://www.bcn.cl/api-leyfacil/servicio/ObtenerGuiaPublicadaHTML?uri=plan-ges-%28ex-auge%29",
+    "publisher": "BCN",
+    "edition": "Guía GES consultada 2026-12-02"
+  }
+}
