@@ -40,3 +40,7 @@ Historical results are exploratory and not deployment guarantees. The initial co
 ## VSlices extraction suite
 
 [Eight-domain portable corpus and direct/harness adapters](suites/vslices-knowledge-extraction/README.md). Pilot v1; five repetitions, both precision variants, C1 and D2/D3/D5/D7/D11. Separate reference and shared semantic adjudication. This suite is not the prior isolated classification experiment.
+
+## Quantization fidelity
+
+[Greedy short generations and shared-prefix token/logit study](suites/quantization-fidelity/README.md). Independent of the extraction suite; same three installed Qwen pairs, temperature zero.
