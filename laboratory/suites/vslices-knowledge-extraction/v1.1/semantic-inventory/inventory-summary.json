@@ -1,0 +1,24 @@
+{
+  "basis_commit": "745b1445b58c2f9d9c529633cfc9d1317c2f3ed9",
+  "v1_reference_units": 88,
+  "v1_representation_instances": 176,
+  "v11_candidate_units": 480,
+  "v11_origins": {
+    "synthetic": 384,
+    "natural_derived": 96
+  },
+  "discovery_families": 48,
+  "discovery_representations": 96,
+  "discovery_exact_annotated_pairs": 48,
+  "exact_claim_collision_groups": 0,
+  "lexical_pairs_compared": 14160,
+  "lexical_review_candidates": 2,
+  "v1_proposed_relations": 70,
+  "v11_proposed_relations": 31,
+  "proposed_cross_domain_patterns": 3,
+  "independent_semantic_units": null,
+  "confirmed_merges_across_scopes": 0,
+  "source_correction_flags": 5,
+  "natural_candidate_blocks": 805,
+  "natural_units_adjudicated": 0
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "unit": "v11:v1.1-insurance-claims-006:0",
+    "issue": "Missing default business-day qualification from article 29, Decreto 1055.",
+    "basis": "acquisition/AUDIT-001.md",
+    "status": "correction-required; original record preserved"
+  },
+  {
+    "unit": "v11:v1.1-insurance-claims-007:0",
+    "issue": "Missing default business-day qualification from article 29.",
+    "basis": "acquisition/AUDIT-001.md",
+    "status": "correction-required; original record preserved"
+  },
+  {
+    "unit": "v11:v1.1-insurance-claims-008:0",
+    "issue": "Missing default business-day qualification from article 29.",
+    "basis": "acquisition/AUDIT-001.md",
+    "status": "correction-required; original record preserved"
+  },
+  {
+    "unit": "v11:v1.1-insurance-claims-009:0",
+    "issue": "Missing default business-day qualification from article 29.",
+    "basis": "acquisition/AUDIT-001.md",
+    "status": "correction-required; original record preserved"
+  },
+  {
+    "unit": "v11:v1.1-insurance-claims-011:0",
+    "issue": "Incomplete exception set; review article 23, including 90 calendar days for specified first-group individual policies.",
+    "basis": "acquisition/AUDIT-001.md",
+    "status": "correction-required; original record preserved"
+  }
+]
