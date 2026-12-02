@@ -28,5 +28,5 @@ if ($Resume) { $arguments += '--resume' }
 if ($ListDomains) { $arguments += '--list-domains' }
 if ($Verify) { $arguments += '--verify' }
 if ($Plan) { $arguments += '--plan' }
-& python -c $bootstrap @arguments
+& python @arguments
 if ($LASTEXITCODE -ne 0) { throw "Laboratory exited with code $LASTEXITCODE" }
