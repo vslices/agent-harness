@@ -20,6 +20,27 @@ class SuiteTests(unittest.TestCase):
             self.assertEqual(len({r["id"] for r in rows}),1740)
             self.assertEqual(len({r["scenario_id"] for r in rows}),360)
 
+    def test_wsp_matrix(self):
+        args=argparse.Namespace(precision="Both",executor="direct",groups="AF",attempts=5,
+                                segments=run.SEGMENTS,model_sizes=["2b","0.8b","0.6b"])
+        domain="community-campaign"
+        original=run.plan(args,domain)
+        args.model_variant="WSP"
+        wsp=run.plan(args,domain)
+        self.assertEqual(len(wsp),580)
+        self.assertEqual({r["model"] for r in wsp},set(run.WSP_MODELS.values()))
+        self.assertEqual(len({r["scenario_id"] for r in wsp}),120)
+        args.model_variant="All"
+        combined=run.plan(args,domain)
+        self.assertEqual(len(combined),2320)
+        self.assertEqual(len({r["id"] for r in combined}),2320)
+        self.assertEqual([r for r in combined if r["model"] not in run.WSP_MODELS.values()],original)
+        args.model_sizes=["0.8b"]
+        self.assertEqual(len(run.plan(args,domain)),1160)
+        args.executor="harness"
+        with self.assertRaises(ValueError):
+            run.plan(args,domain)
+
     def test_contract(self):
         source="A name is mandatory."
         valid,items=run.parse_output('{"contributions":[{"kind":"constraint","claim":"Name is required","evidence":"A name is mandatory."}]}',source)

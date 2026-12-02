@@ -26,6 +26,7 @@ MODELS = {
     "Q8": ("qwen3.5:2b-q8_0", "qwen3.5:0.8b-q8_0", "qwen3:0.6b-q8_0"),
     "Full": ("qwen3.5:2b-bf16", "qwen3.5:0.8b-bf16", "qwen3:0.6b-fp16"),
 }
+WSP_MODELS = {"Q8": "qwen3.5-wsp:0.8b-q8_0", "Full": "qwen3.5-wsp:0.8b-bf16"}
 HARNESS_PIN = "ab673ab23eb77f46234eae05a13e01a2f08eeeac"
 TASK = (ROOT / "contracts/task.txt").read_text(encoding="utf-8")
 SCHEMA = json.loads((ROOT / "contracts/extraction.schema.json").read_text(encoding="utf-8"))
@@ -131,13 +132,22 @@ def load_domain(name):
     return manifest, reference, docs
 
 
+def selected_models(args, precision):
+    variant = getattr(args, "model_variant", "Original")
+    if variant != "Original" and args.executor != "direct":
+        raise ValueError("WSP variants are direct-only")
+    original = [tag for size, tag in zip(("2b", "0.8b", "0.6b"), MODELS[precision])
+                if size in args.model_sizes]
+    wsp = [WSP_MODELS[precision]] if "0.8b" in args.model_sizes else []
+    if variant == "WSP":
+        return wsp
+    return original + (wsp if variant == "All" else [])
+
+
 def plan(args, domain):
     rows = []
     for precision in (("Q8", "Full") if args.precision == "Both" else (args.precision,)):
-        models = MODELS[precision]
-        for index, model in enumerate(models):
-            if ("2b", "0.8b", "0.6b")[index] not in args.model_sizes:
-                continue
+        for model in selected_models(args, precision):
             for group in (args.groups if args.executor == "harness" else ("direct",)):
                 for attempt in range(1, args.attempts + 1):
                     for source in SOURCES:
@@ -398,6 +408,7 @@ def main():
     p.add_argument("--precision", choices=["Both","Q8","Full"], default="Both")
     p.add_argument("--attempts", type=int, default=5)
     p.add_argument("--model-sizes", nargs="+", choices=["2b","0.8b","0.6b"], default=["2b","0.8b","0.6b"])
+    p.add_argument("--model-variant", choices=["Original","WSP","All"], default="Original")
     p.add_argument("--segments", type=int, nargs="+", choices=SEGMENTS, default=list(SEGMENTS))
     p.add_argument("--executor", choices=["direct","harness"], default="direct")
     p.add_argument("--groups", default="AF")
@@ -424,12 +435,14 @@ def main():
             or len(set(args.model_sizes))!=len(args.model_sizes)
             or len(set(args.domain))!=len(args.domain) or ("all" in args.domain and len(args.domain)!=1)):
         p.error("Invalid experiment dimensions")
+    if args.model_variant != "Original" and (args.executor != "direct" or "0.8b" not in args.model_sizes):
+        p.error("WSP selection requires direct execution and model size 0.8b")
     selected = names if args.domain == ["all"] else args.domain
     if args.verify or args.plan:
         for name in selected:
             load_domain(name)
             rows=plan(args,name)
-            expected_calls=(2 if args.precision=="Both" else 1)*len(args.model_sizes)*args.attempts*2*sum(args.segments)
+            expected_calls=sum(len(selected_models(args,g)) for g in (("Q8","Full") if args.precision=="Both" else (args.precision,)))*args.attempts*2*sum(args.segments)
             if args.executor=="harness":
                 expected_calls*=len(args.groups)
             assert len(rows)==expected_calls and len({x["id"] for x in rows})==expected_calls
@@ -452,8 +465,7 @@ def main():
         if revision(Path(pydantic_ai.__file__).resolve().parent)!=(harness_path/"tsdantic-revision.txt").read_text().strip():
             raise ValueError("Use exact pinned TSdantic AI checkout")
     precisions=("Q8","Full") if args.precision=="Both" else (args.precision,)
-    principals=[tag for g in precisions for i,tag in enumerate(MODELS[g])
-                if ("2b","0.8b","0.6b")[i] in args.model_sizes]
+    principals=[tag for g in precisions for tag in selected_models(args,g)]
     tags=list(principals)
     if args.executor=="harness":
         if any(g in args.groups for g in "EF"):

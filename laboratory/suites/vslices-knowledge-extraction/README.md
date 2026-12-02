@@ -67,3 +67,19 @@ From the repository root:
 Compress-Archive -Path 'results/knowledge-extraction/community-campaign/campaign-v1' -DestinationPath 'campaign-v1.zip'
 ~~~
 The convenience launcher is direct-only; use the Python/uv command above for the pinned harness. Compress only after the domain is complete or stopped and its lock released. Keep original JSONL and manifest together.
+
+## V1 completion with Astra WSP (direct only)
+
+Original remains the default; WSP selects the two exact local tags `qwen3.5-wsp:0.8b-q8_0` and `qwen3.5-wsp:0.8b-bf16`; All includes original and WSP variants. Use a new run ID after changing runner revision; do not resume an older manifest with changed code. The frozen V1 corpus and direct settings are unchanged.
+
+```powershell
+$remaining = @('payment-request','recycling-inventory','access-management','manufacturing','clinical-referral')
+.\laboratory.ps1 -Domain $remaining -ModelVariant All -Plan
+.\laboratory.ps1 -Domain $remaining -ModelVariant All -RunId direct-v1-completion
+# Only the WSP pair (if original runs already exist):
+.\laboratory.ps1 -Domain $remaining -ModelVariant WSP -ModelSizes 0.8b -RunId direct-v2-completion
+# Original and WSP 0.8B only: 1160 calls/domain
+.\laboratory.ps1 -Domain $remaining -ModelVariant All -ModelSizes 0.8b -RunId direct-08b-completion
+```
+
+All default sizes: 2320 calls/domain, 11600 across five remaining domains. WSP only: 580/domain, 2900 total. The exact tags must already exist in local Ollama. Compare manifests (model digests, templates, settings, source hashes) before aggregating across run IDs. WSP is not enabled for Harness groups.

@@ -6,6 +6,7 @@ param(
     [ValidateRange(1,1000)][int]$Attempts = 5,
     [ValidateSet(1,2,3,5,7,11)][int[]]$Segments = @(1,2,3,5,7,11),
     [ValidateSet('2b','0.8b','0.6b')][string[]]$ModelSizes = @('2b','0.8b','0.6b'),
+    [ValidateSet('Original','WSP','All')][string]$ModelVariant = 'Original',
     [string]$RunId,
     [string]$Results = 'results/knowledge-extraction',
     [string]$HostNotes = '',
@@ -20,7 +21,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $runner = Join-Path $PSScriptRoot 'laboratory/suites/vslices-knowledge-extraction/run.py'
-$arguments = @($runner, '--domain') + $Domain + @('--precision',$Precision,'--attempts',"$Attempts",'--segments') + @($Segments | ForEach-Object { "$_" }) + @('--model-sizes') + $ModelSizes + @('--results',$Results,'--direct-output',$DirectOutput,'--seconds',"$Seconds",'--context',"$Context",'--output-tokens',"$OutputTokens")
+$arguments = @($runner, '--domain') + $Domain + @('--precision',$Precision,'--attempts',"$Attempts",'--segments') + @($Segments | ForEach-Object { "$_" }) + @('--model-sizes') + $ModelSizes + @('--model-variant',$ModelVariant,'--results',$Results,'--direct-output',$DirectOutput,'--seconds',"$Seconds",'--context',"$Context",'--output-tokens',"$OutputTokens")
 if ($RunId) { $arguments += @('--run-id',$RunId) }
 if ($HostNotes) { $arguments += @('--host-notes',$HostNotes) }
 if ($Resume) { $arguments += '--resume' }
