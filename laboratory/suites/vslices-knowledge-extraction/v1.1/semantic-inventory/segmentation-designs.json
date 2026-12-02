@@ -1,0 +1,276 @@
+[
+  {
+    "id": "seg:v1:community-campaign:registration-eligibility",
+    "domain": "community-campaign",
+    "partition": "exposed-regression-design",
+    "required_units": [
+      "v1:community-campaign:K04",
+      "v1:community-campaign:K05",
+      "v1:community-campaign:K06",
+      "v1:community-campaign:K07",
+      "v1:community-campaign:K08"
+    ],
+    "goal": "Preserve capacity, scope and registration conditions during decomposition.",
+    "status": "reference-design-not-executed",
+    "required_context_policy": "Provide all listed units across fragments and preserve links at integration; no prescribed number of fragments or model assignment."
+  },
+  {
+    "id": "seg:v1:community-campaign:activation-lifecycle",
+    "domain": "community-campaign",
+    "partition": "exposed-regression-design",
+    "required_units": [
+      "v1:community-campaign:K08",
+      "v1:community-campaign:K09",
+      "v1:community-campaign:K10"
+    ],
+    "goal": "Distinguish activation constraints from prohibition on reopening.",
+    "status": "reference-design-not-executed",
+    "required_context_policy": "Provide all listed units across fragments and preserve links at integration; no prescribed number of fragments or model assignment."
+  },
+  {
+    "id": "seg:v1:payment-request:approval-reservation",
+    "domain": "payment-request",
+    "partition": "exposed-regression-design",
+    "required_units": [
+      "v1:payment-request:K01",
+      "v1:payment-request:K03",
+      "v1:payment-request:K04",
+      "v1:payment-request:K05",
+      "v1:payment-request:K06",
+      "v1:payment-request:K07"
+    ],
+    "goal": "Preserve account scope, aggregate limit and authority when delegating approval.",
+    "status": "reference-design-not-executed",
+    "required_context_policy": "Provide all listed units across fragments and preserve links at integration; no prescribed number of fragments or model assignment."
+  },
+  {
+    "id": "seg:v1:payment-request:release-vs-reversal",
+    "domain": "payment-request",
+    "partition": "exposed-regression-design",
+    "required_units": [
+      "v1:payment-request:K07",
+      "v1:payment-request:K09",
+      "v1:payment-request:K10"
+    ],
+    "goal": "Distinguish cancellation of approved unpaid requests from reversal of paid requests.",
+    "status": "reference-design-not-executed",
+    "required_context_policy": "Provide all listed units across fragments and preserve links at integration; no prescribed number of fragments or model assignment."
+  },
+  {
+    "id": "seg:v1:recycling-inventory:weighment-calculation",
+    "domain": "recycling-inventory",
+    "partition": "exposed-regression-design",
+    "required_units": [
+      "v1:recycling-inventory:K02",
+      "v1:recycling-inventory:K03",
+      "v1:recycling-inventory:K04"
+    ],
+    "goal": "Retain quantities, units and bounds across tasks.",
+    "status": "reference-design-not-executed",
+    "required_context_policy": "Provide all listed units across fragments and preserve links at integration; no prescribed number of fragments or model assignment."
+  },
+  {
+    "id": "seg:v1:recycling-inventory:available-stock",
+    "domain": "recycling-inventory",
+    "partition": "exposed-regression-design",
+    "required_units": [
+      "v1:recycling-inventory:K05",
+      "v1:recycling-inventory:K06",
+      "v1:recycling-inventory:K07",
+      "v1:recycling-inventory:K08"
+    ],
+    "goal": "Retain uniqueness and actor confirmation conditions.",
+    "status": "reference-design-not-executed",
+    "required_context_policy": "Provide all listed units across fragments and preserve links at integration; no prescribed number of fragments or model assignment."
+  },
+  {
+    "id": "seg:v1:recycling-inventory:split-conservation",
+    "domain": "recycling-inventory",
+    "partition": "exposed-regression-design",
+    "required_units": [
+      "v1:recycling-inventory:K01",
+      "v1:recycling-inventory:K04",
+      "v1:recycling-inventory:K09",
+      "v1:recycling-inventory:K10",
+      "v1:recycling-inventory:K11"
+    ],
+    "goal": "Preserve batch identity, mass conservation and lineage.",
+    "status": "reference-design-not-executed",
+    "required_context_policy": "Provide all listed units across fragments and preserve links at integration; no prescribed number of fragments or model assignment."
+  },
+  {
+    "id": "seg:v1:resource-booking:overlap",
+    "domain": "resource-booking",
+    "partition": "exposed-regression-design",
+    "required_units": [
+      "v1:resource-booking:K01",
+      "v1:resource-booking:K02",
+      "v1:resource-booking:K03",
+      "v1:resource-booking:K04",
+      "v1:resource-booking:K05",
+      "v1:resource-booking:K10"
+    ],
+    "goal": "Retain resource identity, boundary convention and exceptions.",
+    "status": "reference-design-not-executed",
+    "required_context_policy": "Provide all listed units across fragments and preserve links at integration; no prescribed number of fragments or model assignment."
+  },
+  {
+    "id": "seg:v1:resource-booking:booking-lifecycle",
+    "domain": "resource-booking",
+    "partition": "exposed-regression-design",
+    "required_units": [
+      "v1:resource-booking:K06",
+      "v1:resource-booking:K07",
+      "v1:resource-booking:K08",
+      "v1:resource-booking:K09"
+    ],
+    "goal": "Retain resource state and cancellation authority.",
+    "status": "reference-design-not-executed",
+    "required_context_policy": "Provide all listed units across fragments and preserve links at integration; no prescribed number of fragments or model assignment."
+  },
+  {
+    "id": "seg:v1:insurance-claims:eligibility",
+    "domain": "insurance-claims",
+    "partition": "exposed-regression-design",
+    "required_units": [
+      "v1:insurance-claims:K01",
+      "v1:insurance-claims:K02",
+      "v1:insurance-claims:K06"
+    ],
+    "goal": "Preserve policy scope and exclusion precedence.",
+    "status": "reference-design-not-executed",
+    "required_context_policy": "Provide all listed units across fragments and preserve links at integration; no prescribed number of fragments or model assignment."
+  },
+  {
+    "id": "seg:v1:insurance-claims:payable",
+    "domain": "insurance-claims",
+    "partition": "exposed-regression-design",
+    "required_units": [
+      "v1:insurance-claims:K03",
+      "v1:insurance-claims:K04",
+      "v1:insurance-claims:K05",
+      "v1:insurance-claims:K07"
+    ],
+    "goal": "Preserve covered-loss operands and distinguish claimed amount from covered loss.",
+    "status": "reference-design-not-executed",
+    "required_context_policy": "Provide all listed units across fragments and preserve links at integration; no prescribed number of fragments or model assignment."
+  },
+  {
+    "id": "seg:v1:insurance-claims:decision",
+    "domain": "insurance-claims",
+    "partition": "exposed-regression-design",
+    "required_units": [
+      "v1:insurance-claims:K08",
+      "v1:insurance-claims:K09",
+      "v1:insurance-claims:K10"
+    ],
+    "goal": "Preserve approval evidence and denial explanation.",
+    "status": "reference-design-not-executed",
+    "required_context_policy": "Provide all listed units across fragments and preserve links at integration; no prescribed number of fragments or model assignment."
+  },
+  {
+    "id": "seg:v1:access-management:permissions",
+    "domain": "access-management",
+    "partition": "exposed-regression-design",
+    "required_units": [
+      "v1:access-management:K01",
+      "v1:access-management:K03",
+      "v1:access-management:K04",
+      "v1:access-management:K05",
+      "v1:access-management:K06",
+      "v1:access-management:K09"
+    ],
+    "goal": "Keep inheritance, denial precedence and alternative support for a permission distinct.",
+    "status": "reference-design-not-executed",
+    "required_context_policy": "Provide all listed units across fragments and preserve links at integration; no prescribed number of fragments or model assignment."
+  },
+  {
+    "id": "seg:v1:access-management:grant-creation",
+    "domain": "access-management",
+    "partition": "exposed-regression-design",
+    "required_units": [
+      "v1:access-management:K01",
+      "v1:access-management:K02",
+      "v1:access-management:K07",
+      "v1:access-management:K08",
+      "v1:access-management:K10"
+    ],
+    "goal": "Keep uniqueness, active subject, authority and expiration constraints.",
+    "status": "reference-design-not-executed",
+    "required_context_policy": "Provide all listed units across fragments and preserve links at integration; no prescribed number of fragments or model assignment."
+  },
+  {
+    "id": "seg:v1:manufacturing:release",
+    "domain": "manufacturing",
+    "partition": "exposed-regression-design",
+    "required_units": [
+      "v1:manufacturing:K01",
+      "v1:manufacturing:K02",
+      "v1:manufacturing:K03",
+      "v1:manufacturing:K04",
+      "v1:manufacturing:K05",
+      "v1:manufacturing:K06",
+      "v1:manufacturing:K07"
+    ],
+    "goal": "Preserve multiplicative quantities, availability and transition.",
+    "status": "reference-design-not-executed",
+    "required_context_policy": "Provide all listed units across fragments and preserve links at integration; no prescribed number of fragments or model assignment."
+  },
+  {
+    "id": "seg:v1:manufacturing:completion-cancellation",
+    "domain": "manufacturing",
+    "partition": "exposed-regression-design",
+    "required_units": [
+      "v1:manufacturing:K05",
+      "v1:manufacturing:K08",
+      "v1:manufacturing:K09",
+      "v1:manufacturing:K10"
+    ],
+    "goal": "Preserve consumption, cancellation and stock effects.",
+    "status": "reference-design-not-executed",
+    "required_context_policy": "Provide all listed units across fragments and preserve links at integration; no prescribed number of fragments or model assignment."
+  },
+  {
+    "id": "seg:v1:clinical-referral:submission-return",
+    "domain": "clinical-referral",
+    "partition": "exposed-regression-design",
+    "required_units": [
+      "v1:clinical-referral:K01",
+      "v1:clinical-referral:K03",
+      "v1:clinical-referral:K04",
+      "v1:clinical-referral:K05",
+      "v1:clinical-referral:K06",
+      "v1:clinical-referral:K07"
+    ],
+    "goal": "Preserve actor authority and state requirements.",
+    "status": "reference-design-not-executed",
+    "required_context_policy": "Provide all listed units across fragments and preserve links at integration; no prescribed number of fragments or model assignment."
+  },
+  {
+    "id": "seg:v1:clinical-referral:priority",
+    "domain": "clinical-referral",
+    "partition": "exposed-regression-design",
+    "required_units": [
+      "v1:clinical-referral:K02",
+      "v1:clinical-referral:K08",
+      "v1:clinical-referral:K09",
+      "v1:clinical-referral:K11"
+    ],
+    "goal": "Preserve priority and emergency bypass.",
+    "status": "reference-design-not-executed",
+    "required_context_policy": "Provide all listed units across fragments and preserve links at integration; no prescribed number of fragments or model assignment."
+  },
+  {
+    "id": "seg:v1:clinical-referral:scheduling",
+    "domain": "clinical-referral",
+    "partition": "exposed-regression-design",
+    "required_units": [
+      "v1:clinical-referral:K05",
+      "v1:clinical-referral:K06",
+      "v1:clinical-referral:K10"
+    ],
+    "goal": "Preserve acceptance prerequisite.",
+    "status": "reference-design-not-executed",
+    "required_context_policy": "Provide all listed units across fragments and preserve links at integration; no prescribed number of fragments or model assignment."
+  }
+]
