@@ -1,4 +1,8 @@
-# Knowledge Extraction V1.1 — Spanish evaluation candidate
+# Knowledge Extraction V1.1.1 — incremental Spanish evaluation candidate
+
+Target: 120 records/domain (48 synthetic, 48 natural, 24 natural-derived), 960 total, additional to frozen V1. The original 384 published records are preserved. 12 new synthetic cases/domain restore the intended synthetic count; these are newly authored replacements, not recovered historical bytes. Current counts are authoritative in manifest.json. Remaining natural and derived acquisition is tracked explicitly. No V1 or discovery modifications.
+
+## Historical V1.1 candidate.1
 
 384 Spanish-language records, 48 per original domain. Candidate annotations, not independently adjudicated gold. 96 natural-derived paraphrases based on inspected Chilean public sources and 288 synthetic controls; no unaltered natural text or individual operational/patient records imported. Spanish-first is preserved, but natural-first is not yet achieved by count: further acquisition and rights review must precede final freeze. Synthetic records are fictional organizational policies, not assertions about actual institutions or medical/legal guidance.
 

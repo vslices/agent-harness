@@ -14,7 +14,7 @@ def validate():
     assert set(manifest["domains"]) == set(json.loads((ROOT.parent / "domains/index.json").read_text(encoding="utf-8")))
     for domain, stats in manifest["domains"].items():
         rows = [json.loads(line) for line in (ROOT / "records" / (domain + ".jsonl")).read_text(encoding="utf-8").splitlines()]
-        assert len(rows) == stats["records"] == 48
+        assert len(rows) == stats["records"]
         for i, row in enumerate(rows, 1):
             assert row["id"] == f"v1.1-{domain}-{i:03d}"
             assert row["domain"] == domain and row["language"] == "es"
@@ -35,8 +35,8 @@ def validate():
                 assert row["origin"] == "synthetic" and row["provenance"]["fictional"] is True
         assert sum(r["origin"] == "natural-derived" for r in rows) == stats["derived"]
         assert sum(r["origin"] == "synthetic" for r in rows) == stats["synthetic"]
-    assert len(ids) == len(texts) == manifest["records"] == 384
-    print("384 records; 8 domains; structural checks passed")
+    assert len(ids) == len(texts) == manifest["records"]
+    print(f"{len(ids)} records; 8 domains; structural checks passed")
 
 if __name__ == "__main__":
     validate()

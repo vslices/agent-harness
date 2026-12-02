@@ -1,52 +1,69 @@
 {
-  "version": "1.1-candidate.1",
+  "version": "1.1.1-candidate.1",
   "date": "2026-12-02",
-  "status": "authored candidate; not frozen",
+  "status": "incremental candidate; natural and derived acquisition pending; not frozen",
   "language": "es",
   "domains": {
     "community-campaign": {
-      "records": 48,
+      "records": 60,
       "derived": 12,
-      "synthetic": 36
+      "synthetic": 48,
+      "natural": 0
     },
     "payment-request": {
-      "records": 48,
+      "records": 60,
       "derived": 12,
-      "synthetic": 36
+      "synthetic": 48,
+      "natural": 0
     },
     "recycling-inventory": {
-      "records": 48,
+      "records": 60,
       "derived": 12,
-      "synthetic": 36
+      "synthetic": 48,
+      "natural": 0
     },
     "resource-booking": {
-      "records": 48,
+      "records": 60,
       "derived": 12,
-      "synthetic": 36
+      "synthetic": 48,
+      "natural": 0
     },
     "insurance-claims": {
-      "records": 48,
+      "records": 60,
       "derived": 12,
-      "synthetic": 36
+      "synthetic": 48,
+      "natural": 0
     },
     "access-management": {
-      "records": 48,
+      "records": 60,
       "derived": 12,
-      "synthetic": 36
+      "synthetic": 48,
+      "natural": 0
     },
     "manufacturing": {
-      "records": 48,
+      "records": 60,
       "derived": 12,
-      "synthetic": 36
+      "synthetic": 48,
+      "natural": 0
     },
     "clinical-referral": {
-      "records": 48,
+      "records": 60,
       "derived": 12,
-      "synthetic": 36
+      "synthetic": 48,
+      "natural": 0
     }
   },
-  "records": 384,
+  "records": 480,
   "original_v1_tree": "3c4d115bcac15cfadbcbe6868fffad8e28e23e98",
   "source_rights": "No verbatim source documents ingested; paraphrases require provenance and reuse review before release",
-  "evaluation": "exposed evaluation/regression candidate; independent confirmatory split not established"
+  "evaluation": "exposed evaluation/regression candidate; independent confirmatory split not established",
+  "target": {
+    "per_domain": {
+      "synthetic": 48,
+      "natural": 48,
+      "derived": 24,
+      "records": 120
+    },
+    "records": 960
+  }
 }
