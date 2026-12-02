@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contributions"
+  ],
+  "properties": {
+    "contributions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "claim",
+          "evidence"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "concept",
+              "property",
+              "relationship",
+              "constraint",
+              "behavior",
+              "precondition",
+              "outcome",
+              "transition",
+              "exception",
+              "actor",
+              "driver",
+              "ordering",
+              "uncertainty"
+            ]
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

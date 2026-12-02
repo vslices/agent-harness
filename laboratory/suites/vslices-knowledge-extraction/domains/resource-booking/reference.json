@@ -1,0 +1,101 @@
+[
+  {
+    "id": "K01",
+    "kind": "concept",
+    "meaning": "A booking identifies a resource and a time interval.",
+    "evidence": {
+      "narrative": "When we book something, we note which resource and the time interval.",
+      "specification": "A booking identifies a resource and a time interval."
+    }
+  },
+  {
+    "id": "K02",
+    "kind": "constraint",
+    "meaning": "A booking end time must be strictly later than its start time.",
+    "evidence": {
+      "narrative": "A booking must finish after it begins; zero-length bookings are not allowed.",
+      "specification": "A booking end time must be strictly later than its start time."
+    }
+  },
+  {
+    "id": "K03",
+    "kind": "constraint",
+    "meaning": "Booking intervals include their start and exclude their end.",
+    "evidence": {
+      "narrative": "We count the start as occupied time but not the exact end instant.",
+      "specification": "Booking intervals include their start and exclude their end."
+    }
+  },
+  {
+    "id": "K04",
+    "kind": "constraint",
+    "meaning": "Confirmed bookings for the same resource must not overlap.",
+    "evidence": {
+      "narrative": "We never allow two confirmed reservations to overlap for the same resource.",
+      "specification": "Confirmed bookings for the same resource must not overlap."
+    }
+  },
+  {
+    "id": "K05",
+    "kind": "exception",
+    "meaning": "Bookings for different resources may overlap.",
+    "evidence": {
+      "narrative": "It's fine if reservations for different resources happen at the same time.",
+      "specification": "Bookings for different resources may overlap."
+    }
+  },
+  {
+    "id": "K06",
+    "kind": "precondition",
+    "meaning": "A resource must be enabled before a booking can be confirmed.",
+    "evidence": {
+      "narrative": "We can only confirm a reservation for a resource that's enabled.",
+      "specification": "A resource must be enabled before a booking can be confirmed."
+    }
+  },
+  {
+    "id": "K07",
+    "kind": "transition",
+    "meaning": "A pending booking can become confirmed or cancelled.",
+    "evidence": {
+      "narrative": "A pending booking can go either to confirmed or to cancelled.",
+      "specification": "A pending booking can become confirmed or cancelled."
+    }
+  },
+  {
+    "id": "K08",
+    "kind": "outcome",
+    "meaning": "Cancelling a confirmed booking frees its interval.",
+    "evidence": {
+      "narrative": "If a confirmed reservation is cancelled, its time becomes free again.",
+      "specification": "Cancelling a confirmed booking frees its interval."
+    }
+  },
+  {
+    "id": "K09",
+    "kind": "actor",
+    "meaning": "Only the booking owner or a scheduler may cancel a booking.",
+    "evidence": {
+      "narrative": "A booking can be cancelled by its owner or by a scheduler, and nobody else.",
+      "specification": "Only the booking owner or a scheduler may cancel a booking."
+    }
+  },
+  {
+    "id": "K10",
+    "kind": "constraint",
+    "meaning": "A booking may be extended only if its new interval does not conflict with another confirmed booking for that resource.",
+    "evidence": {
+      "narrative": "We only extend a booking if the new interval won't overlap another confirmed booking for that resource.",
+      "specification": "A booking may be extended only if its new interval does not conflict with another confirmed booking for that resource."
+    }
+  },
+  {
+    "id": "K11",
+    "kind": "driver",
+    "meaning": "Conflict prevention avoids double allocation of resources.",
+    "evidence": {
+      "narrative": "We check overlaps to make sure we don't promise the same resource twice.",
+      "specification": "Conflict prevention avoids double allocation of resources."
+    }
+  }
+]

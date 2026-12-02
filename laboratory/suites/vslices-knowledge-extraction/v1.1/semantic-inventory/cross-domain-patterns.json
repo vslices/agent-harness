@@ -1,0 +1,43 @@
+[
+  {
+    "pattern": "allocation-reservation-release",
+    "units": [
+      "v1:payment-request:K04",
+      "v1:payment-request:K07",
+      "v1:payment-request:K09",
+      "v1:manufacturing:K05",
+      "v1:manufacturing:K06",
+      "v1:manufacturing:K10",
+      "v1:resource-booking:K04",
+      "v1:resource-booking:K08"
+    ],
+    "note": "Structural analogy only: money and components are quantitative resources; booking intervals have different overlap semantics.",
+    "status": "proposed-analogy-not-equivalence"
+  },
+  {
+    "pattern": "eligibility-with-exception",
+    "units": [
+      "v1:insurance-claims:K02",
+      "v1:insurance-claims:K06",
+      "v1:resource-booking:K04",
+      "v1:resource-booking:K05",
+      "v1:clinical-referral:K08",
+      "v1:clinical-referral:K09"
+    ],
+    "note": "Distinct examples of constraints whose scope is qualified. No universal common rule asserted.",
+    "status": "proposed-analogy-not-equivalence"
+  },
+  {
+    "pattern": "authority-and-state",
+    "units": [
+      "v1:payment-request:K05",
+      "v1:payment-request:K06",
+      "v1:access-management:K07",
+      "v1:access-management:K08",
+      "v1:clinical-referral:K04",
+      "v1:clinical-referral:K05"
+    ],
+    "note": "Actor and lifecycle preconditions as a transferable capability hypothesis; not equivalent rules.",
+    "status": "proposed-analogy-not-equivalence"
+  }
+]

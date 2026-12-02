@@ -1,0 +1,101 @@
+[
+  {
+    "id": "K01",
+    "kind": "concept",
+    "meaning": "A production order identifies a product and planned quantity.",
+    "evidence": {
+      "narrative": "Every production order says what product we're making and how much we plan to make.",
+      "specification": "A production order identifies a product and planned quantity."
+    }
+  },
+  {
+    "id": "K02",
+    "kind": "constraint",
+    "meaning": "Planned production quantity must be a positive integer.",
+    "evidence": {
+      "narrative": "We only plan whole-unit production quantities of at least one.",
+      "specification": "Planned production quantity must be a positive integer."
+    }
+  },
+  {
+    "id": "K03",
+    "kind": "relationship",
+    "meaning": "A bill of materials lists component quantities per finished unit.",
+    "evidence": {
+      "narrative": "The bill of materials tells us how many of each component go into one finished unit.",
+      "specification": "A bill of materials lists component quantities per finished unit."
+    }
+  },
+  {
+    "id": "K04",
+    "kind": "constraint",
+    "meaning": "Every listed component quantity must be positive.",
+    "evidence": {
+      "narrative": "We don't list a component with zero or negative quantity in a bill of materials.",
+      "specification": "Every listed component quantity must be positive."
+    }
+  },
+  {
+    "id": "K05",
+    "kind": "behavior",
+    "meaning": "Releasing a production order reserves planned quantity multiplied by each component quantity.",
+    "evidence": {
+      "narrative": "When we release an order, we reserve each component's per-unit quantity times the number of units planned.",
+      "specification": "Releasing a production order reserves planned quantity multiplied by each component quantity."
+    }
+  },
+  {
+    "id": "K06",
+    "kind": "precondition",
+    "meaning": "Release requires sufficient available stock for every component.",
+    "evidence": {
+      "narrative": "We only release an order if there's enough available stock for every required component.",
+      "specification": "Release requires sufficient available stock for every component."
+    }
+  },
+  {
+    "id": "K07",
+    "kind": "transition",
+    "meaning": "A draft production order may become released.",
+    "evidence": {
+      "narrative": "We can release a production order that's in draft.",
+      "specification": "A draft production order may become released."
+    }
+  },
+  {
+    "id": "K08",
+    "kind": "constraint",
+    "meaning": "A completed quantity cannot exceed the planned quantity.",
+    "evidence": {
+      "narrative": "We never record completed units above the planned number.",
+      "specification": "A completed quantity cannot exceed the planned quantity."
+    }
+  },
+  {
+    "id": "K09",
+    "kind": "outcome",
+    "meaning": "Completing a released order consumes reserved components and adds finished stock.",
+    "evidence": {
+      "narrative": "When we complete a released order, its reserved components are consumed and the finished goods enter stock.",
+      "specification": "Completing a released order consumes reserved components and adds finished stock."
+    }
+  },
+  {
+    "id": "K10",
+    "kind": "exception",
+    "meaning": "Cancelling a released order before consumption releases reservations without producing finished stock.",
+    "evidence": {
+      "narrative": "If we cancel after release but before consuming anything, we free the reservations and don't add finished goods.",
+      "specification": "Cancelling a released order before consumption releases reservations without producing finished stock."
+    }
+  },
+  {
+    "id": "K11",
+    "kind": "driver",
+    "meaning": "Component reservation prevents promising the same stock to multiple orders.",
+    "evidence": {
+      "narrative": "We reserve components so we don't promise the same stock to several orders.",
+      "specification": "Component reservation prevents promising the same stock to multiple orders."
+    }
+  }
+]

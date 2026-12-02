@@ -1,0 +1,30 @@
+{
+  "exact_claim_collisions": [],
+  "method": "Same-language Spanish V1.1.1 claims, within domain, accent folded token Jaccard >=.35 and >=2 shared content tokens; heuristic does not assess semantic equality.",
+  "candidates": [
+    {
+      "from": "v11:v1.1-community-campaign-009:0",
+      "to": "v11:v1.1-community-campaign-012:0",
+      "score": 0.5,
+      "shared_tokens": [
+        "rango",
+        "300",
+        "000"
+      ],
+      "same_scope": true,
+      "status": "lexical-review-candidate-not-equivalence"
+    },
+    {
+      "from": "v11:v1.1-clinical-referral-019:0",
+      "to": "v11:v1.1-clinical-referral-055:0",
+      "score": 0.375,
+      "shared_tokens": [
+        "origen",
+        "registran",
+        "separadamente"
+      ],
+      "same_scope": false,
+      "status": "lexical-review-candidate-not-equivalence"
+    }
+  ]
+}

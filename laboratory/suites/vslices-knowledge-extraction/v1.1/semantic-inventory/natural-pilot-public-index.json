@@ -1,0 +1,1195 @@
+{
+  "format": "natural-pilot-index-v1",
+  "status": "single-review-candidate",
+  "rights_cleared": false,
+  "offsets": "zero-based end-exclusive Unicode code points in NFC whitespace-normalized extracted block",
+  "records": [
+    {
+      "sample_id": "access-management:2",
+      "source_sha256": "f93f4b72bdb6f2ca7618bfe91b18ac7de870227108ec1e8f763d7c4c78af0155",
+      "normalized_text_sha256": "c2b3d98f24ff09608fac63936e90e54698cbfa6030c6d029320e5df2a1825350",
+      "locator": {
+        "page": 27,
+        "block": 8,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "dipres-sgdte",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:access-management:2:01",
+          "primary_subdomain": "access-management:05",
+          "kind": "constraint",
+          "evidence_offsets": [
+            0,
+            164
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "access-management:3",
+      "source_sha256": "7582fe840c37b233db515d1332dbf7fe9cdf9352dc0302b9583ead1c46ab2063",
+      "normalized_text_sha256": "e330357f648f058ac2635485cadae8f8c2ed8ee167acccb177018eed7d8ac3b5",
+      "locator": {
+        "page": 13,
+        "block": 10,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "isp-svi",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:access-management:3:01",
+          "primary_subdomain": "access-management:05",
+          "kind": "property",
+          "evidence_offsets": [
+            0,
+            150
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:access-management:3:02",
+          "primary_subdomain": "access-management:05",
+          "kind": "constraint",
+          "evidence_offsets": [
+            0,
+            220
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "access-management:5",
+      "source_sha256": "f93f4b72bdb6f2ca7618bfe91b18ac7de870227108ec1e8f763d7c4c78af0155",
+      "normalized_text_sha256": "dec37e5f26efc240290fcd309bfbc828e05b9ef06aff232882065df865f93406",
+      "locator": {
+        "page": 28,
+        "block": 10,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "dipres-sgdte",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:access-management:5:01",
+          "primary_subdomain": "access-management:02",
+          "kind": "outcome",
+          "evidence_offsets": [
+            0,
+            129
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:access-management:5:02",
+          "primary_subdomain": "access-management:02",
+          "kind": "behavior",
+          "evidence_offsets": [
+            131,
+            317
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "access-management:6",
+      "source_sha256": "7582fe840c37b233db515d1332dbf7fe9cdf9352dc0302b9583ead1c46ab2063",
+      "normalized_text_sha256": "6d351aa0bfddefc0d412d01c252210a845b67e144d64f5a60398be28b88a42ab",
+      "locator": {
+        "page": 5,
+        "block": 3,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "isp-svi",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:access-management:6:01",
+          "primary_subdomain": "access-management:04",
+          "kind": "actor",
+          "evidence_offsets": [
+            0,
+            113
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:access-management:6:02",
+          "primary_subdomain": "access-management:06",
+          "kind": "constraint",
+          "evidence_offsets": [
+            0,
+            271
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "clinical-referral:1",
+      "source_sha256": "7b61872bf69bea522cf1b441a6011fc2e1e3664b907769df3bff6bfa717b1fe7",
+      "normalized_text_sha256": "911572d524e2d9c8bc78b122213c70050b6ccfda59f8ac081ec309fe4851c6c4",
+      "locator": {
+        "line": 124,
+        "representation": "acquisition-html-text"
+      },
+      "family": "bcn-ges",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:clinical-referral:1:01",
+          "primary_subdomain": "clinical-referral:06",
+          "kind": "behavior",
+          "evidence_offsets": [
+            0,
+            161
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "clinical-referral:3",
+      "source_sha256": "ae91cb55c5d487006bc9ecb93dc34096ea15b82e714a960535ca2edfe6dc823c",
+      "normalized_text_sha256": "aa328d020f906d361e4777ae43ea6108be88a69789262b4c0e09cbc604b68cfa",
+      "locator": {
+        "line": 56,
+        "representation": "acquisition-html-text"
+      },
+      "family": "suseso-derivacion",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:clinical-referral:3:01",
+          "primary_subdomain": "clinical-referral:02",
+          "kind": "actor",
+          "evidence_offsets": [
+            0,
+            195
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:clinical-referral:3:02",
+          "primary_subdomain": "clinical-referral:14",
+          "kind": "constraint",
+          "evidence_offsets": [
+            0,
+            314
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "clinical-referral:4",
+      "source_sha256": "7b61872bf69bea522cf1b441a6011fc2e1e3664b907769df3bff6bfa717b1fe7",
+      "normalized_text_sha256": "e5f583846f48e92b3de2930971bb30adddd43400640426463a24814b2be3b65d",
+      "locator": {
+        "line": 113,
+        "representation": "acquisition-html-text"
+      },
+      "family": "bcn-ges",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:clinical-referral:4:01",
+          "primary_subdomain": "clinical-referral:05",
+          "kind": "precondition",
+          "evidence_offsets": [
+            0,
+            178
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:clinical-referral:4:02",
+          "primary_subdomain": "clinical-referral:06",
+          "kind": "behavior",
+          "evidence_offsets": [
+            179,
+            269
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:clinical-referral:4:03",
+          "primary_subdomain": "clinical-referral:06",
+          "kind": "transition",
+          "evidence_offsets": [
+            179,
+            347
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "clinical-referral:5",
+      "source_sha256": "bf9c4ba3e1b20fedc97e3e263b2533663ec95bcbdb97cd8ce14809fde3bd48dc",
+      "normalized_text_sha256": "fd9949444af50d0ea29b203353df755db78d16de0afc14894e98d131665df726",
+      "locator": {
+        "page": 57,
+        "block": 3,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "minsal-red-2019",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:clinical-referral:5:01",
+          "primary_subdomain": "clinical-referral:11",
+          "kind": "concept",
+          "evidence_offsets": [
+            0,
+            249
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "clinical-referral:6",
+      "source_sha256": "ae91cb55c5d487006bc9ecb93dc34096ea15b82e714a960535ca2edfe6dc823c",
+      "normalized_text_sha256": "906fee2145aab59d8833a802115d91fe277df2b3ad67c3dc82d36c043e2be93c",
+      "locator": {
+        "line": 69,
+        "representation": "acquisition-html-text"
+      },
+      "family": "suseso-derivacion",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:clinical-referral:6:01",
+          "primary_subdomain": "clinical-referral:11",
+          "kind": "actor",
+          "evidence_offsets": [
+            0,
+            194
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "community-campaign:3",
+      "source_sha256": "2351011805aabb38db141c3ef81747cbaa547a514a467233a7d24bda1423e59d",
+      "normalized_text_sha256": "3bdef8057d3e9668e69252730a1ec17848eb20da7dfbfb95e2557ed192a77b62",
+      "locator": {
+        "page": 5,
+        "block": 4,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "quintero-fondeso",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:community-campaign:3:01",
+          "primary_subdomain": "community-campaign:02",
+          "kind": "precondition",
+          "evidence_offsets": [
+            0,
+            139
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "community-campaign:4",
+      "source_sha256": "f37cf3d6dc19c8ded18b9b4bb2d7aab9e82f03fe8693d2e5b5aa0f942faa75ee",
+      "normalized_text_sha256": "075415b42c4c8908e4e2e5da4a14eec61895a672677aeff99b082c64ec622d52",
+      "locator": {
+        "line": 174,
+        "representation": "acquisition-html-text"
+      },
+      "family": "santiago-fondos",
+      "projection_status": "requires-context",
+      "scope_context": {
+        "source_sha256": "f37cf3d6dc19c8ded18b9b4bb2d7aab9e82f03fe8693d2e5b5aa0f942faa75ee",
+        "locator": {
+          "line": 166,
+          "representation": "acquisition-html-text"
+        },
+        "normalized_text_sha256": "f6d9ef4a2e32e6e87fbae7ee3bf266c0171a86e18bb7fd3a4071997cd8c1ec69"
+      },
+      "units": [
+        {
+          "id": "nat-pilot:community-campaign:4:01",
+          "primary_subdomain": "community-campaign:02",
+          "kind": "property",
+          "evidence_offsets": [
+            0,
+            92
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:community-campaign:4:02",
+          "primary_subdomain": "community-campaign:02",
+          "kind": "constraint",
+          "evidence_offsets": [
+            93,
+            267
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "community-campaign:8",
+      "source_sha256": "f37cf3d6dc19c8ded18b9b4bb2d7aab9e82f03fe8693d2e5b5aa0f942faa75ee",
+      "normalized_text_sha256": "8eed8fad1d0ef85744c6f3a2a087db569e53bfbc32130bea0ebe829347e1016d",
+      "locator": {
+        "line": 170,
+        "representation": "acquisition-html-text"
+      },
+      "family": "santiago-fondos",
+      "projection_status": "requires-context",
+      "scope_context": {
+        "source_sha256": "f37cf3d6dc19c8ded18b9b4bb2d7aab9e82f03fe8693d2e5b5aa0f942faa75ee",
+        "locator": {
+          "line": 166,
+          "representation": "acquisition-html-text"
+        },
+        "normalized_text_sha256": "f6d9ef4a2e32e6e87fbae7ee3bf266c0171a86e18bb7fd3a4071997cd8c1ec69"
+      },
+      "units": [
+        {
+          "id": "nat-pilot:community-campaign:8:01",
+          "primary_subdomain": "community-campaign:02",
+          "kind": "precondition",
+          "evidence_offsets": [
+            0,
+            46
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:community-campaign:8:02",
+          "primary_subdomain": "community-campaign:02",
+          "kind": "exception",
+          "evidence_offsets": [
+            0,
+            249
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "insurance-claims:1",
+      "source_sha256": "40a7c9147ac25f5adfb0504844cd2827fd7033bf07506c8824352b15c2b4776d",
+      "normalized_text_sha256": "dac169287b93bcff6828070958fe1a56680692842b7b0dd42eefa6207dcf91bf",
+      "locator": {
+        "page": 1,
+        "block": 17,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "bci",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:insurance-claims:1:01",
+          "primary_subdomain": "insurance-claims:10",
+          "kind": "constraint",
+          "evidence_offsets": [
+            0,
+            120
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:insurance-claims:1:02",
+          "primary_subdomain": "insurance-claims:10",
+          "kind": "constraint",
+          "evidence_offsets": [
+            0,
+            182
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "insurance-claims:2",
+      "source_sha256": "a825d7edd0efc257241ccf5a627b89284f88827af9ee92b99560bf467fea304c",
+      "normalized_text_sha256": "ddaf195c0df203855e0103b2bc904c6e4b49128de56dd3fa771f50877062ca70",
+      "locator": {
+        "line": 55,
+        "representation": "acquisition-html-text"
+      },
+      "family": "cmf-d1055",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:insurance-claims:2:01",
+          "primary_subdomain": "insurance-claims:10",
+          "kind": "constraint",
+          "evidence_offsets": [
+            0,
+            132
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:insurance-claims:2:02",
+          "primary_subdomain": "insurance-claims:10",
+          "kind": "exception",
+          "evidence_offsets": [
+            133,
+            250
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "insurance-claims:3",
+      "source_sha256": "40a7c9147ac25f5adfb0504844cd2827fd7033bf07506c8824352b15c2b4776d",
+      "normalized_text_sha256": "5c15c8d6dd19ce8b9c1bf9b935c965d2de9a06d8790a8b99a9e267d1c233f358",
+      "locator": {
+        "page": 1,
+        "block": 14,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "bci",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:insurance-claims:3:01",
+          "primary_subdomain": "insurance-claims:12",
+          "kind": "constraint",
+          "evidence_offsets": [
+            0,
+            85
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "insurance-claims:4",
+      "source_sha256": "67dbddfe0633974f9c212105e436c96bd501b662f4dbbf9a4ea5c7bfdcb8320a",
+      "normalized_text_sha256": "2615ed767f2482b20f26e37817108fe5e70530ae637f067d43a744a4ddc43e3f",
+      "locator": {
+        "line": 232,
+        "representation": "acquisition-html-text"
+      },
+      "family": "cmf-d1055",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:insurance-claims:4:01",
+          "primary_subdomain": "insurance-claims:02",
+          "kind": "behavior",
+          "evidence_offsets": [
+            0,
+            163
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "insurance-claims:5",
+      "source_sha256": "40a7c9147ac25f5adfb0504844cd2827fd7033bf07506c8824352b15c2b4776d",
+      "normalized_text_sha256": "ca46abae488300c06c2be83ad377639a170b41e0c9efe90b66773b9a629f4b11",
+      "locator": {
+        "page": 1,
+        "block": 15,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "bci",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:insurance-claims:5:01",
+          "primary_subdomain": "insurance-claims:13",
+          "kind": "behavior",
+          "evidence_offsets": [
+            0,
+            147
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "insurance-claims:7",
+      "source_sha256": "40a7c9147ac25f5adfb0504844cd2827fd7033bf07506c8824352b15c2b4776d",
+      "normalized_text_sha256": "a3fb195f8fc442001b504c09f3824cac45f5dfe2938a57fb82617f581c6bd468",
+      "locator": {
+        "page": 1,
+        "block": 3,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "bci",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:insurance-claims:7:01",
+          "primary_subdomain": "insurance-claims:01",
+          "kind": "precondition",
+          "evidence_offsets": [
+            0,
+            139
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:insurance-claims:7:02",
+          "primary_subdomain": "insurance-claims:02",
+          "kind": "behavior",
+          "evidence_offsets": [
+            140,
+            258
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:insurance-claims:7:03",
+          "primary_subdomain": "insurance-claims:04",
+          "kind": "property",
+          "evidence_offsets": [
+            259,
+            491
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "manufacturing:1",
+      "source_sha256": "f14c4ed2db4c70523e837614e1974f3814147e8b894ffcf0478502400b2f8c78",
+      "normalized_text_sha256": "07cf52116eae8ac7c92b83cfa5819320fb83c941863a7cc6b58e5397774085d4",
+      "locator": {
+        "page": 9,
+        "block": 8,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "achipia",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:manufacturing:1:01",
+          "primary_subdomain": "manufacturing:16",
+          "kind": "exception",
+          "evidence_offsets": [
+            0,
+            359
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "manufacturing:2",
+      "source_sha256": "f14c4ed2db4c70523e837614e1974f3814147e8b894ffcf0478502400b2f8c78",
+      "normalized_text_sha256": "057125d64a762697b159ac5b779220bd235ff9bfeb2d2f7e157a9de310868ab9",
+      "locator": {
+        "page": 42,
+        "block": 5,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "achipia",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:manufacturing:2:01",
+          "primary_subdomain": "manufacturing:16",
+          "kind": "constraint",
+          "evidence_offsets": [
+            0,
+            141
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:manufacturing:2:02",
+          "primary_subdomain": "manufacturing:10",
+          "kind": "actor",
+          "evidence_offsets": [
+            142,
+            379
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:manufacturing:2:03",
+          "primary_subdomain": "manufacturing:10",
+          "kind": "behavior",
+          "evidence_offsets": [
+            142,
+            535
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "manufacturing:3",
+      "source_sha256": "f14c4ed2db4c70523e837614e1974f3814147e8b894ffcf0478502400b2f8c78",
+      "normalized_text_sha256": "660a2a5df8fbd80874061ebd8bbf340e1786dadc2e5a53a24a0f371f307a743e",
+      "locator": {
+        "page": 39,
+        "block": 9,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "achipia",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:manufacturing:3:01",
+          "primary_subdomain": "manufacturing:06",
+          "kind": "constraint",
+          "evidence_offsets": [
+            16,
+            114
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:manufacturing:3:02",
+          "primary_subdomain": "manufacturing:06",
+          "kind": "constraint",
+          "evidence_offsets": [
+            16,
+            149
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:manufacturing:3:03",
+          "primary_subdomain": "manufacturing:06",
+          "kind": "behavior",
+          "evidence_offsets": [
+            150,
+            195
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:manufacturing:3:04",
+          "primary_subdomain": "manufacturing:06",
+          "kind": "constraint",
+          "evidence_offsets": [
+            196,
+            323
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "manufacturing:8",
+      "source_sha256": "f14c4ed2db4c70523e837614e1974f3814147e8b894ffcf0478502400b2f8c78",
+      "normalized_text_sha256": "cfebfb564874d7a05a19bf8c74938ecc1e846fd8cd60fc52202cda1ab4d5cb06",
+      "locator": {
+        "page": 49,
+        "block": 6,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "achipia",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:manufacturing:8:01",
+          "primary_subdomain": "manufacturing:10",
+          "kind": "behavior",
+          "evidence_offsets": [
+            0,
+            438
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "payment-request:1",
+      "source_sha256": "0e0c443783f259f3512ec90d4bee136cfd02e660bc8052abd2c5264e97fb5e26",
+      "normalized_text_sha256": "baead95e5f3567913a962a0f95df4c259eb413186da8c63a807e8ec34a3ed083",
+      "locator": {
+        "line": 7,
+        "representation": "acquisition-html-text"
+      },
+      "family": "chilecompra-pagos",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:payment-request:1:01",
+          "primary_subdomain": "payment-request:09",
+          "kind": "constraint",
+          "evidence_offsets": [
+            0,
+            218
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:payment-request:1:02",
+          "primary_subdomain": "payment-request:09",
+          "kind": "exception",
+          "evidence_offsets": [
+            219,
+            478
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "payment-request:4",
+      "source_sha256": "eafaff379837ca5511d59e7b6695e1143e3d3fb61130e84ef179f217c1d32d12",
+      "normalized_text_sha256": "d3a8c42758d81d412e9a330af72f7f444448408f7ab88c5d9a0d78b6c2d2737d",
+      "locator": {
+        "page": 93,
+        "block": 7,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "tta",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:payment-request:4:01",
+          "primary_subdomain": "payment-request:05",
+          "kind": "precondition",
+          "evidence_offsets": [
+            0,
+            153
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:payment-request:4:02",
+          "primary_subdomain": "payment-request:05",
+          "kind": "driver",
+          "evidence_offsets": [
+            0,
+            242
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "payment-request:5",
+      "source_sha256": "0e0c443783f259f3512ec90d4bee136cfd02e660bc8052abd2c5264e97fb5e26",
+      "normalized_text_sha256": "ce6b2d1638dbbf1845796a3d0e697f8df7148529a39eb14cfc55708ab20061eb",
+      "locator": {
+        "line": 8,
+        "representation": "acquisition-html-text"
+      },
+      "family": "chilecompra-pagos",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:payment-request:5:01",
+          "primary_subdomain": "payment-request:05",
+          "kind": "precondition",
+          "evidence_offsets": [
+            0,
+            108
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:payment-request:5:02",
+          "primary_subdomain": "payment-request:05",
+          "kind": "constraint",
+          "evidence_offsets": [
+            109,
+            206
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "payment-request:6",
+      "source_sha256": "f93f4b72bdb6f2ca7618bfe91b18ac7de870227108ec1e8f763d7c4c78af0155",
+      "normalized_text_sha256": "373e8f11ea6267bf38482b47e14f4a2d0336907f0983f91f8dd81e76812accbe",
+      "locator": {
+        "page": 63,
+        "block": 14,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "dipres-sgdte",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:payment-request:6:01",
+          "primary_subdomain": "payment-request:11",
+          "kind": "property",
+          "evidence_offsets": [
+            41,
+            84
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:payment-request:6:02",
+          "primary_subdomain": "payment-request:11",
+          "kind": "property",
+          "evidence_offsets": [
+            155,
+            224
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:payment-request:6:03",
+          "primary_subdomain": "payment-request:11",
+          "kind": "property",
+          "evidence_offsets": [
+            227,
+            297
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:payment-request:6:04",
+          "primary_subdomain": "payment-request:11",
+          "kind": "property",
+          "evidence_offsets": [
+            300,
+            378
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:payment-request:6:05",
+          "primary_subdomain": "payment-request:11",
+          "kind": "property",
+          "evidence_offsets": [
+            381,
+            428
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:payment-request:6:06",
+          "primary_subdomain": "payment-request:11",
+          "kind": "property",
+          "evidence_offsets": [
+            431,
+            554
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "payment-request:7",
+      "source_sha256": "be1d7e5b06642acaa58e67d62016b19d1cb47191f4b16c782195ef685fa0064c",
+      "normalized_text_sha256": "214a750242e1e6697d1bbebe7920b14f1a2cc995b83af2eb9c16146cfe0f23be",
+      "locator": {
+        "page": 53,
+        "block": 12,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "tgr",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:payment-request:7:01",
+          "primary_subdomain": "payment-request:05",
+          "kind": "behavior",
+          "evidence_offsets": [
+            29,
+            197
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:payment-request:7:02",
+          "primary_subdomain": "payment-request:10",
+          "kind": "behavior",
+          "evidence_offsets": [
+            29,
+            387
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "recycling-inventory:1",
+      "source_sha256": "a36b4876398a3ae55741b28c9f3abdd1203fd0241c5669ab43ce2962fd98c1a5",
+      "normalized_text_sha256": "e4d6391c59c8e7fbf1732de73bbafb165fc0b42efee2aaba6de203da330bf52b",
+      "locator": {
+        "page": 109,
+        "block": 5,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "cempre",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:recycling-inventory:1:01",
+          "primary_subdomain": "recycling-inventory:10",
+          "kind": "actor",
+          "evidence_offsets": [
+            0,
+            128
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "recycling-inventory:5",
+      "source_sha256": "a36b4876398a3ae55741b28c9f3abdd1203fd0241c5669ab43ce2962fd98c1a5",
+      "normalized_text_sha256": "7d6b2ea8d5ac096fadf48240f7d65a5392c96c9ef9b70d96d8d4fb5d4156f070",
+      "locator": {
+        "page": 23,
+        "block": 7,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "cempre",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:recycling-inventory:5:01",
+          "primary_subdomain": "recycling-inventory:02",
+          "kind": "behavior",
+          "evidence_offsets": [
+            22,
+            165
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:recycling-inventory:5:02",
+          "primary_subdomain": "recycling-inventory:02",
+          "kind": "property",
+          "evidence_offsets": [
+            335,
+            530
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "recycling-inventory:6",
+      "source_sha256": "c23d55ee1ee097dc8b02494ea349fc410f5732dc8944934124413fc03fd89986",
+      "normalized_text_sha256": "4b9ee69639666a9aaf6ce822d5a99b0d8775c278bbcebbe8dea1e731c5b332b6",
+      "locator": {
+        "page": 362,
+        "block": 8,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "mma-pilotos",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:recycling-inventory:6:01",
+          "primary_subdomain": "recycling-inventory:05",
+          "kind": "behavior",
+          "evidence_offsets": [
+            0,
+            216
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:recycling-inventory:6:02",
+          "primary_subdomain": "recycling-inventory:09",
+          "kind": "property",
+          "evidence_offsets": [
+            0,
+            282
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "recycling-inventory:7",
+      "source_sha256": "a36b4876398a3ae55741b28c9f3abdd1203fd0241c5669ab43ce2962fd98c1a5",
+      "normalized_text_sha256": "777c0def06bb9d9fa706086697ed6070b07a6a12cfa749b34c7d4e5af11bd974",
+      "locator": {
+        "page": 131,
+        "block": 4,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "cempre",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:recycling-inventory:7:01",
+          "primary_subdomain": "recycling-inventory:07",
+          "kind": "constraint",
+          "evidence_offsets": [
+            0,
+            171
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "resource-booking:2",
+      "source_sha256": "fe2168cb5af83eca6d3c09af5d5c5af34c5a04921c5e5025168aba6844a31f4a",
+      "normalized_text_sha256": "8284882077f7624b605c5877915a61f812ce6ccaf380a722d4a0ab1263421a54",
+      "locator": {
+        "page": 3,
+        "block": 3,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "uahc",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:resource-booking:2:01",
+          "primary_subdomain": "resource-booking:02",
+          "kind": "precondition",
+          "evidence_offsets": [
+            0,
+            229
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "resource-booking:4",
+      "source_sha256": "40cc6fac433f65e2fa44bd55fa5b4f8db04fe1a1ed3f10391c43a33d4226e563",
+      "normalized_text_sha256": "40e30ec614caeb1caad966adb785506005489106332cd8e2e6411b537f20e6b4",
+      "locator": {
+        "line": 38,
+        "representation": "acquisition-html-text"
+      },
+      "family": "uchile",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:resource-booking:4:01",
+          "primary_subdomain": "resource-booking:01",
+          "kind": "property",
+          "evidence_offsets": [
+            0,
+            231
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:resource-booking:4:02",
+          "primary_subdomain": "resource-booking:04",
+          "kind": "constraint",
+          "evidence_offsets": [
+            0,
+            372
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:resource-booking:4:03",
+          "primary_subdomain": "resource-booking:01",
+          "kind": "property",
+          "evidence_offsets": [
+            373,
+            515
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "resource-booking:5",
+      "source_sha256": "69237ae6264d96854fd15cae304e5f5ee2d7426b28cdc2acd82df2676c4d9128",
+      "normalized_text_sha256": "32b28e01a0425a600c3c606b0cf7fb8fe7d3bedf38e62be2af884741203442ed",
+      "locator": {
+        "page": 15,
+        "block": 8,
+        "representation": "pymupdf-text-block"
+      },
+      "family": "ucm",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:resource-booking:5:01",
+          "primary_subdomain": "resource-booking:11",
+          "kind": "actor",
+          "evidence_offsets": [
+            0,
+            104
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    },
+    {
+      "sample_id": "resource-booking:6",
+      "source_sha256": "f35502fb6880d4992fe591e2d0cb3922c61033b75d1fed4bd48942ffebff62d8",
+      "normalized_text_sha256": "70b17e9e682c42d4b78247a8fd5169d2fc9ab8aaebd8e966ab0125b176dd41c5",
+      "locator": {
+        "line": 95,
+        "representation": "acquisition-html-text"
+      },
+      "family": "udd",
+      "projection_status": "candidate",
+      "scope_context": null,
+      "units": [
+        {
+          "id": "nat-pilot:resource-booking:6:01",
+          "primary_subdomain": "resource-booking:08",
+          "kind": "constraint",
+          "evidence_offsets": [
+            0,
+            63
+          ],
+          "status": "single-review-candidate"
+        },
+        {
+          "id": "nat-pilot:resource-booking:6:02",
+          "primary_subdomain": "resource-booking:08",
+          "kind": "constraint",
+          "evidence_offsets": [
+            0,
+            101
+          ],
+          "status": "single-review-candidate"
+        }
+      ]
+    }
+  ]
+}

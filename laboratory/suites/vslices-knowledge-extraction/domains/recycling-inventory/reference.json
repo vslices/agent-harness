@@ -1,0 +1,101 @@
+[
+  {
+    "id": "K01",
+    "kind": "concept",
+    "meaning": "A material batch has a unique batch identifier.",
+    "evidence": {
+      "narrative": "Every batch of material we receive gets its own unique identifier.",
+      "specification": "A material batch has a unique batch identifier."
+    }
+  },
+  {
+    "id": "K02",
+    "kind": "property",
+    "meaning": "A weighment records gross mass and tare mass in kilograms.",
+    "evidence": {
+      "narrative": "At the scale we record the gross weight and tare, both in kilograms.",
+      "specification": "A weighment records gross mass and tare mass in kilograms."
+    }
+  },
+  {
+    "id": "K03",
+    "kind": "constraint",
+    "meaning": "Gross mass must be at least tare mass and tare mass must be nonnegative.",
+    "evidence": {
+      "narrative": "The gross reading can never be below the tare, and the tare can't be negative.",
+      "specification": "Gross mass must be at least tare mass and tare mass must be nonnegative."
+    }
+  },
+  {
+    "id": "K04",
+    "kind": "outcome",
+    "meaning": "Net mass equals gross mass minus tare mass.",
+    "evidence": {
+      "narrative": "We work out the net weight by subtracting tare from gross.",
+      "specification": "Net mass equals gross mass minus tare mass."
+    }
+  },
+  {
+    "id": "K05",
+    "kind": "relationship",
+    "meaning": "A batch may have multiple weighments.",
+    "evidence": {
+      "narrative": "Sometimes we weigh the same batch several times; we keep those readings with the batch.",
+      "specification": "A batch may have multiple weighments."
+    }
+  },
+  {
+    "id": "K06",
+    "kind": "constraint",
+    "meaning": "Only one weighment per batch may be designated final.",
+    "evidence": {
+      "narrative": "We may record several readings, but only one reading for a batch can be marked final.",
+      "specification": "Only one weighment per batch may be designated final."
+    }
+  },
+  {
+    "id": "K07",
+    "kind": "actor",
+    "meaning": "A scale operator confirms the final weighment.",
+    "evidence": {
+      "narrative": "It's the scale operator who confirms which reading is final.",
+      "specification": "A scale operator confirms the final weighment."
+    }
+  },
+  {
+    "id": "K08",
+    "kind": "precondition",
+    "meaning": "A batch cannot enter available stock before a final weighment is confirmed.",
+    "evidence": {
+      "narrative": "We don't put a batch into available stock until its final weight has been confirmed.",
+      "specification": "A batch cannot enter available stock before a final weighment is confirmed."
+    }
+  },
+  {
+    "id": "K09",
+    "kind": "behavior",
+    "meaning": "Splitting a batch creates child batches linked to the parent batch.",
+    "evidence": {
+      "narrative": "When we split material, the new batches retain a link to the original batch.",
+      "specification": "Splitting a batch creates child batches linked to the parent batch."
+    }
+  },
+  {
+    "id": "K10",
+    "kind": "constraint",
+    "meaning": "The sum of child net masses must equal the split parent net mass.",
+    "evidence": {
+      "narrative": "When we split a batch, the children's net weights together must equal the parent's net weight.",
+      "specification": "The sum of child net masses must equal the split parent net mass."
+    }
+  },
+  {
+    "id": "K11",
+    "kind": "driver",
+    "meaning": "Batch lineage allows tracing material back to its source.",
+    "evidence": {
+      "narrative": "We keep the parent-child links so we can trace material back to where it came from.",
+      "specification": "Batch lineage allows tracing material back to its source."
+    }
+  }
+]

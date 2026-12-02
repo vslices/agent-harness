@@ -1,0 +1,101 @@
+[
+  {
+    "id": "K01",
+    "kind": "concept",
+    "meaning": "A referral identifies a patient and a requested specialty.",
+    "evidence": {
+      "narrative": "For each referral we record the patient and the specialty they're being referred to.",
+      "specification": "A referral identifies a patient and a requested specialty."
+    }
+  },
+  {
+    "id": "K02",
+    "kind": "property",
+    "meaning": "A referral priority is routine, urgent or emergency.",
+    "evidence": {
+      "narrative": "We use exactly three priority labels for referrals: routine, urgent and emergency.",
+      "specification": "A referral priority is routine, urgent or emergency."
+    }
+  },
+  {
+    "id": "K03",
+    "kind": "constraint",
+    "meaning": "A referral must contain a nonempty clinical reason.",
+    "evidence": {
+      "narrative": "Every referral has to contain a clinical reason, and it can't be blank.",
+      "specification": "A referral must contain a nonempty clinical reason."
+    }
+  },
+  {
+    "id": "K04",
+    "kind": "actor",
+    "meaning": "Only an authorized clinician may submit a referral.",
+    "evidence": {
+      "narrative": "Only an authorized clinician submits referrals.",
+      "specification": "Only an authorized clinician may submit a referral."
+    }
+  },
+  {
+    "id": "K05",
+    "kind": "precondition",
+    "meaning": "A referral must be submitted before a coordinator can accept it.",
+    "evidence": {
+      "narrative": "The coordinator can accept a referral only after it has been submitted.",
+      "specification": "A referral must be submitted before a coordinator can accept it."
+    }
+  },
+  {
+    "id": "K06",
+    "kind": "transition",
+    "meaning": "A submitted referral may become accepted or returned.",
+    "evidence": {
+      "narrative": "Once submitted, a referral can be accepted or sent back.",
+      "specification": "A submitted referral may become accepted or returned."
+    }
+  },
+  {
+    "id": "K07",
+    "kind": "constraint",
+    "meaning": "Returning a referral requires a nonempty explanation.",
+    "evidence": {
+      "narrative": "When we send a referral back, we must write a reason that isn't blank.",
+      "specification": "Returning a referral requires a nonempty explanation."
+    }
+  },
+  {
+    "id": "K08",
+    "kind": "ordering",
+    "meaning": "The referral queue orders higher priority first, then earlier submission time.",
+    "evidence": {
+      "narrative": "In the queue we put higher-priority referrals first, and within a priority we put earlier submissions first.",
+      "specification": "The referral queue orders higher priority first, then earlier submission time."
+    }
+  },
+  {
+    "id": "K09",
+    "kind": "exception",
+    "meaning": "An emergency referral bypasses the routine scheduling queue.",
+    "evidence": {
+      "narrative": "An emergency referral goes straight past the routine scheduling queue.",
+      "specification": "An emergency referral bypasses the routine scheduling queue."
+    }
+  },
+  {
+    "id": "K10",
+    "kind": "outcome",
+    "meaning": "Scheduling an accepted referral records an appointment time.",
+    "evidence": {
+      "narrative": "When we schedule an accepted referral, we record the appointment time.",
+      "specification": "Scheduling an accepted referral records an appointment time."
+    }
+  },
+  {
+    "id": "K11",
+    "kind": "driver",
+    "meaning": "Priority ordering is intended to address more urgent needs first.",
+    "evidence": {
+      "narrative": "We use priority ordering so that more urgent needs are addressed first.",
+      "specification": "Priority ordering is intended to address more urgent needs first."
+    }
+  }
+]

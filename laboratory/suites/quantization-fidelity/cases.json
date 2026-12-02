@@ -1,0 +1,82 @@
+[
+  {
+    "id": "Q01",
+    "prompt": "Complete with one word: A value greater than zero is",
+    "reference": " positive"
+  },
+  {
+    "id": "Q02",
+    "prompt": "Complete with one word: A collection with no elements is",
+    "reference": " empty"
+  },
+  {
+    "id": "Q03",
+    "prompt": "Answer only Yes or No: Is zero strictly greater than zero?",
+    "reference": "No"
+  },
+  {
+    "id": "Q04",
+    "prompt": "Answer only Yes or No: Can two distinct participants share the same unique identifier?",
+    "reference": "No"
+  },
+  {
+    "id": "Q05",
+    "prompt": "Answer with one label: A value must be greater than zero. Labels: Required, NumericRange, Uniqueness.",
+    "reference": "NumericRange"
+  },
+  {
+    "id": "Q06",
+    "prompt": "Answer with one label: A booking may be cancelled only while Pending. Labels: Ordering, StateRestriction, TemporalRelation.",
+    "reference": "StateRestriction"
+  },
+  {
+    "id": "Q07",
+    "prompt": "Answer only Yes or No: If an end date is optional, must every record have an end date?",
+    "reference": "No"
+  },
+  {
+    "id": "Q08",
+    "prompt": "Answer only Yes or No: If a supplied end date must be strictly later than the start date, can the two dates be equal?",
+    "reference": "No"
+  },
+  {
+    "id": "Q09",
+    "prompt": "Return only the integer: A capacity of 7 contains 4 registrations. How many places remain?",
+    "reference": "3"
+  },
+  {
+    "id": "Q10",
+    "prompt": "Return only the integer: Gross mass is 12 kg and tare is 5 kg. What is net mass in kg?",
+    "reference": "7"
+  },
+  {
+    "id": "Q11",
+    "prompt": "Return only JSON with key allowed and a boolean value: A request can be cancelled only while Draft. The request is Paid.",
+    "reference": "{\"allowed\":false}"
+  },
+  {
+    "id": "Q12",
+    "prompt": "Return only JSON with key minimum and an integer value: Capacity must be a positive integer.",
+    "reference": "{\"minimum\":1}"
+  },
+  {
+    "id": "Q13",
+    "prompt": "State the rule in one short sentence: A participant may register at most once per campaign.",
+    "reference": "A participant may register at most once per campaign."
+  },
+  {
+    "id": "Q14",
+    "prompt": "State the rule in one short sentence: A description may be omitted, but cannot be empty if supplied.",
+    "reference": "A description is optional but must be nonempty if supplied."
+  },
+  {
+    "id": "Q15",
+    "prompt": "Explain in one sentence why global uniqueness implies warehouse-local uniqueness.",
+    "reference": "Global uniqueness prohibits duplicates both within and across warehouses."
+  },
+  {
+    "id": "Q16",
+    "prompt": "Extract the conditions in one sentence: Register only if the campaign is active, has room, and the participant is not registered.",
+    "reference": "Registration requires an active campaign, available capacity, and no existing registration."
+  }
+]
