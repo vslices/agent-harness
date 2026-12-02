@@ -1,0 +1,15 @@
+{
+  "audit1_zip_sha256": "80a3ba69d921aba16d69742e4c44502c4a368f483b5c7368205525176265ea58",
+  "local_private_package": "v1.1.1-semantic-audit-003-private.zip",
+  "local_package_sha256": "23760b35d5b5ec973d81feab9e47268d4438af7172af9c89db0dce208ed16e56",
+  "files_sha256": {
+    "natural-pilot-records.jsonl": "575395c91c12980876bf46858c0514e73bc58bcf6b995fd9e4f4c5541b09b977",
+    "natural-pilot-units.jsonl": "5159b28a17afd5714f645922babae9874b3c7b500d69adac0fe5070a82cc192c",
+    "natural-pilot-relations.jsonl": "356a2ddd1d47c1d1cbaa729fb12c0c944c46d1b7f6974f41868b7152af2fcf57",
+    "natural-derived-correspondences.jsonl": "574fea0346c1595276c428c0459d2463d32c07afaaf31d8a3828c630b8b93a38",
+    "pilot-public-index.json": "fcd9199185bf2f096d7df0069ef5e0aa37cfb62ef0309f61e3886a90b4096543",
+    "pilot-summary.json": "dc8141e482d7f967e096ab9241525318201b3b232eb9e2a947c89f3f53fbcff9"
+  },
+  "rights": "pending; source excerpts not included in public repository",
+  "source_basis": "ba742a1e1710ef2854aaffa32dbf505932027d9a"
+}

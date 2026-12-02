@@ -20,5 +20,21 @@
   "confirmed_merges_across_scopes": 0,
   "source_correction_flags": 5,
   "natural_candidate_blocks": 805,
-  "natural_units_adjudicated": 0
+  "natural_units_adjudicated": 0,
+  "natural_pilot": {
+    "sample_blocks": 64,
+    "annotated_blocks": 35,
+    "annotated_contribution_instances": 66,
+    "subdomains": 33,
+    "document_families": 19,
+    "documents": 20,
+    "context_required_blocks": 2,
+    "context_required_contributions": 4,
+    "proposed_relations": 18,
+    "correspondence_links": 11,
+    "equivalence_supported_single_review": 2,
+    "rights_cleared": false,
+    "independently_adjudicated": 0,
+    "source_only_projection_not_verified_exhaustively": true
+  }
 }
