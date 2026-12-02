@@ -1,0 +1,2959 @@
+{
+  "basis_annotated": "b067f61c93b069b747b11dc68e5dc06bb42387dd",
+  "scope": "evaluation and discovery inventories separate; lexical candidates not contributions",
+  "independent_contributions": null,
+  "grade_definition": "S0 no annotated reference and no identified source signal in this scope; S1 identified, not adjudicated; S2-S5 not awarded by this inventory",
+  "domains": {
+    "community-campaign": [
+      {
+        "id": "community-campaign:01",
+        "code": "A",
+        "name": "Definición y planificación",
+        "v1": 4,
+        "synthetic": 1,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "concept": 1,
+          "constraint": 2,
+          "property": 1,
+          "relationship": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 1,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 1,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "community-campaign:02",
+        "code": "B",
+        "name": "Elegibilidad de organizaciones",
+        "v1": 0,
+        "synthetic": 0,
+        "derived": 4,
+        "natural": 0,
+        "kinds": {
+          "constraint": 3,
+          "exception": 1
+        },
+        "derived_families": [
+          "external-municipal",
+          "external-quintero"
+        ],
+        "annotated_v11": 4,
+        "discovery_families": 0,
+        "natural_candidate_primary": 3,
+        "natural_candidate_nonexclusive": 6,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "community-campaign:03",
+        "code": "C",
+        "name": "Postulación y admisibilidad",
+        "v1": 0,
+        "synthetic": 5,
+        "derived": 3,
+        "natural": 0,
+        "kinds": {
+          "precondition": 3,
+          "constraint": 1,
+          "exception": 2,
+          "transition": 1,
+          "behavior": 1
+        },
+        "derived_families": [
+          "external-municipal",
+          "external-quintero"
+        ],
+        "annotated_v11": 8,
+        "discovery_families": 0,
+        "natural_candidate_primary": 12,
+        "natural_candidate_nonexclusive": 22,
+        "candidate_primary_document_families": 3,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "community-campaign:04",
+        "code": "D",
+        "name": "Financiamiento y aportes",
+        "v1": 0,
+        "synthetic": 4,
+        "derived": 4,
+        "natural": 0,
+        "kinds": {
+          "constraint": 6,
+          "relationship": 1,
+          "exception": 1
+        },
+        "derived_families": [
+          "external-municipal",
+          "external-quintero"
+        ],
+        "annotated_v11": 8,
+        "discovery_families": 0,
+        "natural_candidate_primary": 8,
+        "natural_candidate_nonexclusive": 17,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "community-campaign:05",
+        "code": "E",
+        "name": "Evaluación y adjudicación",
+        "v1": 0,
+        "synthetic": 2,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "actor": 1,
+          "constraint": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 2,
+        "discovery_families": 0,
+        "natural_candidate_primary": 7,
+        "natural_candidate_nonexclusive": 11,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "community-campaign:06",
+        "code": "F",
+        "name": "Inscripción y participación",
+        "v1": 3,
+        "synthetic": 1,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "relationship": 1,
+          "constraint": 1,
+          "precondition": 1,
+          "uncertainty": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 1,
+        "discovery_families": 1,
+        "natural_candidate_primary": 8,
+        "natural_candidate_nonexclusive": 11,
+        "candidate_primary_document_families": 3,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "community-campaign:07",
+        "code": "G",
+        "name": "Capacidad y orden de inscripción",
+        "v1": 2,
+        "synthetic": 0,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "constraint": 1,
+          "driver": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 0,
+        "discovery_families": 1,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 0,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "unrepresented-v11-no-lexical-signal"
+      },
+      {
+        "id": "community-campaign:08",
+        "code": "H",
+        "name": "Ejecución y seguimiento",
+        "v1": 1,
+        "synthetic": 5,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "transition": 3,
+          "behavior": 1,
+          "outcome": 1,
+          "driver": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 5,
+        "discovery_families": 0,
+        "natural_candidate_primary": 6,
+        "natural_candidate_nonexclusive": 14,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "community-campaign:09",
+        "code": "I",
+        "name": "Rendición y cierre",
+        "v1": 0,
+        "synthetic": 5,
+        "derived": 1,
+        "natural": 0,
+        "kinds": {
+          "constraint": 2,
+          "exception": 1,
+          "outcome": 1,
+          "property": 2
+        },
+        "derived_families": [
+          "external-municipal"
+        ],
+        "annotated_v11": 6,
+        "discovery_families": 0,
+        "natural_candidate_primary": 1,
+        "natural_candidate_nonexclusive": 5,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "community-campaign:10",
+        "code": "J",
+        "name": "Suspensión y cancelación",
+        "v1": 1,
+        "synthetic": 1,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "transition": 2
+        },
+        "derived_families": [],
+        "annotated_v11": 1,
+        "discovery_families": 2,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 0,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-no-lexical-signal"
+      },
+      {
+        "id": "community-campaign:11",
+        "code": "K",
+        "name": "Logística y recursos",
+        "v1": 0,
+        "synthetic": 12,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "constraint": 3,
+          "ordering": 4,
+          "uncertainty": 1,
+          "driver": 1,
+          "precondition": 2,
+          "outcome": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 12,
+        "discovery_families": 1,
+        "natural_candidate_primary": 3,
+        "natural_candidate_nonexclusive": 8,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "community-campaign:12",
+        "code": "L",
+        "name": "Gobernanza y responsabilidades",
+        "v1": 0,
+        "synthetic": 8,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "relationship": 2,
+          "actor": 3,
+          "behavior": 1,
+          "constraint": 1,
+          "uncertainty": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 8,
+        "discovery_families": 1,
+        "natural_candidate_primary": 10,
+        "natural_candidate_nonexclusive": 14,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "community-campaign:13",
+        "code": "M",
+        "name": "Beneficiarios y distribución",
+        "v1": 0,
+        "synthetic": 4,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "property": 1,
+          "behavior": 1,
+          "driver": 1,
+          "constraint": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 4,
+        "discovery_families": 0,
+        "natural_candidate_primary": 3,
+        "natural_candidate_nonexclusive": 7,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      }
+    ],
+    "payment-request": [
+      {
+        "id": "payment-request:01",
+        "code": "A",
+        "name": "Creación de solicitudes",
+        "v1": 3,
+        "synthetic": 0,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "concept": 1,
+          "constraint": 1,
+          "relationship": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 0,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 0,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "unrepresented-v11-no-lexical-signal"
+      },
+      {
+        "id": "payment-request:02",
+        "code": "B",
+        "name": "Disponibilidad presupuestaria",
+        "v1": 1,
+        "synthetic": 1,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "constraint": 2
+        },
+        "derived_families": [],
+        "annotated_v11": 1,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 0,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-no-lexical-signal"
+      },
+      {
+        "id": "payment-request:03",
+        "code": "C",
+        "name": "Reserva y liberación de fondos",
+        "v1": 3,
+        "synthetic": 0,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "outcome": 2,
+          "driver": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 0,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 0,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "unrepresented-v11-no-lexical-signal"
+      },
+      {
+        "id": "payment-request:04",
+        "code": "D",
+        "name": "Documentación tributaria",
+        "v1": 0,
+        "synthetic": 2,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "constraint": 2
+        },
+        "derived_families": [],
+        "annotated_v11": 2,
+        "discovery_families": 0,
+        "natural_candidate_primary": 25,
+        "natural_candidate_nonexclusive": 66,
+        "candidate_primary_document_families": 3,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "payment-request:05",
+        "code": "E",
+        "name": "Recepción conforme",
+        "v1": 0,
+        "synthetic": 0,
+        "derived": 3,
+        "natural": 0,
+        "kinds": {
+          "precondition": 1,
+          "actor": 1,
+          "constraint": 1
+        },
+        "derived_families": [
+          "external-compras"
+        ],
+        "annotated_v11": 3,
+        "discovery_families": 0,
+        "natural_candidate_primary": 6,
+        "natural_candidate_nonexclusive": 17,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "payment-request:06",
+        "code": "F",
+        "name": "Validación de antecedentes",
+        "v1": 0,
+        "synthetic": 4,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "precondition": 1,
+          "exception": 2,
+          "constraint": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 4,
+        "discovery_families": 1,
+        "natural_candidate_primary": 5,
+        "natural_candidate_nonexclusive": 26,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "payment-request:07",
+        "code": "G",
+        "name": "Autorización y aprobación",
+        "v1": 2,
+        "synthetic": 0,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "actor": 1,
+          "precondition": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 0,
+        "discovery_families": 0,
+        "natural_candidate_primary": 1,
+        "natural_candidate_nonexclusive": 13,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "unrepresented-v11-source-signal"
+      },
+      {
+        "id": "payment-request:08",
+        "code": "H",
+        "name": "Devengo y contabilización",
+        "v1": 0,
+        "synthetic": 3,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "outcome": 1,
+          "ordering": 1,
+          "behavior": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 3,
+        "discovery_families": 0,
+        "natural_candidate_primary": 8,
+        "natural_candidate_nonexclusive": 25,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "payment-request:09",
+        "code": "I",
+        "name": "Ejecución de pagos",
+        "v1": 0,
+        "synthetic": 6,
+        "derived": 2,
+        "natural": 0,
+        "kinds": {
+          "constraint": 2,
+          "exception": 1,
+          "ordering": 1,
+          "property": 2,
+          "relationship": 1,
+          "actor": 1
+        },
+        "derived_families": [
+          "external-compras"
+        ],
+        "annotated_v11": 8,
+        "discovery_families": 2,
+        "natural_candidate_primary": 2,
+        "natural_candidate_nonexclusive": 24,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "payment-request:10",
+        "code": "J",
+        "name": "Rechazo, rectificación y reversión",
+        "v1": 2,
+        "synthetic": 4,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "transition": 3,
+          "exception": 1,
+          "behavior": 2
+        },
+        "derived_families": [],
+        "annotated_v11": 4,
+        "discovery_families": 0,
+        "natural_candidate_primary": 11,
+        "natural_candidate_nonexclusive": 17,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "payment-request:11",
+        "code": "K",
+        "name": "Conciliación y trazabilidad",
+        "v1": 0,
+        "synthetic": 8,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "relationship": 1,
+          "driver": 4,
+          "exception": 1,
+          "behavior": 1,
+          "ordering": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 8,
+        "discovery_families": 1,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 4,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "payment-request:12",
+        "code": "L",
+        "name": "Garantías, anticipos y retenciones",
+        "v1": 0,
+        "synthetic": 10,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "uncertainty": 2,
+          "precondition": 1,
+          "ordering": 1,
+          "transition": 2,
+          "actor": 1,
+          "outcome": 1,
+          "exception": 1,
+          "relationship": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 10,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 0,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-no-lexical-signal"
+      },
+      {
+        "id": "payment-request:13",
+        "code": "M",
+        "name": "Obligaciones, imputación y cálculo",
+        "v1": 0,
+        "synthetic": 8,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "outcome": 2,
+          "relationship": 1,
+          "uncertainty": 2,
+          "precondition": 2,
+          "property": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 8,
+        "discovery_families": 2,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 2,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "payment-request:14",
+        "code": "N",
+        "name": "Sanciones y restitución",
+        "v1": 0,
+        "synthetic": 2,
+        "derived": 7,
+        "natural": 0,
+        "kinds": {
+          "concept": 1,
+          "outcome": 1,
+          "constraint": 4,
+          "behavior": 1,
+          "precondition": 1,
+          "relationship": 1
+        },
+        "derived_families": [
+          "external-compras"
+        ],
+        "annotated_v11": 9,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 1,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      }
+    ],
+    "recycling-inventory": [
+      {
+        "id": "recycling-inventory:01",
+        "code": "A",
+        "name": "Generación y procedencia",
+        "v1": 0,
+        "synthetic": 1,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "relationship": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 1,
+        "discovery_families": 0,
+        "natural_candidate_primary": 2,
+        "natural_candidate_nonexclusive": 11,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "recycling-inventory:02",
+        "code": "B",
+        "name": "Recolección y transporte",
+        "v1": 0,
+        "synthetic": 4,
+        "derived": 1,
+        "natural": 0,
+        "kinds": {
+          "constraint": 1,
+          "relationship": 1,
+          "behavior": 1,
+          "property": 1,
+          "actor": 1
+        },
+        "derived_families": [
+          "external-residuos"
+        ],
+        "annotated_v11": 5,
+        "discovery_families": 0,
+        "natural_candidate_primary": 26,
+        "natural_candidate_nonexclusive": 74,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "recycling-inventory:03",
+        "code": "C",
+        "name": "Recepción de materiales",
+        "v1": 0,
+        "synthetic": 2,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "precondition": 1,
+          "behavior": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 2,
+        "discovery_families": 0,
+        "natural_candidate_primary": 13,
+        "natural_candidate_nonexclusive": 39,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "recycling-inventory:04",
+        "code": "D",
+        "name": "Pesaje y cantidades",
+        "v1": 6,
+        "synthetic": 2,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "property": 1,
+          "constraint": 3,
+          "outcome": 1,
+          "relationship": 1,
+          "actor": 1,
+          "exception": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 2,
+        "discovery_families": 0,
+        "natural_candidate_primary": 7,
+        "natural_candidate_nonexclusive": 41,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "recycling-inventory:05",
+        "code": "E",
+        "name": "Clasificación",
+        "v1": 0,
+        "synthetic": 4,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "behavior": 1,
+          "uncertainty": 2,
+          "driver": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 4,
+        "discovery_families": 1,
+        "natural_candidate_primary": 15,
+        "natural_candidate_nonexclusive": 60,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "recycling-inventory:06",
+        "code": "F",
+        "name": "Almacenamiento",
+        "v1": 0,
+        "synthetic": 7,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "constraint": 2,
+          "uncertainty": 2,
+          "driver": 1,
+          "precondition": 1,
+          "property": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 7,
+        "discovery_families": 0,
+        "natural_candidate_primary": 8,
+        "natural_candidate_nonexclusive": 36,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "recycling-inventory:07",
+        "code": "G",
+        "name": "Transformación y pretratamiento",
+        "v1": 0,
+        "synthetic": 5,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "property": 1,
+          "ordering": 2,
+          "constraint": 1,
+          "relationship": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 5,
+        "discovery_families": 0,
+        "natural_candidate_primary": 10,
+        "natural_candidate_nonexclusive": 29,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "recycling-inventory:08",
+        "code": "H",
+        "name": "División y agrupación de lotes",
+        "v1": 3,
+        "synthetic": 1,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "concept": 1,
+          "behavior": 1,
+          "constraint": 1,
+          "transition": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 1,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 0,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-no-lexical-signal"
+      },
+      {
+        "id": "recycling-inventory:09",
+        "code": "I",
+        "name": "Trazabilidad",
+        "v1": 1,
+        "synthetic": 2,
+        "derived": 1,
+        "natural": 0,
+        "kinds": {
+          "driver": 3,
+          "constraint": 1
+        },
+        "derived_families": [
+          "external-residuos"
+        ],
+        "annotated_v11": 3,
+        "discovery_families": 0,
+        "natural_candidate_primary": 22,
+        "natural_candidate_nonexclusive": 56,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "recycling-inventory:10",
+        "code": "J",
+        "name": "Comercialización y despacho",
+        "v1": 0,
+        "synthetic": 4,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "ordering": 1,
+          "constraint": 1,
+          "relationship": 1,
+          "behavior": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 4,
+        "discovery_families": 2,
+        "natural_candidate_primary": 17,
+        "natural_candidate_nonexclusive": 49,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "recycling-inventory:11",
+        "code": "K",
+        "name": "Rechazo y eliminación",
+        "v1": 0,
+        "synthetic": 4,
+        "derived": 1,
+        "natural": 0,
+        "kinds": {
+          "constraint": 2,
+          "outcome": 2,
+          "precondition": 1
+        },
+        "derived_families": [
+          "external-residuos"
+        ],
+        "annotated_v11": 5,
+        "discovery_families": 1,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 16,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "recycling-inventory:12",
+        "code": "L",
+        "name": "Ajustes y conciliación de inventario",
+        "v1": 1,
+        "synthetic": 5,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "precondition": 2,
+          "exception": 2,
+          "ordering": 1,
+          "outcome": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 5,
+        "discovery_families": 0,
+        "natural_candidate_primary": 1,
+        "natural_candidate_nonexclusive": 6,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "recycling-inventory:13",
+        "code": "M",
+        "name": "Autorizaciones y cumplimiento",
+        "v1": 0,
+        "synthetic": 0,
+        "derived": 9,
+        "natural": 0,
+        "kinds": {
+          "constraint": 3,
+          "precondition": 2,
+          "property": 2,
+          "relationship": 1,
+          "behavior": 1
+        },
+        "derived_families": [
+          "external-residuos"
+        ],
+        "annotated_v11": 9,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 11,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "recycling-inventory:14",
+        "code": "N",
+        "name": "Calidad y reutilización",
+        "v1": 0,
+        "synthetic": 7,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "exception": 1,
+          "transition": 3,
+          "constraint": 1,
+          "actor": 1,
+          "outcome": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 7,
+        "discovery_families": 2,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 6,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      }
+    ],
+    "resource-booking": [
+      {
+        "id": "resource-booking:01",
+        "code": "A",
+        "name": "Definición de recursos",
+        "v1": 0,
+        "synthetic": 3,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "constraint": 1,
+          "exception": 1,
+          "property": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 3,
+        "discovery_families": 0,
+        "natural_candidate_primary": 2,
+        "natural_candidate_nonexclusive": 6,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "resource-booking:02",
+        "code": "B",
+        "name": "Elegibilidad de usuarios",
+        "v1": 0,
+        "synthetic": 2,
+        "derived": 2,
+        "natural": 0,
+        "kinds": {
+          "constraint": 2,
+          "precondition": 2
+        },
+        "derived_families": [
+          "external-uc",
+          "external-udd"
+        ],
+        "annotated_v11": 4,
+        "discovery_families": 1,
+        "natural_candidate_primary": 7,
+        "natural_candidate_nonexclusive": 21,
+        "candidate_primary_document_families": 3,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "resource-booking:03",
+        "code": "C",
+        "name": "Disponibilidad temporal",
+        "v1": 2,
+        "synthetic": 6,
+        "derived": 2,
+        "natural": 0,
+        "kinds": {
+          "constraint": 4,
+          "uncertainty": 2,
+          "relationship": 1,
+          "behavior": 1,
+          "exception": 1,
+          "driver": 1
+        },
+        "derived_families": [
+          "external-uc"
+        ],
+        "annotated_v11": 8,
+        "discovery_families": 0,
+        "natural_candidate_primary": 9,
+        "natural_candidate_nonexclusive": 22,
+        "candidate_primary_document_families": 5,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "resource-booking:04",
+        "code": "D",
+        "name": "Capacidad y ocupación",
+        "v1": 0,
+        "synthetic": 2,
+        "derived": 2,
+        "natural": 0,
+        "kinds": {
+          "constraint": 2,
+          "property": 1,
+          "behavior": 1
+        },
+        "derived_families": [
+          "external-uc",
+          "external-udd"
+        ],
+        "annotated_v11": 4,
+        "discovery_families": 0,
+        "natural_candidate_primary": 1,
+        "natural_candidate_nonexclusive": 2,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "resource-booking:05",
+        "code": "E",
+        "name": "Creación y confirmación",
+        "v1": 3,
+        "synthetic": 3,
+        "derived": 1,
+        "natural": 0,
+        "kinds": {
+          "concept": 1,
+          "precondition": 2,
+          "transition": 1,
+          "outcome": 1,
+          "actor": 1,
+          "behavior": 1
+        },
+        "derived_families": [
+          "external-uc"
+        ],
+        "annotated_v11": 4,
+        "discovery_families": 1,
+        "natural_candidate_primary": 2,
+        "natural_candidate_nonexclusive": 9,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "resource-booking:06",
+        "code": "F",
+        "name": "Conflictos entre reservas",
+        "v1": 3,
+        "synthetic": 1,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "constraint": 1,
+          "exception": 1,
+          "driver": 2
+        },
+        "derived_families": [],
+        "annotated_v11": 1,
+        "discovery_families": 0,
+        "natural_candidate_primary": 1,
+        "natural_candidate_nonexclusive": 1,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "resource-booking:07",
+        "code": "G",
+        "name": "Prioridad y asignación",
+        "v1": 0,
+        "synthetic": 4,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "ordering": 4
+        },
+        "derived_families": [],
+        "annotated_v11": 4,
+        "discovery_families": 1,
+        "natural_candidate_primary": 2,
+        "natural_candidate_nonexclusive": 2,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "resource-booking:08",
+        "code": "H",
+        "name": "Renovación y extensión",
+        "v1": 1,
+        "synthetic": 0,
+        "derived": 1,
+        "natural": 0,
+        "kinds": {
+          "constraint": 1,
+          "exception": 1
+        },
+        "derived_families": [
+          "external-udd"
+        ],
+        "annotated_v11": 1,
+        "discovery_families": 0,
+        "natural_candidate_primary": 2,
+        "natural_candidate_nonexclusive": 5,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "resource-booking:09",
+        "code": "I",
+        "name": "Asistencia y utilización",
+        "v1": 0,
+        "synthetic": 3,
+        "derived": 3,
+        "natural": 0,
+        "kinds": {
+          "precondition": 1,
+          "constraint": 3,
+          "behavior": 1,
+          "transition": 1
+        },
+        "derived_families": [
+          "external-uc"
+        ],
+        "annotated_v11": 6,
+        "discovery_families": 1,
+        "natural_candidate_primary": 7,
+        "natural_candidate_nonexclusive": 12,
+        "candidate_primary_document_families": 4,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "resource-booking:10",
+        "code": "J",
+        "name": "Cancelación y liberación",
+        "v1": 2,
+        "synthetic": 2,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "outcome": 2,
+          "actor": 1,
+          "exception": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 2,
+        "discovery_families": 0,
+        "natural_candidate_primary": 3,
+        "natural_candidate_nonexclusive": 6,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "resource-booking:11",
+        "code": "K",
+        "name": "Custodia y devolución",
+        "v1": 0,
+        "synthetic": 9,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "precondition": 1,
+          "outcome": 3,
+          "constraint": 2,
+          "driver": 1,
+          "property": 1,
+          "transition": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 9,
+        "discovery_families": 0,
+        "natural_candidate_primary": 4,
+        "natural_candidate_nonexclusive": 17,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "resource-booking:12",
+        "code": "L",
+        "name": "Incumplimientos y sanciones",
+        "v1": 0,
+        "synthetic": 0,
+        "derived": 1,
+        "natural": 0,
+        "kinds": {
+          "outcome": 1
+        },
+        "derived_families": [
+          "external-uc"
+        ],
+        "annotated_v11": 1,
+        "discovery_families": 0,
+        "natural_candidate_primary": 1,
+        "natural_candidate_nonexclusive": 5,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "resource-booking:13",
+        "code": "M",
+        "name": "Preparación técnica y mantenimiento",
+        "v1": 0,
+        "synthetic": 9,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "behavior": 1,
+          "relationship": 2,
+          "transition": 2,
+          "constraint": 1,
+          "driver": 1,
+          "precondition": 1,
+          "actor": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 9,
+        "discovery_families": 0,
+        "natural_candidate_primary": 3,
+        "natural_candidate_nonexclusive": 4,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "resource-booking:14",
+        "code": "N",
+        "name": "Tarifas y cobros",
+        "v1": 0,
+        "synthetic": 4,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "exception": 1,
+          "uncertainty": 2,
+          "relationship": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 4,
+        "discovery_families": 2,
+        "natural_candidate_primary": 1,
+        "natural_candidate_nonexclusive": 2,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      }
+    ],
+    "insurance-claims": [
+      {
+        "id": "insurance-claims:01",
+        "code": "A",
+        "name": "Pólizas y coberturas",
+        "v1": 1,
+        "synthetic": 0,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "concept": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 0,
+        "discovery_families": 0,
+        "natural_candidate_primary": 4,
+        "natural_candidate_nonexclusive": 14,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "unrepresented-v11-source-signal"
+      },
+      {
+        "id": "insurance-claims:02",
+        "code": "B",
+        "name": "Denuncia e identificación",
+        "v1": 1,
+        "synthetic": 2,
+        "derived": 1,
+        "natural": 0,
+        "kinds": {
+          "constraint": 1,
+          "property": 2,
+          "relationship": 1
+        },
+        "derived_families": [
+          "external-seguros"
+        ],
+        "annotated_v11": 3,
+        "discovery_families": 1,
+        "natural_candidate_primary": 2,
+        "natural_candidate_nonexclusive": 18,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "insurance-claims:03",
+        "code": "C",
+        "name": "Elegibilidad del siniestro",
+        "v1": 2,
+        "synthetic": 0,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "precondition": 1,
+          "exception": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 0,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 0,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "unrepresented-v11-no-lexical-signal"
+      },
+      {
+        "id": "insurance-claims:04",
+        "code": "D",
+        "name": "Documentación y antecedentes",
+        "v1": 1,
+        "synthetic": 4,
+        "derived": 1,
+        "natural": 0,
+        "kinds": {
+          "precondition": 1,
+          "ordering": 1,
+          "constraint": 1,
+          "exception": 1,
+          "property": 1,
+          "behavior": 1
+        },
+        "derived_families": [
+          "external-seguros"
+        ],
+        "annotated_v11": 5,
+        "discovery_families": 0,
+        "natural_candidate_primary": 1,
+        "natural_candidate_nonexclusive": 4,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "insurance-claims:05",
+        "code": "E",
+        "name": "Designación de liquidadores",
+        "v1": 0,
+        "synthetic": 0,
+        "derived": 6,
+        "natural": 0,
+        "kinds": {
+          "behavior": 1,
+          "actor": 1,
+          "constraint": 2,
+          "outcome": 2
+        },
+        "derived_families": [
+          "external-seguros"
+        ],
+        "annotated_v11": 6,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 1,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "insurance-claims:06",
+        "code": "F",
+        "name": "Investigación y peritaje",
+        "v1": 0,
+        "synthetic": 10,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "precondition": 1,
+          "ordering": 3,
+          "driver": 3,
+          "exception": 2,
+          "behavior": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 10,
+        "discovery_families": 2,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 1,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "insurance-claims:07",
+        "code": "G",
+        "name": "Determinación de daños y valoración",
+        "v1": 1,
+        "synthetic": 11,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "actor": 1,
+          "uncertainty": 3,
+          "constraint": 4,
+          "outcome": 1,
+          "relationship": 3
+        },
+        "derived_families": [],
+        "annotated_v11": 11,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 7,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "insurance-claims:08",
+        "code": "H",
+        "name": "Deducibles y límites",
+        "v1": 3,
+        "synthetic": 0,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "property": 1,
+          "outcome": 1,
+          "driver": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 0,
+        "discovery_families": 0,
+        "natural_candidate_primary": 1,
+        "natural_candidate_nonexclusive": 4,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "unrepresented-v11-source-signal"
+      },
+      {
+        "id": "insurance-claims:09",
+        "code": "I",
+        "name": "Aprobación y rechazo",
+        "v1": 2,
+        "synthetic": 0,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "transition": 1,
+          "constraint": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 0,
+        "discovery_families": 0,
+        "natural_candidate_primary": 1,
+        "natural_candidate_nonexclusive": 5,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "unrepresented-v11-source-signal"
+      },
+      {
+        "id": "insurance-claims:10",
+        "code": "J",
+        "name": "Impugnación y controversias",
+        "v1": 0,
+        "synthetic": 2,
+        "derived": 1,
+        "natural": 0,
+        "kinds": {
+          "constraint": 1,
+          "transition": 2
+        },
+        "derived_families": [
+          "external-seguros"
+        ],
+        "annotated_v11": 3,
+        "discovery_families": 0,
+        "natural_candidate_primary": 1,
+        "natural_candidate_nonexclusive": 5,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "insurance-claims:11",
+        "code": "K",
+        "name": "Indemnización",
+        "v1": 0,
+        "synthetic": 4,
+        "derived": 1,
+        "natural": 0,
+        "kinds": {
+          "property": 1,
+          "outcome": 1,
+          "transition": 1,
+          "constraint": 2
+        },
+        "derived_families": [
+          "external-seguros"
+        ],
+        "annotated_v11": 5,
+        "discovery_families": 0,
+        "natural_candidate_primary": 7,
+        "natural_candidate_nonexclusive": 9,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "insurance-claims:12",
+        "code": "L",
+        "name": "Reparación y cierre",
+        "v1": 0,
+        "synthetic": 3,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "precondition": 1,
+          "driver": 1,
+          "outcome": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 3,
+        "discovery_families": 1,
+        "natural_candidate_primary": 4,
+        "natural_candidate_nonexclusive": 6,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "insurance-claims:13",
+        "code": "M",
+        "name": "Custodia, salvamento y recuperos",
+        "v1": 0,
+        "synthetic": 8,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "transition": 1,
+          "actor": 2,
+          "precondition": 2,
+          "exception": 1,
+          "property": 1,
+          "outcome": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 8,
+        "discovery_families": 1,
+        "natural_candidate_primary": 1,
+        "natural_candidate_nonexclusive": 2,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "insurance-claims:14",
+        "code": "N",
+        "name": "Registro y trazabilidad",
+        "v1": 0,
+        "synthetic": 4,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "behavior": 2,
+          "ordering": 1,
+          "uncertainty": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 4,
+        "discovery_families": 1,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 1,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "insurance-claims:15",
+        "code": "O",
+        "name": "Plazos de liquidación y prórrogas",
+        "v1": 0,
+        "synthetic": 0,
+        "derived": 2,
+        "natural": 0,
+        "kinds": {
+          "exception": 1,
+          "precondition": 1
+        },
+        "derived_families": [
+          "external-seguros"
+        ],
+        "annotated_v11": 2,
+        "discovery_families": 0,
+        "natural_candidate_primary": 12,
+        "natural_candidate_nonexclusive": 23,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      }
+    ],
+    "access-management": [
+      {
+        "id": "access-management:01",
+        "code": "A",
+        "name": "Identidad de sujetos",
+        "v1": 0,
+        "synthetic": 2,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "outcome": 1,
+          "behavior": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 2,
+        "discovery_families": 0,
+        "natural_candidate_primary": 7,
+        "natural_candidate_nonexclusive": 14,
+        "candidate_primary_document_families": 3,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "access-management:02",
+        "code": "B",
+        "name": "Creación de cuentas",
+        "v1": 1,
+        "synthetic": 3,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "precondition": 3,
+          "exception": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 3,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 6,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "access-management:03",
+        "code": "C",
+        "name": "Autenticación",
+        "v1": 0,
+        "synthetic": 1,
+        "derived": 4,
+        "natural": 0,
+        "kinds": {
+          "constraint": 2,
+          "behavior": 3
+        },
+        "derived_families": [
+          "external-auth"
+        ],
+        "annotated_v11": 5,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 2,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "access-management:04",
+        "code": "D",
+        "name": "Definición de roles",
+        "v1": 1,
+        "synthetic": 0,
+        "derived": 1,
+        "natural": 0,
+        "kinds": {
+          "relationship": 1,
+          "actor": 1
+        },
+        "derived_families": [
+          "external-sp"
+        ],
+        "annotated_v11": 1,
+        "discovery_families": 0,
+        "natural_candidate_primary": 2,
+        "natural_candidate_nonexclusive": 8,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "access-management:05",
+        "code": "E",
+        "name": "Asignación de permisos",
+        "v1": 3,
+        "synthetic": 2,
+        "derived": 1,
+        "natural": 0,
+        "kinds": {
+          "concept": 1,
+          "constraint": 3,
+          "actor": 2
+        },
+        "derived_families": [
+          "external-sp"
+        ],
+        "annotated_v11": 3,
+        "discovery_families": 0,
+        "natural_candidate_primary": 2,
+        "natural_candidate_nonexclusive": 4,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "access-management:06",
+        "code": "F",
+        "name": "Alcance organizacional y de recursos",
+        "v1": 0,
+        "synthetic": 8,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "constraint": 6,
+          "exception": 1,
+          "relationship": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 8,
+        "discovery_families": 1,
+        "natural_candidate_primary": 11,
+        "natural_candidate_nonexclusive": 33,
+        "candidate_primary_document_families": 3,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "access-management:07",
+        "code": "G",
+        "name": "Herencia y composición de roles",
+        "v1": 2,
+        "synthetic": 0,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "relationship": 1,
+          "constraint": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 0,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 0,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "unrepresented-v11-no-lexical-signal"
+      },
+      {
+        "id": "access-management:08",
+        "code": "H",
+        "name": "Precedencia allow/deny",
+        "v1": 2,
+        "synthetic": 0,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "exception": 1,
+          "driver": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 0,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 0,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "unrepresented-v11-no-lexical-signal"
+      },
+      {
+        "id": "access-management:09",
+        "code": "I",
+        "name": "Modificación de derechos",
+        "v1": 0,
+        "synthetic": 2,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "ordering": 1,
+          "behavior": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 2,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 0,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-no-lexical-signal"
+      },
+      {
+        "id": "access-management:10",
+        "code": "J",
+        "name": "Activación, desactivación y revisión",
+        "v1": 0,
+        "synthetic": 3,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "ordering": 2,
+          "uncertainty": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 3,
+        "discovery_families": 1,
+        "natural_candidate_primary": 3,
+        "natural_candidate_nonexclusive": 5,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "access-management:11",
+        "code": "K",
+        "name": "Revocación",
+        "v1": 1,
+        "synthetic": 2,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "outcome": 2,
+          "transition": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 2,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 1,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "access-management:12",
+        "code": "L",
+        "name": "Sesiones y expiración",
+        "v1": 1,
+        "synthetic": 3,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "constraint": 1,
+          "uncertainty": 1,
+          "outcome": 2
+        },
+        "derived_families": [],
+        "annotated_v11": 3,
+        "discovery_families": 0,
+        "natural_candidate_primary": 2,
+        "natural_candidate_nonexclusive": 3,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "access-management:13",
+        "code": "M",
+        "name": "Auditoría y trazabilidad",
+        "v1": 0,
+        "synthetic": 7,
+        "derived": 2,
+        "natural": 0,
+        "kinds": {
+          "property": 2,
+          "constraint": 1,
+          "relationship": 1,
+          "driver": 2,
+          "uncertainty": 1,
+          "behavior": 1,
+          "exception": 1
+        },
+        "derived_families": [
+          "external-auth"
+        ],
+        "annotated_v11": 9,
+        "discovery_families": 0,
+        "natural_candidate_primary": 2,
+        "natural_candidate_nonexclusive": 7,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "access-management:14",
+        "code": "N",
+        "name": "Incidentes y continuidad de seguridad",
+        "v1": 0,
+        "synthetic": 0,
+        "derived": 2,
+        "natural": 0,
+        "kinds": {
+          "behavior": 2
+        },
+        "derived_families": [
+          "external-auth"
+        ],
+        "annotated_v11": 2,
+        "discovery_families": 2,
+        "natural_candidate_primary": 4,
+        "natural_candidate_nonexclusive": 9,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "access-management:15",
+        "code": "O",
+        "name": "Credenciales, claves y certificados",
+        "v1": 0,
+        "synthetic": 5,
+        "derived": 2,
+        "natural": 0,
+        "kinds": {
+          "constraint": 1,
+          "behavior": 1,
+          "exception": 1,
+          "transition": 2,
+          "driver": 1,
+          "ordering": 1
+        },
+        "derived_families": [
+          "external-auth",
+          "external-sp"
+        ],
+        "annotated_v11": 7,
+        "discovery_families": 2,
+        "natural_candidate_primary": 13,
+        "natural_candidate_nonexclusive": 23,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "access-management:16",
+        "code": "P",
+        "name": "Integraciones y transferencias de datos",
+        "v1": 0,
+        "synthetic": 10,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "precondition": 2,
+          "uncertainty": 1,
+          "relationship": 2,
+          "actor": 1,
+          "transition": 1,
+          "property": 2,
+          "driver": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 10,
+        "discovery_families": 0,
+        "natural_candidate_primary": 1,
+        "natural_candidate_nonexclusive": 2,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      }
+    ],
+    "manufacturing": [
+      {
+        "id": "manufacturing:01",
+        "code": "A",
+        "name": "Definición de productos",
+        "v1": 0,
+        "synthetic": 1,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "driver": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 1,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 1,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "manufacturing:02",
+        "code": "B",
+        "name": "Planificación de producción",
+        "v1": 0,
+        "synthetic": 4,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "ordering": 4
+        },
+        "derived_families": [],
+        "annotated_v11": 4,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 3,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "manufacturing:03",
+        "code": "C",
+        "name": "Órdenes de fabricación",
+        "v1": 3,
+        "synthetic": 0,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "concept": 1,
+          "constraint": 1,
+          "transition": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 0,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 0,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "unrepresented-v11-no-lexical-signal"
+      },
+      {
+        "id": "manufacturing:04",
+        "code": "D",
+        "name": "Listas de materiales y recetas",
+        "v1": 2,
+        "synthetic": 2,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "relationship": 2,
+          "constraint": 1,
+          "outcome": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 2,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 0,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-no-lexical-signal"
+      },
+      {
+        "id": "manufacturing:05",
+        "code": "E",
+        "name": "Recepción de materias primas",
+        "v1": 0,
+        "synthetic": 2,
+        "derived": 1,
+        "natural": 0,
+        "kinds": {
+          "constraint": 3
+        },
+        "derived_families": [
+          "external-alimentos"
+        ],
+        "annotated_v11": 3,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 3,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "manufacturing:06",
+        "code": "F",
+        "name": "Almacenamiento de insumos",
+        "v1": 0,
+        "synthetic": 0,
+        "derived": 1,
+        "natural": 0,
+        "kinds": {
+          "constraint": 1
+        },
+        "derived_families": [
+          "external-alimentos"
+        ],
+        "annotated_v11": 1,
+        "discovery_families": 0,
+        "natural_candidate_primary": 4,
+        "natural_candidate_nonexclusive": 8,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "manufacturing:07",
+        "code": "G",
+        "name": "Reserva de componentes",
+        "v1": 4,
+        "synthetic": 0,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "behavior": 1,
+          "precondition": 1,
+          "exception": 1,
+          "driver": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 0,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 0,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "unrepresented-v11-no-lexical-signal"
+      },
+      {
+        "id": "manufacturing:08",
+        "code": "H",
+        "name": "Consumo de componentes",
+        "v1": 1,
+        "synthetic": 0,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "outcome": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 0,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 0,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "unrepresented-v11-no-lexical-signal"
+      },
+      {
+        "id": "manufacturing:09",
+        "code": "I",
+        "name": "Ejecución de operaciones",
+        "v1": 0,
+        "synthetic": 5,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "precondition": 2,
+          "behavior": 2,
+          "constraint": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 5,
+        "discovery_families": 0,
+        "natural_candidate_primary": 7,
+        "natural_candidate_nonexclusive": 23,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "manufacturing:10",
+        "code": "J",
+        "name": "Control de calidad",
+        "v1": 0,
+        "synthetic": 6,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "exception": 1,
+          "uncertainty": 2,
+          "behavior": 1,
+          "driver": 1,
+          "relationship": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 6,
+        "discovery_families": 1,
+        "natural_candidate_primary": 4,
+        "natural_candidate_nonexclusive": 16,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "manufacturing:11",
+        "code": "K",
+        "name": "Higiene e inocuidad",
+        "v1": 0,
+        "synthetic": 0,
+        "derived": 5,
+        "natural": 0,
+        "kinds": {
+          "constraint": 2,
+          "actor": 1,
+          "driver": 1,
+          "precondition": 1
+        },
+        "derived_families": [
+          "external-alimentos"
+        ],
+        "annotated_v11": 5,
+        "discovery_families": 0,
+        "natural_candidate_primary": 8,
+        "natural_candidate_nonexclusive": 24,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "manufacturing:12",
+        "code": "L",
+        "name": "Rendimiento y cantidades",
+        "v1": 1,
+        "synthetic": 0,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "constraint": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 0,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 0,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "unrepresented-v11-no-lexical-signal"
+      },
+      {
+        "id": "manufacturing:13",
+        "code": "M",
+        "name": "Productos terminados",
+        "v1": 0,
+        "synthetic": 4,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "exception": 2,
+          "transition": 1,
+          "constraint": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 4,
+        "discovery_families": 1,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 4,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "manufacturing:14",
+        "code": "N",
+        "name": "Mermas y no conformidades",
+        "v1": 0,
+        "synthetic": 4,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "outcome": 3,
+          "behavior": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 4,
+        "discovery_families": 2,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 2,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "manufacturing:15",
+        "code": "O",
+        "name": "Trazabilidad de producción",
+        "v1": 0,
+        "synthetic": 6,
+        "derived": 1,
+        "natural": 0,
+        "kinds": {
+          "constraint": 3,
+          "property": 2,
+          "relationship": 1,
+          "driver": 1
+        },
+        "derived_families": [
+          "external-alimentos"
+        ],
+        "annotated_v11": 7,
+        "discovery_families": 0,
+        "natural_candidate_primary": 2,
+        "natural_candidate_nonexclusive": 8,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "manufacturing:16",
+        "code": "P",
+        "name": "Autorización e instalaciones",
+        "v1": 0,
+        "synthetic": 0,
+        "derived": 4,
+        "natural": 0,
+        "kinds": {
+          "constraint": 2,
+          "exception": 1,
+          "property": 1
+        },
+        "derived_families": [
+          "external-alimentos"
+        ],
+        "annotated_v11": 4,
+        "discovery_families": 0,
+        "natural_candidate_primary": 6,
+        "natural_candidate_nonexclusive": 23,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "manufacturing:17",
+        "code": "Q",
+        "name": "Equipos y mantenimiento",
+        "v1": 0,
+        "synthetic": 8,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "transition": 2,
+          "precondition": 1,
+          "uncertainty": 1,
+          "actor": 1,
+          "exception": 1,
+          "property": 1,
+          "relationship": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 8,
+        "discovery_families": 2,
+        "natural_candidate_primary": 1,
+        "natural_candidate_nonexclusive": 8,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "manufacturing:18",
+        "code": "R",
+        "name": "Especificaciones y versiones",
+        "v1": 0,
+        "synthetic": 4,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "constraint": 1,
+          "transition": 1,
+          "precondition": 1,
+          "actor": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 4,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 5,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "manufacturing:19",
+        "code": "S",
+        "name": "Costos y eficiencia",
+        "v1": 0,
+        "synthetic": 2,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "uncertainty": 1,
+          "driver": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 2,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 0,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-no-lexical-signal"
+      }
+    ],
+    "clinical-referral": [
+      {
+        "id": "clinical-referral:01",
+        "code": "A",
+        "name": "Identificación de usuario y episodio",
+        "v1": 1,
+        "synthetic": 2,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "concept": 1,
+          "relationship": 1,
+          "ordering": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 2,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 1,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "clinical-referral:02",
+        "code": "B",
+        "name": "Indicación de derivación",
+        "v1": 1,
+        "synthetic": 0,
+        "derived": 2,
+        "natural": 0,
+        "kinds": {
+          "constraint": 1,
+          "actor": 1,
+          "precondition": 1
+        },
+        "derived_families": [
+          "external-suseso",
+          "external-ges"
+        ],
+        "annotated_v11": 2,
+        "discovery_families": 0,
+        "natural_candidate_primary": 2,
+        "natural_candidate_nonexclusive": 5,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "clinical-referral:03",
+        "code": "C",
+        "name": "Pertinencia clínica",
+        "v1": 0,
+        "synthetic": 1,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "actor": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 1,
+        "discovery_families": 0,
+        "natural_candidate_primary": 1,
+        "natural_candidate_nonexclusive": 3,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "clinical-referral:04",
+        "code": "D",
+        "name": "Clasificación y priorización",
+        "v1": 4,
+        "synthetic": 1,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "property": 1,
+          "ordering": 2,
+          "exception": 1,
+          "driver": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 1,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 3,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "clinical-referral:05",
+        "code": "E",
+        "name": "Emisión de interconsultas",
+        "v1": 1,
+        "synthetic": 3,
+        "derived": 1,
+        "natural": 0,
+        "kinds": {
+          "actor": 1,
+          "constraint": 3,
+          "outcome": 1
+        },
+        "derived_families": [
+          "external-suseso"
+        ],
+        "annotated_v11": 4,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 15,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "clinical-referral:06",
+        "code": "F",
+        "name": "Selección de prestadores",
+        "v1": 0,
+        "synthetic": 3,
+        "derived": 2,
+        "natural": 0,
+        "kinds": {
+          "relationship": 2,
+          "constraint": 1,
+          "outcome": 1,
+          "behavior": 1
+        },
+        "derived_families": [
+          "external-suseso",
+          "external-ges"
+        ],
+        "annotated_v11": 5,
+        "discovery_families": 1,
+        "natural_candidate_primary": 6,
+        "natural_candidate_nonexclusive": 16,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "clinical-referral:07",
+        "code": "G",
+        "name": "Aceptación y devolución",
+        "v1": 3,
+        "synthetic": 1,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "precondition": 1,
+          "transition": 1,
+          "constraint": 1,
+          "ordering": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 1,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 1,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "clinical-referral:08",
+        "code": "H",
+        "name": "Gestión de listas de espera",
+        "v1": 0,
+        "synthetic": 2,
+        "derived": 1,
+        "natural": 0,
+        "kinds": {
+          "constraint": 1,
+          "actor": 1,
+          "exception": 1
+        },
+        "derived_families": [
+          "external-suseso"
+        ],
+        "annotated_v11": 3,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 2,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "clinical-referral:09",
+        "code": "I",
+        "name": "Programación de citas",
+        "v1": 1,
+        "synthetic": 5,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "outcome": 1,
+          "exception": 2,
+          "transition": 1,
+          "behavior": 1,
+          "property": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 5,
+        "discovery_families": 1,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 5,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "clinical-referral:10",
+        "code": "J",
+        "name": "Traslado asistencial",
+        "v1": 0,
+        "synthetic": 3,
+        "derived": 2,
+        "natural": 0,
+        "kinds": {
+          "actor": 1,
+          "constraint": 1,
+          "property": 2,
+          "precondition": 1
+        },
+        "derived_families": [
+          "external-suseso"
+        ],
+        "annotated_v11": 5,
+        "discovery_families": 0,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 4,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "clinical-referral:11",
+        "code": "K",
+        "name": "Resolución de interconsultas",
+        "v1": 0,
+        "synthetic": 3,
+        "derived": 1,
+        "natural": 0,
+        "kinds": {
+          "actor": 1,
+          "constraint": 2,
+          "exception": 1
+        },
+        "derived_families": [
+          "external-suseso"
+        ],
+        "annotated_v11": 4,
+        "discovery_families": 0,
+        "natural_candidate_primary": 3,
+        "natural_candidate_nonexclusive": 8,
+        "candidate_primary_document_families": 2,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "clinical-referral:12",
+        "code": "L",
+        "name": "Contrarreferencia",
+        "v1": 0,
+        "synthetic": 2,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "constraint": 2
+        },
+        "derived_families": [],
+        "annotated_v11": 2,
+        "discovery_families": 0,
+        "natural_candidate_primary": 2,
+        "natural_candidate_nonexclusive": 9,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "clinical-referral:13",
+        "code": "M",
+        "name": "Seguimiento y continuidad",
+        "v1": 0,
+        "synthetic": 2,
+        "derived": 1,
+        "natural": 0,
+        "kinds": {
+          "behavior": 1,
+          "driver": 1,
+          "relationship": 1
+        },
+        "derived_families": [
+          "external-suseso"
+        ],
+        "annotated_v11": 3,
+        "discovery_families": 0,
+        "natural_candidate_primary": 1,
+        "natural_candidate_nonexclusive": 11,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      },
+      {
+        "id": "clinical-referral:14",
+        "code": "N",
+        "name": "Documentación y antecedentes",
+        "v1": 0,
+        "synthetic": 6,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "precondition": 2,
+          "transition": 2,
+          "outcome": 1,
+          "behavior": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 6,
+        "discovery_families": 1,
+        "natural_candidate_primary": 1,
+        "natural_candidate_nonexclusive": 4,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "clinical-referral:15",
+        "code": "O",
+        "name": "Comunicación y notificación",
+        "v1": 0,
+        "synthetic": 7,
+        "derived": 0,
+        "natural": 0,
+        "kinds": {
+          "property": 1,
+          "behavior": 1,
+          "precondition": 1,
+          "ordering": 1,
+          "transition": 1,
+          "driver": 1,
+          "outcome": 1
+        },
+        "derived_families": [],
+        "annotated_v11": 7,
+        "discovery_families": 3,
+        "natural_candidate_primary": 0,
+        "natural_candidate_nonexclusive": 5,
+        "candidate_primary_document_families": 0,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-synthetic-and-source-signal"
+      },
+      {
+        "id": "clinical-referral:16",
+        "code": "P",
+        "name": "Protocolos, calidad e indicadores",
+        "v1": 0,
+        "synthetic": 7,
+        "derived": 2,
+        "natural": 0,
+        "kinds": {
+          "constraint": 1,
+          "behavior": 1,
+          "uncertainty": 4,
+          "driver": 2,
+          "relationship": 1
+        },
+        "derived_families": [
+          "external-suseso"
+        ],
+        "annotated_v11": 9,
+        "discovery_families": 0,
+        "natural_candidate_primary": 4,
+        "natural_candidate_nonexclusive": 22,
+        "candidate_primary_document_families": 1,
+        "independent_contributions": null,
+        "grade": "S1",
+        "coverage_priority": "annotated-derived-and-source-signal"
+      }
+    ]
+  },
+  "totals": {
+    "primary": 418,
+    "tie": 242,
+    "no_match": 140,
+    "reject": 5,
+    "subdomains": 121,
+    "zero_v11": 14,
+    "zero_matches": 17,
+    "zero_both": 10,
+    "v1_only_no_source": 10,
+    "discovery_families": 48
+  }
+}
