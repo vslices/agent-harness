@@ -1,0 +1,627 @@
+{
+  "version": "coverage-0.1",
+  "status": "working taxonomy; not exclusive ontology; revisable",
+  "domains": {
+    "community-campaign": [
+      {
+        "id": "community-campaign:01",
+        "code": "A",
+        "name": "Definición y planificación"
+      },
+      {
+        "id": "community-campaign:02",
+        "code": "B",
+        "name": "Elegibilidad de organizaciones"
+      },
+      {
+        "id": "community-campaign:03",
+        "code": "C",
+        "name": "Postulación y admisibilidad"
+      },
+      {
+        "id": "community-campaign:04",
+        "code": "D",
+        "name": "Financiamiento y aportes"
+      },
+      {
+        "id": "community-campaign:05",
+        "code": "E",
+        "name": "Evaluación y adjudicación"
+      },
+      {
+        "id": "community-campaign:06",
+        "code": "F",
+        "name": "Inscripción y participación"
+      },
+      {
+        "id": "community-campaign:07",
+        "code": "G",
+        "name": "Capacidad y orden de inscripción"
+      },
+      {
+        "id": "community-campaign:08",
+        "code": "H",
+        "name": "Ejecución y seguimiento"
+      },
+      {
+        "id": "community-campaign:09",
+        "code": "I",
+        "name": "Rendición y cierre"
+      },
+      {
+        "id": "community-campaign:10",
+        "code": "J",
+        "name": "Suspensión y cancelación"
+      },
+      {
+        "id": "community-campaign:11",
+        "code": "K",
+        "name": "Logística y recursos"
+      },
+      {
+        "id": "community-campaign:12",
+        "code": "L",
+        "name": "Gobernanza y responsabilidades"
+      },
+      {
+        "id": "community-campaign:13",
+        "code": "M",
+        "name": "Beneficiarios y distribución"
+      }
+    ],
+    "payment-request": [
+      {
+        "id": "payment-request:01",
+        "code": "A",
+        "name": "Creación de solicitudes"
+      },
+      {
+        "id": "payment-request:02",
+        "code": "B",
+        "name": "Disponibilidad presupuestaria"
+      },
+      {
+        "id": "payment-request:03",
+        "code": "C",
+        "name": "Reserva y liberación de fondos"
+      },
+      {
+        "id": "payment-request:04",
+        "code": "D",
+        "name": "Documentación tributaria"
+      },
+      {
+        "id": "payment-request:05",
+        "code": "E",
+        "name": "Recepción conforme"
+      },
+      {
+        "id": "payment-request:06",
+        "code": "F",
+        "name": "Validación de antecedentes"
+      },
+      {
+        "id": "payment-request:07",
+        "code": "G",
+        "name": "Autorización y aprobación"
+      },
+      {
+        "id": "payment-request:08",
+        "code": "H",
+        "name": "Devengo y contabilización"
+      },
+      {
+        "id": "payment-request:09",
+        "code": "I",
+        "name": "Ejecución de pagos"
+      },
+      {
+        "id": "payment-request:10",
+        "code": "J",
+        "name": "Rechazo, rectificación y reversión"
+      },
+      {
+        "id": "payment-request:11",
+        "code": "K",
+        "name": "Conciliación y trazabilidad"
+      },
+      {
+        "id": "payment-request:12",
+        "code": "L",
+        "name": "Garantías, anticipos y retenciones"
+      },
+      {
+        "id": "payment-request:13",
+        "code": "M",
+        "name": "Obligaciones, imputación y cálculo"
+      },
+      {
+        "id": "payment-request:14",
+        "code": "N",
+        "name": "Sanciones y restitución"
+      }
+    ],
+    "recycling-inventory": [
+      {
+        "id": "recycling-inventory:01",
+        "code": "A",
+        "name": "Generación y procedencia"
+      },
+      {
+        "id": "recycling-inventory:02",
+        "code": "B",
+        "name": "Recolección y transporte"
+      },
+      {
+        "id": "recycling-inventory:03",
+        "code": "C",
+        "name": "Recepción de materiales"
+      },
+      {
+        "id": "recycling-inventory:04",
+        "code": "D",
+        "name": "Pesaje y cantidades"
+      },
+      {
+        "id": "recycling-inventory:05",
+        "code": "E",
+        "name": "Clasificación"
+      },
+      {
+        "id": "recycling-inventory:06",
+        "code": "F",
+        "name": "Almacenamiento"
+      },
+      {
+        "id": "recycling-inventory:07",
+        "code": "G",
+        "name": "Transformación y pretratamiento"
+      },
+      {
+        "id": "recycling-inventory:08",
+        "code": "H",
+        "name": "División y agrupación de lotes"
+      },
+      {
+        "id": "recycling-inventory:09",
+        "code": "I",
+        "name": "Trazabilidad"
+      },
+      {
+        "id": "recycling-inventory:10",
+        "code": "J",
+        "name": "Comercialización y despacho"
+      },
+      {
+        "id": "recycling-inventory:11",
+        "code": "K",
+        "name": "Rechazo y eliminación"
+      },
+      {
+        "id": "recycling-inventory:12",
+        "code": "L",
+        "name": "Ajustes y conciliación de inventario"
+      },
+      {
+        "id": "recycling-inventory:13",
+        "code": "M",
+        "name": "Autorizaciones y cumplimiento"
+      },
+      {
+        "id": "recycling-inventory:14",
+        "code": "N",
+        "name": "Calidad y reutilización"
+      }
+    ],
+    "resource-booking": [
+      {
+        "id": "resource-booking:01",
+        "code": "A",
+        "name": "Definición de recursos"
+      },
+      {
+        "id": "resource-booking:02",
+        "code": "B",
+        "name": "Elegibilidad de usuarios"
+      },
+      {
+        "id": "resource-booking:03",
+        "code": "C",
+        "name": "Disponibilidad temporal"
+      },
+      {
+        "id": "resource-booking:04",
+        "code": "D",
+        "name": "Capacidad y ocupación"
+      },
+      {
+        "id": "resource-booking:05",
+        "code": "E",
+        "name": "Creación y confirmación"
+      },
+      {
+        "id": "resource-booking:06",
+        "code": "F",
+        "name": "Conflictos entre reservas"
+      },
+      {
+        "id": "resource-booking:07",
+        "code": "G",
+        "name": "Prioridad y asignación"
+      },
+      {
+        "id": "resource-booking:08",
+        "code": "H",
+        "name": "Renovación y extensión"
+      },
+      {
+        "id": "resource-booking:09",
+        "code": "I",
+        "name": "Asistencia y utilización"
+      },
+      {
+        "id": "resource-booking:10",
+        "code": "J",
+        "name": "Cancelación y liberación"
+      },
+      {
+        "id": "resource-booking:11",
+        "code": "K",
+        "name": "Custodia y devolución"
+      },
+      {
+        "id": "resource-booking:12",
+        "code": "L",
+        "name": "Incumplimientos y sanciones"
+      },
+      {
+        "id": "resource-booking:13",
+        "code": "M",
+        "name": "Preparación técnica y mantenimiento"
+      },
+      {
+        "id": "resource-booking:14",
+        "code": "N",
+        "name": "Tarifas y cobros"
+      }
+    ],
+    "insurance-claims": [
+      {
+        "id": "insurance-claims:01",
+        "code": "A",
+        "name": "Pólizas y coberturas"
+      },
+      {
+        "id": "insurance-claims:02",
+        "code": "B",
+        "name": "Denuncia e identificación"
+      },
+      {
+        "id": "insurance-claims:03",
+        "code": "C",
+        "name": "Elegibilidad del siniestro"
+      },
+      {
+        "id": "insurance-claims:04",
+        "code": "D",
+        "name": "Documentación y antecedentes"
+      },
+      {
+        "id": "insurance-claims:05",
+        "code": "E",
+        "name": "Designación de liquidadores"
+      },
+      {
+        "id": "insurance-claims:06",
+        "code": "F",
+        "name": "Investigación y peritaje"
+      },
+      {
+        "id": "insurance-claims:07",
+        "code": "G",
+        "name": "Determinación de daños y valoración"
+      },
+      {
+        "id": "insurance-claims:08",
+        "code": "H",
+        "name": "Deducibles y límites"
+      },
+      {
+        "id": "insurance-claims:09",
+        "code": "I",
+        "name": "Aprobación y rechazo"
+      },
+      {
+        "id": "insurance-claims:10",
+        "code": "J",
+        "name": "Impugnación y controversias"
+      },
+      {
+        "id": "insurance-claims:11",
+        "code": "K",
+        "name": "Indemnización"
+      },
+      {
+        "id": "insurance-claims:12",
+        "code": "L",
+        "name": "Reparación y cierre"
+      },
+      {
+        "id": "insurance-claims:13",
+        "code": "M",
+        "name": "Custodia, salvamento y recuperos"
+      },
+      {
+        "id": "insurance-claims:14",
+        "code": "N",
+        "name": "Registro y trazabilidad"
+      },
+      {
+        "id": "insurance-claims:15",
+        "code": "O",
+        "name": "Plazos de liquidación y prórrogas"
+      }
+    ],
+    "access-management": [
+      {
+        "id": "access-management:01",
+        "code": "A",
+        "name": "Identidad de sujetos"
+      },
+      {
+        "id": "access-management:02",
+        "code": "B",
+        "name": "Creación de cuentas"
+      },
+      {
+        "id": "access-management:03",
+        "code": "C",
+        "name": "Autenticación"
+      },
+      {
+        "id": "access-management:04",
+        "code": "D",
+        "name": "Definición de roles"
+      },
+      {
+        "id": "access-management:05",
+        "code": "E",
+        "name": "Asignación de permisos"
+      },
+      {
+        "id": "access-management:06",
+        "code": "F",
+        "name": "Alcance organizacional y de recursos"
+      },
+      {
+        "id": "access-management:07",
+        "code": "G",
+        "name": "Herencia y composición de roles"
+      },
+      {
+        "id": "access-management:08",
+        "code": "H",
+        "name": "Precedencia allow/deny"
+      },
+      {
+        "id": "access-management:09",
+        "code": "I",
+        "name": "Modificación de derechos"
+      },
+      {
+        "id": "access-management:10",
+        "code": "J",
+        "name": "Activación, desactivación y revisión"
+      },
+      {
+        "id": "access-management:11",
+        "code": "K",
+        "name": "Revocación"
+      },
+      {
+        "id": "access-management:12",
+        "code": "L",
+        "name": "Sesiones y expiración"
+      },
+      {
+        "id": "access-management:13",
+        "code": "M",
+        "name": "Auditoría y trazabilidad"
+      },
+      {
+        "id": "access-management:14",
+        "code": "N",
+        "name": "Incidentes y continuidad de seguridad"
+      },
+      {
+        "id": "access-management:15",
+        "code": "O",
+        "name": "Credenciales, claves y certificados"
+      },
+      {
+        "id": "access-management:16",
+        "code": "P",
+        "name": "Integraciones y transferencias de datos"
+      }
+    ],
+    "manufacturing": [
+      {
+        "id": "manufacturing:01",
+        "code": "A",
+        "name": "Definición de productos"
+      },
+      {
+        "id": "manufacturing:02",
+        "code": "B",
+        "name": "Planificación de producción"
+      },
+      {
+        "id": "manufacturing:03",
+        "code": "C",
+        "name": "Órdenes de fabricación"
+      },
+      {
+        "id": "manufacturing:04",
+        "code": "D",
+        "name": "Listas de materiales y recetas"
+      },
+      {
+        "id": "manufacturing:05",
+        "code": "E",
+        "name": "Recepción de materias primas"
+      },
+      {
+        "id": "manufacturing:06",
+        "code": "F",
+        "name": "Almacenamiento de insumos"
+      },
+      {
+        "id": "manufacturing:07",
+        "code": "G",
+        "name": "Reserva de componentes"
+      },
+      {
+        "id": "manufacturing:08",
+        "code": "H",
+        "name": "Consumo de componentes"
+      },
+      {
+        "id": "manufacturing:09",
+        "code": "I",
+        "name": "Ejecución de operaciones"
+      },
+      {
+        "id": "manufacturing:10",
+        "code": "J",
+        "name": "Control de calidad"
+      },
+      {
+        "id": "manufacturing:11",
+        "code": "K",
+        "name": "Higiene e inocuidad"
+      },
+      {
+        "id": "manufacturing:12",
+        "code": "L",
+        "name": "Rendimiento y cantidades"
+      },
+      {
+        "id": "manufacturing:13",
+        "code": "M",
+        "name": "Productos terminados"
+      },
+      {
+        "id": "manufacturing:14",
+        "code": "N",
+        "name": "Mermas y no conformidades"
+      },
+      {
+        "id": "manufacturing:15",
+        "code": "O",
+        "name": "Trazabilidad de producción"
+      },
+      {
+        "id": "manufacturing:16",
+        "code": "P",
+        "name": "Autorización e instalaciones"
+      },
+      {
+        "id": "manufacturing:17",
+        "code": "Q",
+        "name": "Equipos y mantenimiento"
+      },
+      {
+        "id": "manufacturing:18",
+        "code": "R",
+        "name": "Especificaciones y versiones"
+      },
+      {
+        "id": "manufacturing:19",
+        "code": "S",
+        "name": "Costos y eficiencia"
+      }
+    ],
+    "clinical-referral": [
+      {
+        "id": "clinical-referral:01",
+        "code": "A",
+        "name": "Identificación de usuario y episodio"
+      },
+      {
+        "id": "clinical-referral:02",
+        "code": "B",
+        "name": "Indicación de derivación"
+      },
+      {
+        "id": "clinical-referral:03",
+        "code": "C",
+        "name": "Pertinencia clínica"
+      },
+      {
+        "id": "clinical-referral:04",
+        "code": "D",
+        "name": "Clasificación y priorización"
+      },
+      {
+        "id": "clinical-referral:05",
+        "code": "E",
+        "name": "Emisión de interconsultas"
+      },
+      {
+        "id": "clinical-referral:06",
+        "code": "F",
+        "name": "Selección de prestadores"
+      },
+      {
+        "id": "clinical-referral:07",
+        "code": "G",
+        "name": "Aceptación y devolución"
+      },
+      {
+        "id": "clinical-referral:08",
+        "code": "H",
+        "name": "Gestión de listas de espera"
+      },
+      {
+        "id": "clinical-referral:09",
+        "code": "I",
+        "name": "Programación de citas"
+      },
+      {
+        "id": "clinical-referral:10",
+        "code": "J",
+        "name": "Traslado asistencial"
+      },
+      {
+        "id": "clinical-referral:11",
+        "code": "K",
+        "name": "Resolución de interconsultas"
+      },
+      {
+        "id": "clinical-referral:12",
+        "code": "L",
+        "name": "Contrarreferencia"
+      },
+      {
+        "id": "clinical-referral:13",
+        "code": "M",
+        "name": "Seguimiento y continuidad"
+      },
+      {
+        "id": "clinical-referral:14",
+        "code": "N",
+        "name": "Documentación y antecedentes"
+      },
+      {
+        "id": "clinical-referral:15",
+        "code": "O",
+        "name": "Comunicación y notificación"
+      },
+      {
+        "id": "clinical-referral:16",
+        "code": "P",
+        "name": "Protocolos, calidad e indicadores"
+      }
+    ]
+  }
+}
